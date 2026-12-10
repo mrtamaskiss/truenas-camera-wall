@@ -1,9 +1,9 @@
 """On-demand sharp/zoomed camera stream for the Raspberry Pi display.
 
 One FFmpeg session transcodes a selected main stream with Intel VAAPI:
-decode -> download -> crop (live, via the zmq filter) -> upload -> scale ->
-H.264 encode, and publishes it to a go2rtc RTSP ingest. The crop starts at the
-full frame so its upload pool fits every later (smaller) zoom window.
+decode -> crop (live, via the zmq filter) -> scale -> H.264 encode, and
+publishes it to a go2rtc RTSP ingest. FFmpeg 7.1 crops VAAPI frames by
+adjusting their visible region, so frames never leave GPU memory.
 """
 
 from __future__ import annotations
@@ -136,12 +136,9 @@ def crop_commands(view: View) -> list[str]:
 def build_zoom_command(settings: ZoomSettings, source: str) -> list[str]:
     device = "zoomva"
     graph = ",".join([
-        "hwdownload",
-        "format=nv12",
         # Graph-level escaping keeps the quoted bind address for option parsing.
         f"zmq=b=\\'tcp://127.0.0.1:{settings.zmq_port}\\'",
         f"{_FILTER}=w=iw:h=ow*ih/iw:x=(iw-ow)*0.5:y=(ih-oh)*0.5",
-        "hwupload",
         f"scale_vaapi=w={settings.width}:h={settings.height}",
     ])
     return [

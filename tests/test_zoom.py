@@ -82,8 +82,10 @@ class ZoomSettingsTests(unittest.TestCase):
         graph = command[command.index("-vf") + 1]
         self.assertIn("crop@zoom=w=iw:h=ow*ih/iw", graph)
         self.assertIn("zmq=b=\\'tcp://127.0.0.1:5556\\'", graph)
-        self.assertTrue(graph.startswith("hwdownload,format=nv12,"))
-        self.assertTrue(graph.endswith("hwupload,scale_vaapi=w=1280:h=720"))
+        self.assertTrue(graph.startswith("zmq="))
+        self.assertNotIn("hwdownload", graph)
+        self.assertTrue(graph.endswith("crop@zoom=w=iw:h=ow*ih/iw:x=(iw-ow)*0.5:y=(ih-oh)*0.5,"
+                                       "scale_vaapi=w=1280:h=720"))
         self.assertEqual(command[command.index("-c:v") + 1], "h264_vaapi")
         self.assertEqual(command[-1], "rtsp://127.0.0.1:8554/camera_zoom")
 

@@ -1,7 +1,8 @@
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 # Debian's free iHD build lacks VideoProc and full-power H.264 encode on older
 # Intel GPUs (e.g. Kaby Lake HD 630); the non-free build provides both.
+# Trixie's FFmpeg 7.1 can crop VAAPI frames without copying them to the CPU.
 RUN sed -i 's/^Components: main$/Components: main non-free non-free-firmware/' \
         /etc/apt/sources.list.d/debian.sources \
     && apt-get update \

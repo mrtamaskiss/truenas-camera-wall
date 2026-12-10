@@ -295,14 +295,16 @@ API (on the admin port, `Authorization: Bearer <token>`):
   `publishing: true` means FFmpeg is writing frames to go2rtc.
 
 One session runs at a time; another camera replaces it. The pipeline is VAAPI
-decode → `hwdownload` → `crop` → `hwupload` → `scale_vaapi` → `h264_vaapi`.
+decode → `crop` → `scale_vaapi` → `h264_vaapi`; FFmpeg 7.1 (Debian trixie)
+crops VAAPI frames in GPU memory.
 FFmpeg's `zmq` filter receives live `crop` commands from a small built-in ZMTP
 client bound to `127.0.0.1`, so panning and zoom-level changes do not restart
 the stream. The crop height follows its width (`h=ow*ih/iw`) and offsets are
-fractions of the free range, so one zoom change is a single command. The crop
-starts at the full frame so its upload pool fits every later, smaller window.
+fractions of the free range, so one zoom change is a single command.
 Measured on the i7-7700 for 20 s of the Vigi 2880×1620 HEVC main: ~0.8 s CPU
-without cropping, ~4.6 s with the CPU crop, ~22 s with libx264.
+without cropping and ~22 s with libx264. For 10 s of the same main, the earlier
+CPU crop (`hwdownload`/`hwupload`) used 2.12 s CPU and the GPU crop 0.46 s,
+with 54 dB PSNR between their outputs.
 
 Add an empty `camera_zoom:` stream next to `camera_wall:` in go2rtc and use
 host networking (or equivalent) so the container reaches go2rtc and keeps the
@@ -325,7 +327,8 @@ If a camera codec or driver rejects VAAPI decode, set `CAMERA_WALL_INPUT_HWACCEL
 
 ### Intel driver build
 
-The image installs Debian's `intel-media-va-driver-non-free`. The free
+The image is based on Debian trixie (FFmpeg 7.1) and installs
+`intel-media-va-driver-non-free`. The free
 `intel-media-va-driver` on the deployed i7-7700 / HD 630 exposed only H.264
 `EncSliceLP` and no `VAProfileNone: VideoProc`, so `scale_vaapi` failed with
 "requested VAProfile is not supported". On 2026-12-10 a bookworm container with
