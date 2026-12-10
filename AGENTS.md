@@ -21,15 +21,17 @@
   Keep the grid rules' `Lower` action last so reconnecting windows map behind
   a zoomed camera. Fullscreen state alone does not guarantee foreground
   stacking on labwc. Use the
-  direct Vigi substreams and the small Frigate `cam_4_pi` alias for Tapo. An
+  direct Vigi substreams and the small go2rtc `cam_4_pi` alias for Tapo. An
   offline tile retried in isolation must not disrupt the other sessions;
   grid retries back off 5/10/20/30 s and reset after displayed frames.
   Optional `GRID_ZOOM_URLS` loads a sharper H.264 stream behind the enlarged
   substream and raises it after displayed frames; it is a fifth decoder, is
   dropped on 15 s startup / 5 s stall, and must never disturb the four tiles
   or make the grid depend on the NAS. Vigi mains need a NAS H.264 transcode
-  (Frigate go2rtc `cam_N_zoom` trial; on 2026-12-10 the VAAPI variants failed
-  with RTSP 404 and only the software transcode worked). `VLC_AVCODEC_OPTIONS={num_capture_buffers=8}`
+  (the NAS zoom service; an earlier Frigate `cam_N_zoom` trial failed with VAAPI).
+  Since 2026-12-10 standalone go2rtc (`deploy/`) replaces Frigate with the same
+  stream names; Frigate stays stopped for rollback only. Detection, review and
+  recording were intentionally dropped. `VLC_AVCODEC_OPTIONS={num_capture_buffers=8}`
   and `--no-disable-screensaver` are deployed; the Pi uses `cma-320`. CmaFree
   understates usable CMA (movable pages), so do not gate on it by default.
   See `raspberry-player/measurements/zoom-cma-20261210.md`.

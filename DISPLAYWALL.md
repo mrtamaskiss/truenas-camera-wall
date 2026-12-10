@@ -11,7 +11,7 @@ The deployment details below describe the Pi grid installed on 2026-12-01 and th
 | Raspberry Pi player | RTSP decoding, four VLC windows, touchscreen navigation, display and stream recovery | [Player install and operations](raspberry-player/README.md), [player code](raspberry-player/) |
 | Pi measurements | CPU, frames, memory, thermals, Wi-Fi, touch and display recovery | [Measurement history](raspberry-player/measurements/README.md), [local grid trial](raspberry-player/measurements/local-grid-20261201.md), [optional GPU dashboard](raspberry-player/analytics/README.md) |
 | TrueNAS compositor | Produces a separate RTSP stream containing a complete wall for the sequence fallback and other clients | [TrueNAS compositor runbook](README.md), [application source](src/camera_wall/) |
-| Frigate and go2rtc | Frigate camera processing, RTSP aliases, and the lightweight Tapo stream in the original installation | [Tapo alias](raspberry-player/README.md#tapo-main-stream-alias), [Frigate RTSP restream](https://docs.frigate.video/configuration/restream/), [standalone go2rtc alternative](deploy/README.md) |
+| Standalone go2rtc | RTSP relay for `cam_N_M`/`cam_N_S`, the lightweight Tapo transcode `cam_4_pi`, and the `camera_zoom`/`camera_wall` publish targets. Replaced Frigate on 2026-12-10 (detection, review and recording were dropped by choice) | [go2rtc deployment and rollback](deploy/README.md) |
 | ESP32 home panel | ESPHome firmware, LVGL views and native Home Assistant state and actions | [ESP32 wall panel runbook](../esp32-wall-panel/README.md), [firmware entrypoint](../esp32-wall-panel/esp-display.yaml) |
 | Home Assistant package | Entity selection, state bundles and validated panel actions | [Home Assistant package](../esp32-wall-panel/home-assistant-wall-panel.yaml), [ESP32 project guidance](../esp32-wall-panel/AGENTS.md) |
 
@@ -22,8 +22,11 @@ The ESP32 links point to the sibling repository in the shared workspace. The two
 ```mermaid
 flowchart LR
     V["Three Vigi H.264 substreams"] --> P["Pi player"]
-    T["Tapo 720p source"] --> F["Frigate go2rtc cam_4_pi"]
+    T["Tapo 720p source"] --> F["go2rtc cam_4_pi"]
     F --> P
+    M["Vigi main streams"] --> F
+    F --> Z["camera_wall app zoom (VAAPI)"]
+    Z -->|camera_zoom| F
     P --> D["Waveshare DSI display"]
     C["TrueNAS FFmpeg compositor"] --> G["go2rtc camera_wall"]
     G -. "Sequence fallback" .-> P
@@ -56,9 +59,9 @@ The grid rules in [setup_labwc.py](raspberry-player/setup_labwc.py) send four na
 
 The [Pi installation guide](raspberry-player/README.md#install-or-update) lists the exact packages and desktop-user install commands. `sh install.sh --grid-output DSI-1` adds the grid rules and preserves existing labwc settings. Keep the private `~/.config/camwall-player/player.conf` at mode 0600. Set `GRID_STREAM_URLS` to four space-separated RTSP URLs in display order. Preserve the existing `STREAM_URLS` for fallback. Apply the settings with `systemctl --user restart camwall-player.service`. Set `PLAYER_MODE=sequence` and restart the same service to fall back. The sequence entry for the composed wall still requires the corresponding go2rtc stream.
 
-## Frigate and TrueNAS video paths
+## go2rtc and TrueNAS video paths
 
-The original installation has three distinct paths. Direct camera RTSP provides the Vigi pictures. Frigate's embedded go2rtc provides aliases and the downscaled Tapo picture. The separate TrueNAS Camera Wall app decodes and combines camera pictures into one H.264 stream published to an existing `camera_wall` go2rtc stream. Frigate Birdseye is a separate compositor. The last supplied Frigate configuration disabled Birdseye/restream while keeping the lightweight Tapo alias and the previously provisioned wall aliases.
+Direct camera RTSP provides the Vigi grid pictures. A standalone go2rtc app (replacing Frigate since 2026-12-10, see [deploy/README.md](deploy/README.md)) relays the camera main/substreams under the same names, produces the downscaled Tapo picture and receives published streams. The TrueNAS camera_wall app currently runs in zoom-only mode: it reads `cam_N_M` from go2rtc and publishes the Pi's sharp, live-cropped `camera_zoom`. Its wall compositor can still publish `camera_wall` for the sequence fallback when enabled. Frigate is stopped and kept only for rollback.
 
 ```yaml
 go2rtc:
@@ -67,7 +70,7 @@ go2rtc:
       - "ffmpeg:cam_4_M#video=h264#width=640#height=360"
 ```
 
-The snippet assumes an existing private `cam_4_M` source. The recorded Frigate process list showed VAAPI arguments and `scale_vaapi` in detection processes on the Intel i7-7700 host. Output to a rawvideo pipe is part of the detection path. An encoder such as `mpeg1video`, `libx264`, `h264_vaapi` or `h264_qsv` identifies an encoding stage. The detection process arguments alone establish neither the success of hardware initialization for every feed nor the encoder used by the go2rtc alias. Verify each path using its own process and frame metrics. [Frigate video decoding](https://docs.frigate.video/configuration/hardware_acceleration_video/)
+The snippet assumes an existing private `cam_4_M` source; in standalone go2rtc it sits directly under `streams:`. It is a software libx264 transcode. Under Frigate, its detection decoders on the HD 630 repeatedly failed with VAAPI "Failed to sync surface" on the Vigi streams; the camera_wall image instead uses Debian trixie's non-free iHD driver, which handles the Vigi HEVC mains.
 
 The NAS app supports direct FFmpeg composition, remux workers, stable RTSP/UDP slots and compose workers with a separate final encoder. The worker modes have different failure boundaries. In compose mode a per-camera decoder provides frames to a Python compositor, and the final encoder keeps writing a wall while one source is offline. The admin UI edits the mounted private YAML and probes inputs. Linux `/dev/dri` access and a compatible driver are necessary for the configured VAAPI/QSV paths. The detailed configuration, healthcheck, publishing and rollback commands are in the [TrueNAS runbook](README.md).
 

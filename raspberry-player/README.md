@@ -35,7 +35,7 @@ GRID_NETWORK_CACHING_MS=1000
 ```
 
 List exactly four URLs in order from top left to bottom right. The Pi uses the
-three direct Vigi H.264 substreams at 848×480 and the Frigate/go2rtc Tapo H.264
+three direct Vigi H.264 substreams at 848×480 and the go2rtc Tapo H.264
 stream at 640×360. The Pi composes the view without encoding a new stream. If
 the Tapo or the NAS goes offline, the other three tiles continue playing. The
 offline tile shows its state and retries in the background after 5, 10, 20 and
@@ -63,11 +63,9 @@ GRID_ZOOM_URLS="rtsp://192.168.64.10:8554/cam_1_zoom rtsp://192.168.64.10:8554/c
 ```
 
 The Pi 3 cannot decode the Vigi 2880×1620 HEVC mains, so `cam_N_zoom` must
-be an H.264 transcode on the NAS, for example a Frigate go2rtc stream
-`"ffmpeg:cam_1_M#video=h264#width=1280#height=720"`. go2rtc starts such a
-source only while a client is connected. On the deployed NAS the `#hardware`
-and `#hardware=vaapi` variants failed to start (RTSP 404), while the software
-variant worked; check the Frigate go2rtc log before relying on VAAPI. The Tapo `cam_4_M` is already
+be an H.264 transcode on the NAS. The deployed setup uses the NAS zoom service
+below. (An earlier trial used Frigate go2rtc `ffmpeg:` streams; there the
+`#hardware` variants failed with RTSP 404 and only software worked.) The Tapo `cam_4_M` is already
 H.264 1280×720 and is used directly.
 
 ### NAS zoom service (pan and zoom)
@@ -147,8 +145,9 @@ set `PLAYER_MODE=sequence` and restart the same service. Preserve the existing
 - The fifth entry, `camera_wall`, was added on 2026-10-19 and probed as H.264,
   1920×1080, 15 fps. A forward tap from Tapo selects the wall; another selects
   camera 1. A reverse tap from camera 1 wraps to the wall.
-- The RTSP endpoint currently belongs to Frigate's embedded go2rtc. A standalone
-  go2rtc deployment is not required for this player.
+- The RTSP endpoint belongs to the standalone go2rtc app on the NAS, which
+  replaced Frigate on 2026-12-10 with the same stream names (see
+  `deploy/README.md`).
 
 Naming: `cam_N_M` is the main stream; `cam_N_S` is the substream. The player
 initially tries the first configured camera, skipping it if unavailable. It preserves the video's aspect ratio
@@ -437,8 +436,9 @@ An `S` name can relay an existing `M` stream without transcoding. It does **not*
 reduce the main stream's resolution, bitrate, or decoder requirements. The Tapo is camera 4; its `cam_4_S` alias was configured externally and is
 included in the current four-camera list.
 
-The equivalent configuration pattern under Frigate's `go2rtc.streams` mapping
-is shown below for reference; preserve the actual source already configured:
+The equivalent configuration pattern (formerly under Frigate's `go2rtc.streams`;
+in standalone go2rtc the entries sit directly under `streams:`) is shown below
+for reference; preserve the actual source already configured:
 
 ```yaml
 go2rtc:
