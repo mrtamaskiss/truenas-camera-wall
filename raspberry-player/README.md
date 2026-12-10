@@ -70,6 +70,33 @@ and `#hardware=vaapi` variants failed to start (RTSP 404), while the software
 variant worked; check the Frigate go2rtc log before relying on VAAPI. The Tapo `cam_4_M` is already
 H.264 1280×720 and is used directly.
 
+### NAS zoom service (pan and zoom)
+
+With `GRID_ZOOM_API`, the enlarged view uses the camera-wall app's zoom
+service instead of fixed `GRID_ZOOM_URLS`:
+
+```sh
+GRID_ZOOM_API=http://192.168.64.10:8088/api/zoom
+GRID_ZOOM_TOKEN=<same token as CAMERA_ZOOM_TOKEN>
+GRID_ZOOM_STREAM=rtsp://192.168.64.10:8554/camera_zoom
+# NAS camera id per tile; - keeps that tile on its substream.
+GRID_ZOOM_CAMERAS="1 2 3 4"
+```
+
+Tapping a tile still enlarges its substream at once. The controller then asks
+the NAS for that camera on a background thread and opens `camera_zoom` in VLC
+only after the NAS reports `publishing`; the sharp window is raised once it
+shows frames. Without publication in 15 seconds the request is released and
+the substream stays. A dropped sharp stream is requested again after 5 seconds.
+While enlarged: drag pans (at 2× and 3×), a double tap cycles 1× → 2× → 3× → 1×
+around the tapped point, and a single tap returns to the grid after a 0.35 s
+double-tap window. Requests are coalesced and sent with a heartbeat every 10 s;
+the NAS stops an idle session after 30 s. `GRID_DISPLAY_ASPECT` (1.6) and
+`GRID_VIDEO_ASPECT` (16/9) map taps through the letterbox. Pans reach the screen
+after the encoder, network and VLC buffer; `GRID_ZOOM_NETWORK_CACHING_MS` can
+lower the sharp stream's buffer. Translucent on-screen controls are a planned
+alternative to the gestures.
+
 ### Decoder buffers
 
 `VLC_AVCODEC_OPTIONS={num_capture_buffers=8}` (any mode) reduces the hardware
@@ -254,6 +281,7 @@ Run the installer as the graphical desktop user, **without sudo**. It installs:
 | `camwall_player.py` | `~/.local/lib/camwall-player/camwall_player.py` |
 | `grid_player.py` | `~/.local/lib/camwall-player/grid_player.py` |
 | `loading_indicator.py` | `~/.local/lib/camwall-player/loading_indicator.py` |
+| `zoom_client.py` | `~/.local/lib/camwall-player/zoom_client.py` |
 | `display_guard.py` | `~/.local/lib/camwall-player/display_guard.py` |
 | `camwall-player.service` | `~/.config/systemd/user/camwall-player.service` |
 | `camwall-display.service` | `~/.config/systemd/user/camwall-display.service` |
@@ -719,6 +747,8 @@ rm -f ~/.config/systemd/user/camwall-player.service \
       ~/.local/bin/camwall-player-start \
       ~/.local/lib/camwall-player/camwall_player.py \
       ~/.local/lib/camwall-player/loading_indicator.py \
+      ~/.local/lib/camwall-player/grid_player.py \
+      ~/.local/lib/camwall-player/zoom_client.py \
       ~/.local/lib/camwall-player/display_guard.py \
       ~/.config/camwall-player/player.conf
 systemctl --user daemon-reload

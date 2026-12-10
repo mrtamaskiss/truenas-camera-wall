@@ -22,6 +22,7 @@ from .diagnostics import (
     stream_request_from_payload,
 )
 from .log_buffer import log_payload
+from .zoom import ZoomError, view_from_payload
 
 
 STATIC_DIR = Path(__file__).with_name("static")
@@ -51,6 +52,7 @@ class AdminHTTPServer(ThreadingHTTPServer):
         self.config_path = config_path
         self.supervisor = supervisor
         self.settings = settings
+        self.zoom: Any = None
 
 
 def start_admin_server(config_path: Path, supervisor: Any, settings: WebSettings) -> AdminHTTPServer:
@@ -69,6 +71,9 @@ class AdminRequestHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def do_GET(self) -> None:
+        if urlparse(self.path).path == "/api/zoom":
+            self._handle_zoom("GET")
+            return
         if not self._require_auth():
             return
 
@@ -97,6 +102,9 @@ class AdminRequestHandler(BaseHTTPRequestHandler):
         self._send_error(HTTPStatus.NOT_FOUND, "Not found")
 
     def do_POST(self) -> None:
+        if urlparse(self.path).path in {"/api/zoom", "/api/zoom/release"}:
+            self._handle_zoom("POST")
+            return
         if not self._require_auth():
             return
 
@@ -120,7 +128,8 @@ class AdminRequestHandler(BaseHTTPRequestHandler):
         self._send_error(HTTPStatus.NOT_FOUND, "Not found")
 
     def log_message(self, fmt: str, *args: object) -> None:
-        level = logging.DEBUG if self.path.startswith(("/api/status", "/api/logs")) else logging.INFO
+        level = (logging.DEBUG if self.path.startswith(("/api/status", "/api/logs", "/api/zoom"))
+                 else logging.INFO)
         logging.log(level, "admin %s - %s", self.address_string(), fmt % args)
 
     def _handle_save_config(self) -> None:
@@ -172,6 +181,34 @@ class AdminRequestHandler(BaseHTTPRequestHandler):
             self._send_json({"ok": False, "error": str(exc)}, HTTPStatus.BAD_REQUEST)
             return
         self._send_json({"ok": True, "result": diagnose_gpu(device, sample_ms)})
+
+    def _handle_zoom(self, method: str) -> None:
+        # The display uses its own bearer token, separate from the admin login.
+        zoom = self.server.zoom
+        if zoom is None:
+            self._send_error(HTTPStatus.NOT_FOUND, "Zoom service is disabled")
+            return
+        header = self.headers.get("Authorization", "")
+        if not (header.startswith("Bearer ")
+                and hmac.compare_digest(header.removeprefix("Bearer "), zoom.settings.token)):
+            self._send_error(HTTPStatus.UNAUTHORIZED, "Invalid zoom token")
+            return
+        path = urlparse(self.path).path
+        try:
+            if method == "GET":
+                status = zoom.status()
+            elif path == "/api/zoom/release":
+                if int(self.headers.get("Content-Length", "0") or 0):
+                    self._read_json_body()
+                status = zoom.release()
+            else:
+                payload = self._read_json_body()
+                camera = str(payload.get("camera", "")) if isinstance(payload, dict) else ""
+                status = zoom.request(camera, view_from_payload(payload))
+        except (ZoomError, ValueError) as exc:
+            self._send_json({"ok": False, "error": str(exc)}, HTTPStatus.BAD_REQUEST)
+            return
+        self._send_json({"ok": True, "zoom": status})
 
     def _read_json_body(self) -> Any:
         length_text = self.headers.get("Content-Length", "0")

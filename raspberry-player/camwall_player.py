@@ -95,6 +95,41 @@ class TapTracker:
         return None
 
 
+class GestureTracker:
+    """Grid gestures: a tap at release, or incremental drags once moved.
+
+    Taps are not debounced here, so the caller can recognize double taps.
+    """
+
+    DRAG_START = 0.03
+
+    def __init__(self):
+        self.down = False
+        self.start = self.last = None
+        self.started = 0.0
+        self.dragging = False
+
+    def update(self, down, point, now):
+        events = []
+        if down and not self.down:
+            self.started, self.start, self.last, self.dragging = now, point, point, False
+        if down and point is not None:
+            if self.start is None:
+                self.start = self.last = point
+            if not self.dragging and any(abs(a - b) > self.DRAG_START for a, b in zip(point, self.start)):
+                self.dragging = True
+            if self.dragging and point != self.last:
+                events.append(("move", point[0] - self.last[0], point[1] - self.last[1]))
+            self.last = point
+        released = self.down and not down
+        self.down = down
+        if released:
+            if self.start is not None and not self.dragging and now - self.started <= 1.0:
+                events.append(("tap", self.start[0], self.start[1]))
+            self.start = self.last = None
+        return events
+
+
 class TouchInput:
     def __init__(self, device, rotation=0, *, grid=False):
         from evdev import ecodes
@@ -118,6 +153,7 @@ class TouchInput:
         self.down = False
         self.x = self.coordinate(self.axis.value)
         self.tracker = TapTracker()
+        self.gestures = GestureTracker()
         self.dropped = False
 
     def coordinate(self, value, axis=None, inverted=None):
@@ -128,12 +164,13 @@ class TouchInput:
 
     def read(self):
         result = 0
-        tiles = []
+        events = []
         e = self.codes
         for event in self.device.read():
             if event.type == e.EV_SYN and event.code == e.SYN_DROPPED:
                 self.dropped = True
                 self.tracker = TapTracker()
+                self.gestures = GestureTracker()
                 self.down, self.x = False, None
                 if self.grid:
                     self.y = None
@@ -157,14 +194,12 @@ class TouchInput:
                 now = time.monotonic()
                 if self.grid:
                     point = (self.x, self.y) if self.x is not None and self.y is not None else None
-                    tap = self.tracker.tap(self.down, point, now)
-                    if tap is not None:
-                        tiles.append(2 * (tap[1] >= 0.5) + (tap[0] >= 0.5))
+                    events.extend(self.gestures.update(self.down, point, now))
                 else:
                     result += self.tracker.update(self.down, self.x, now)
                 # Absolute axes are stateful: Linux can omit an unchanged coordinate on
                 # the next tap. Retain it across release for repeated same-spot taps.
-        return tiles if self.grid else result
+        return events if self.grid else result
 
     def close(self):
         # Closing the descriptor releases the exclusive input grab, even on crash.

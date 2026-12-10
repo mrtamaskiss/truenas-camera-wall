@@ -6,8 +6,10 @@ import unittest
 from unittest.mock import Mock, patch
 from xml.etree import ElementTree as ET
 
-from camwall_player import Decoder, TouchInput, avcodec_options
+from camwall_player import Decoder, GestureTracker, TouchInput, avcodec_options
 from grid_player import GridPlayer, cma_free_mib
+import json
+from zoom_client import View, ZoomClient, screen_to_video
 from setup_labwc import add_grid_rules
 
 
@@ -25,9 +27,10 @@ class GridTouchTests(unittest.TestCase):
                 device = SimpleNamespace(absinfo=info, read=lambda: iter(events))
                 with patch.dict("sys.modules", {"evdev": SimpleNamespace(ecodes=codes)}):
                     touch = TouchInput(device, 90, grid=True)
+                quadrant = lambda events: [2 * (e[2] >= 0.5) + (e[1] >= 0.5) for e in events if e[0] == "tap"]
                 with patch("camwall_player.time.monotonic", side_effect=[0, .1, 1, 1.1]):
-                    self.assertEqual(touch.read(), [expected])
-                    self.assertEqual(touch.read(), [expected])
+                    self.assertEqual(quadrant(touch.read()), [expected])
+                    self.assertEqual(quadrant(touch.read()), [expected])
 
 
 class GridPlaybackTests(unittest.TestCase):
@@ -245,3 +248,156 @@ class GridPlaybackTests(unittest.TestCase):
                 self.assertEqual(playlist.stat().st_mode & 0o777, 0o600)
                 decoder.stop()
                 self.assertFalse(playlist.exists())
+
+
+class GestureTests(unittest.TestCase):
+    def test_drag_emits_moves_without_a_tap_and_still_touch_is_a_tap(self):
+        tracker = GestureTracker()
+        self.assertEqual(tracker.update(True, (0.5, 0.5), 0), [])
+        self.assertEqual(tracker.update(True, (0.51, 0.5), 0.05), [])
+        moved = tracker.update(True, (0.6, 0.45), 0.1)
+        self.assertEqual(moved[0][0], "move")
+        self.assertAlmostEqual(moved[0][1], 0.09)
+        self.assertEqual(tracker.update(False, (0.6, 0.45), 0.2), [])
+        self.assertEqual(tracker.update(True, (0.2, 0.3), 1), [])
+        self.assertEqual(tracker.update(False, (0.21, 0.3), 1.1), [("tap", 0.2, 0.3)])
+        self.assertEqual(tracker.update(True, (0.2, 0.3), 1.2), [])
+        self.assertEqual(tracker.update(False, (0.2, 0.3), 1.25), [("tap", 0.2, 0.3)])
+
+
+class ViewMathTests(unittest.TestCase):
+    def test_zoom_cycle_pan_clamp_and_letterbox(self):
+        view = View().next_level(0.9, 0.9)
+        self.assertEqual(view, View(2.0, 0.75, 0.75))
+        view = view.next_level(0.5, 0.5)
+        self.assertEqual(view.zoom, 3.0)
+        self.assertEqual(view.next_level(0.5, 0.5), View())
+        self.assertEqual(View(2.0, 0.5, 0.5).panned(-1, 0), View(2.0, 0.75, 0.5))
+        x, y = screen_to_video(0.5, 0.05, 1.6, 16 / 9)
+        self.assertAlmostEqual(x, 0.5)
+        self.assertAlmostEqual(y, 0.0)
+
+
+class FakeResponse:
+    def __init__(self, payload):
+        self.payload = payload
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+    def read(self):
+        return json.dumps(self.payload).encode()
+
+
+class ZoomClientTests(unittest.TestCase):
+    def test_posts_latest_view_heartbeats_and_releases(self):
+        now = [0.0]
+        calls = []
+        status = {"camera": "2", "publishing": False}
+
+        def opener(request, timeout):
+            calls.append((request.full_url, request.get_header("Authorization"),
+                          json.loads(request.data)))
+            return FakeResponse({"ok": True, "zoom": dict(status)})
+
+        client = ZoomClient("http://nas:8088/api/zoom", "t" * 16, opener=opener, clock=lambda: now[0])
+        client.set(2, View(2.0, 0.3, 0.4))
+        client._flush()
+        self.assertEqual(calls[0], ("http://nas:8088/api/zoom", "Bearer " + "t" * 16,
+                                    {"camera": "2", "zoom": 2.0, "cx": 0.3, "cy": 0.4}))
+        self.assertFalse(client.publishing(2))
+        now[0] = 0.5
+        client._flush()
+        self.assertEqual(len(calls), 1)
+        now[0] = 1.1
+        status["publishing"] = True
+        client._flush()
+        self.assertTrue(client.publishing("2"))
+        now[0] = 5
+        client._flush()
+        self.assertEqual(len(calls), 2)
+        client.set(2, View(3.0, 0.5, 0.5))
+        now[0] = 5.05
+        client._flush()
+        self.assertEqual(calls[-1][2]["zoom"], 3.0)
+        client.set(None)
+        client._flush()
+        self.assertEqual(calls[-1][0], "http://nas:8088/api/zoom/release")
+        self.assertFalse(client.publishing("2"))
+        client._flush()
+        self.assertEqual(calls[-1][0], "http://nas:8088/api/zoom/release")
+        self.assertEqual(len(calls), 4)
+
+
+class ApiZoomTests(unittest.TestCase):
+    def setUp(self):
+        sources = " ".join(f"rtsp://camera{i}/stream2" for i in range(4))
+        self.player = GridPlayer({"GRID_STREAM_URLS": sources,
+                                  "GRID_ZOOM_API": "http://nas:8088/api/zoom",
+                                  "GRID_ZOOM_TOKEN": "t" * 16,
+                                  "GRID_ZOOM_STREAM": "rtsp://nas:8554/camera_zoom",
+                                  "GRID_ZOOM_CAMERAS": "1 2 3 -"})
+        self.player.write_state = Mock()
+        self.player.zoom_client = Mock(publishing=Mock(return_value=False))
+        self.player.new_hd_decoder = Mock(return_value=Mock(index=0, started=0.0, last_progress=0.0,
+                                                           alive=Mock(return_value=True)))
+        self.decoders = []
+        for tile in self.player.tiles:
+            decoder = Mock(last_progress=1.0, alive=Mock(return_value=True), ready=Mock(return_value=True),
+                           activate=Mock(return_value=True), fullscreen=Mock(return_value=True))
+            self.decoders.append(decoder)
+            tile.decoder, tile.ready = decoder, True
+
+    def enlarge(self, x=0.2, y=0.2, now=0.0):
+        with patch("grid_player.time.monotonic", return_value=now):
+            self.player.handle_touch(("tap", x, y), now)
+
+    def test_requests_nas_stream_and_opens_vlc_only_once_published(self):
+        self.enlarge()
+        self.assertEqual(self.player.zoom, 0)
+        self.player.zoom_client.set.assert_called_with("1", View())
+        self.player.new_hd_decoder.assert_not_called()
+        self.player.step_hd(1)
+        self.player.new_hd_decoder.assert_not_called()
+        self.player.zoom_client.publishing.return_value = True
+        self.player.step_hd(2)
+        self.player.new_hd_decoder.assert_called_once_with(0)
+        self.assertEqual(self.player.zoom_urls[0], "rtsp://nas:8554/camera_zoom")
+        self.assertIsNone(self.player.zoom_urls[3])
+
+    def test_unpublished_request_times_out_and_releases(self):
+        self.enlarge()
+        self.player.step_hd(15)
+        self.player.zoom_client.set.assert_called_with(None)
+        self.player.step_hd(16)
+        self.player.new_hd_decoder.assert_not_called()
+        self.assertEqual(self.player.zoom, 0)
+
+    def test_single_tap_returns_after_delay_double_tap_zooms_and_drag_pans(self):
+        self.enlarge()
+        self.player.handle_touch(("tap", 0.5, 0.5), 0.2)
+        self.assertEqual(self.player.zoom, 0)
+        self.player.handle_touch(("tap", 0.75, 0.5), 1.0)
+        self.player.handle_touch(("tap", 0.75, 0.5), 1.2)
+        self.assertEqual(self.player.view.zoom, 2.0)
+        self.assertAlmostEqual(self.player.view.cx, 0.75)
+        self.player.zoom_client.set.assert_called_with("1", self.player.view)
+        self.player.handle_touch(("move", 0.1, 0.0), 2.0)
+        self.assertAlmostEqual(self.player.view.cx, 0.7)
+        self.player.handle_touch(("tap", 0.5, 0.5), 3.0)
+        self.player.step_hd(3.2)
+        self.assertEqual(self.player.zoom, 0)
+        self.player.step_hd(3.4)
+        self.assertIsNone(self.player.zoom)
+        self.player.zoom_client.set.assert_called_with(None)
+        self.assertEqual(self.player.view, View())
+
+    def test_tile_without_nas_camera_returns_on_single_tap(self):
+        self.enlarge(0.8, 0.8)
+        self.assertEqual(self.player.zoom, 3)
+        self.player.zoom_client.set.assert_not_called()
+        self.player.handle_touch(("tap", 0.5, 0.5), 1.0)
+        self.assertIsNone(self.player.zoom)

@@ -7,11 +7,13 @@ from pathlib import Path
 import select
 import signal
 import time
+from urllib.parse import urlsplit
 
 from camwall_player import (CANDIDATE_TIMEOUT_SECONDS, Decoder, LOG, camera_urls,
                             find_touch, notify_watchdog,
                             remove_stale_endpoints)
 from loading_indicator import LoadingIndicator
+from zoom_client import View, ZoomClient, screen_to_video
 
 # Grid tiles are independent, so a brief network drop should recover quickly.
 # Repeated failures of the same tile back off to the former 30-second retry.
@@ -20,6 +22,12 @@ RETRY_DELAYS_SECONDS = (5, 10, 20, 30)
 # stays live underneath, so a stalled sharp stream is dropped quickly.
 HD_STALL_SECONDS = 5
 HD_RETRY_SECONDS = 30
+# With the NAS zoom service a dropped sharp stream is requested again sooner.
+API_RETRY_SECONDS = 5
+# An enlarged view waits this long for a second tap before returning to the grid.
+DOUBLE_TAP_SECONDS = 0.35
+# Ignore a quick second tap right after a tile was enlarged.
+ZOOM_IN_TAP_GUARD_SECONDS = 0.4
 
 
 def cma_free_mib(path="/proc/meminfo"):
@@ -70,6 +78,29 @@ class GridPlayer:
         # CmaFree excludes movable pages the kernel can migrate out of CMA, so it
         # understates usable decoder memory. The guard is therefore opt-in.
         self.zoom_min_cma = float(env.get("GRID_ZOOM_MIN_CMA_MIB", "0"))
+        # Optional NAS zoom service: one live-cropped sharp stream with pan/zoom.
+        self.zoom_client = None
+        self.zoom_cameras = [None] * 4
+        api = env.get("GRID_ZOOM_API", "").strip()
+        if api:
+            if urlsplit(api).scheme not in ("http", "https"):
+                raise ValueError("GRID_ZOOM_API must be an http(s) URL.")
+            token = env.get("GRID_ZOOM_TOKEN", "")
+            if len(token) < 16:
+                raise ValueError("GRID_ZOOM_TOKEN must be at least 16 characters.")
+            stream = camera_urls({"STREAM_URLS": env.get("GRID_ZOOM_STREAM", "")})[0]
+            cameras = env.get("GRID_ZOOM_CAMERAS", "1 2 3 4").split()
+            if len(cameras) != 4:
+                raise ValueError("GRID_ZOOM_CAMERAS must contain four entries; use - for none.")
+            self.zoom_cameras = [None if item == "-" else item for item in cameras]
+            self.zoom_urls = [stream if item else None for item in self.zoom_cameras]
+            self.zoom_client = ZoomClient(api, token)
+        self.display_aspect = float(env.get("GRID_DISPLAY_ASPECT", "1.6"))
+        self.video_aspect = float(env.get("GRID_VIDEO_ASPECT", str(16 / 9)))
+        self.view = View()
+        self.hd_wait_since = None
+        self.pending_tap = None
+        self.ignore_taps_until = 0.0
         self.hd = None
         self.hd_ready = False
         self.hd_poll_at = 0.0
@@ -101,6 +132,14 @@ class GridPlayer:
             # A failed hardware allocation could fall back to slow software decoding.
             LOG.info("Sharp camera %d skipped: %.1f MiB free CMA", index + 1, free)
             return
+        if self.zoom_client is not None and not self.zoom_client.publishing(self.zoom_cameras[index]):
+            # VLC gets a 404 until the NAS publishes, so open it only afterwards.
+            if self.hd_wait_since is None:
+                self.hd_wait_since = now
+                self.zoom_client.set(self.zoom_cameras[index], self.view)
+                LOG.info("Requesting sharp camera %d from the NAS", index + 1)
+            return
+        self.hd_wait_since = None
         try:
             self.hd = self.new_hd_decoder(index)
         except OSError as exc:
@@ -117,14 +156,71 @@ class GridPlayer:
         if reason is not None:
             LOG.warning("Sharp camera %d dropped (%s); substream stays visible",
                         self.hd.index + 1, reason)
-            self.hd_retry_at[self.hd.index] = (time.monotonic() if now is None else now) + HD_RETRY_SECONDS
+            delay = API_RETRY_SECONDS if self.zoom_client is not None else HD_RETRY_SECONDS
+            self.hd_retry_at[self.hd.index] = (time.monotonic() if now is None else now) + delay
         self.hd.stop()
         self.hd = None
         self.hd_ready = False
 
+    def end_zoom(self):
+        self.stop_hd()
+        self.hd_wait_since = None
+        self.pending_tap = None
+        self.view = View()
+        if self.zoom_client is not None:
+            self.zoom_client.set(None)
+
+    def set_view(self, view):
+        self.view = view
+        if self.zoom_client is not None and self.zoom is not None:
+            camera = self.zoom_cameras[self.zoom]
+            if camera is not None:
+                self.zoom_client.set(camera, view)
+
+    def video_point(self, x, y):
+        return screen_to_video(x, y, self.display_aspect, self.video_aspect)
+
+    def handle_touch(self, event, now):
+        kind = event[0]
+        if kind == "tap":
+            _, x, y = event
+            if now < self.ignore_taps_until:
+                return
+            if self.zoom is None:
+                self.tap(2 * (y >= 0.5) + (x >= 0.5))
+            elif self.zoom_client is None or self.zoom_cameras[self.zoom] is None:
+                self.tap(self.zoom)
+            elif self.pending_tap is not None and now - self.pending_tap <= DOUBLE_TAP_SECONDS:
+                self.pending_tap = None
+                self.set_view(self.view.next_level(*self.video_point(x, y)))
+                LOG.info("Zoom %.0fx on camera %d", self.view.zoom, self.zoom + 1)
+            else:
+                self.pending_tap = now
+        elif (kind == "move" and self.zoom is not None and self.zoom_client is not None
+              and self.view.zoom > 1):
+            _, dx, dy = event
+            origin = self.video_point(0, 0)
+            unit = self.video_point(1, 1)
+            self.pending_tap = None
+            self.set_view(self.view.panned(dx * (unit[0] - origin[0]), dy * (unit[1] - origin[1])))
+
     def step_hd(self, now):
+        if self.pending_tap is not None and now - self.pending_tap > DOUBLE_TAP_SECONDS:
+            self.pending_tap = None
+            if self.zoom is not None:
+                self.tap(self.zoom)
         hd = self.hd
         if hd is None:
+            if self.zoom is not None and self.zoom_client is not None:
+                if (self.hd_wait_since is not None
+                        and now - self.hd_wait_since >= CANDIDATE_TIMEOUT_SECONDS):
+                    LOG.warning("Sharp camera %d was not published; substream stays visible",
+                                self.zoom + 1)
+                    self.hd_wait_since = None
+                    self.hd_retry_at[self.zoom] = now + HD_RETRY_SECONDS
+                    self.zoom_client.set(None)
+                else:
+                    self.start_hd(self.zoom, now)
             return
         if self.zoom != hd.index:
             self.stop_hd()
@@ -154,7 +250,10 @@ class GridPlayer:
             "count": len(self.tiles),
             "player_running": bool(ready),
             "vlc_processes": sum(tile.decoder is not None for tile in self.tiles) + (self.hd is not None),
-            "zoom_hd": None if self.hd is None else ("ready" if self.hd_ready else "loading"),
+            "zoom_hd": ("requested" if self.hd is None and self.hd_wait_since is not None else
+                        None if self.hd is None else "ready" if self.hd_ready else "loading"),
+            "zoom_view": None if self.zoom is None else {
+                "zoom": self.view.zoom, "cx": round(self.view.cx, 4), "cy": round(self.view.cy, 4)},
             "tiles": [{"camera": i + 1, "ready": tile.ready, "offline": tile.offline,
                        "failures": tile.failures,
                        "pid": tile.decoder.process.pid if tile.decoder else None}
@@ -177,7 +276,7 @@ class GridPlayer:
                 return
             self.zoom = None
             # The restored quadrant appears once the sharp window above it closes.
-            self.stop_hd()
+            self.end_zoom()
         else:
             tile = self.tiles[index]
             decoder = tile.decoder
@@ -187,6 +286,8 @@ class GridPlayer:
             if not decoder.activate() or not decoder.fullscreen(True):
                 return
             self.zoom = index
+            self.view = View()
+            self.ignore_taps_until = began + ZOOM_IN_TAP_GUARD_SECONDS
             self.start_hd(index, began)
         self.last_switch_ms = round((time.monotonic() - began) * 1000)
         LOG.info("Local view: %s", "four cameras" if self.zoom is None else f"camera {self.zoom + 1}")
@@ -200,7 +301,7 @@ class GridPlayer:
             tile.decoder.stop()
         if self.zoom == index:
             self.zoom = None
-            self.stop_hd()
+            self.end_zoom()
         tile.decoder = None
         tile.ready = False
         tile.offline = True
@@ -251,6 +352,8 @@ class GridPlayer:
         for signum in (signal.SIGUSR1, signal.SIGUSR2):
             signal.signal(signum, signal.SIG_IGN)
         scan_at = state_at = 0.0
+        if self.zoom_client is not None:
+            self.zoom_client.start()
         try:
             try:
                 self.feedback = LoadingIndicator(grid_output=self.output)
@@ -272,8 +375,8 @@ class GridPlayer:
                 try:
                     readable, _, _ = select.select([self.touch.device.fd], [], [], 0.1)
                     if readable:
-                        for tapped in self.touch.read():
-                            self.tap(tapped)
+                        for event in self.touch.read():
+                            self.handle_touch(event, time.monotonic())
                 except BlockingIOError:
                     pass
                 except OSError:
@@ -285,7 +388,9 @@ class GridPlayer:
                 self.touch.close()
             if self.feedback is not None:
                 self.feedback.close()
-            self.stop_hd()
+            self.end_zoom()
+            if self.zoom_client is not None:
+                self.zoom_client.close()
             for tile in self.tiles:
                 if tile.decoder is not None:
                     tile.decoder.stop()

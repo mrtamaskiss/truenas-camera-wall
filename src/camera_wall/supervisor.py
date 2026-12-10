@@ -20,6 +20,7 @@ from .input_health import InputHealthTracker
 from .log_buffer import install_log_buffer
 from .web import WebSettings, start_admin_server
 from .workers import RemuxWorkerManager, build_worker_wall_config
+from .zoom import ZoomError, ZoomManager, zoom_settings_from_env
 
 
 PID_FILE = Path(os.environ.get("CAMERA_WALL_PID_FILE", "/tmp/camera-wall/ffmpeg.pid"))
@@ -387,10 +388,16 @@ def main(argv: list[str] | None = None) -> int:
         print(masked_command(command))
         return 0
 
+    try:
+        zoom_settings = zoom_settings_from_env()
+    except ZoomError as exc:
+        logging.error("Zoom configuration error: %s", exc)
+        return 2
     supervisor = CameraWallSupervisor(args.config)
     _install_signal_handlers(supervisor)
     server = None
     web_thread = None
+    zoom = None
 
     if not args.no_web and _env_bool("CAMERA_WALL_WEB_ENABLED", True):
         settings = _web_settings()
@@ -412,20 +419,31 @@ def main(argv: list[str] | None = None) -> int:
                 settings.port,
             )
 
-    if args.web_only:
-        if not server:
-            logging.error("Web-only mode requires an enabled admin web UI")
+    if zoom_settings is not None:
+        if server is None:
+            logging.error("The zoom service requires the admin web server and password")
             return 2
-        try:
+        zoom = ZoomManager(zoom_settings)
+        zoom.start_thread()
+        server.zoom = zoom
+        logging.info("Zoom service enabled for cameras %s", ", ".join(sorted(zoom_settings.sources)))
+
+    # The Pi composes its grid locally; the NAS may run only the zoom service.
+    web_only = args.web_only or not _env_bool("CAMERA_WALL_COMPOSE_ENABLED", True)
+    try:
+        if web_only:
+            if not server:
+                logging.error("Web-only mode requires an enabled admin web UI")
+                return 2
+            logging.info("Wall composition disabled; serving the web UI%s only",
+                         " and zoom service" if zoom else "")
             while not supervisor.stop_requested.is_set():
                 time.sleep(0.5)
             return 0
-        finally:
-            _shutdown_server(server, web_thread)
-
-    try:
         return supervisor.run()
     finally:
+        if zoom is not None:
+            zoom.shutdown()
         _shutdown_server(server, web_thread)
 
 

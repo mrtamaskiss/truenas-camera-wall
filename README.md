@@ -268,6 +268,46 @@ VAAPI defaults to constant-quality CQP mode because some TrueNAS Intel drivers o
 
 For Intel hardware acceleration in Docker or TrueNAS, pass `/dev/dri` into the container. If hardware initialization fails, switch back to `software` first to confirm the camera URLs and go2rtc ingest are working.
 
+## Zoom Service for the Raspberry Pi
+
+The same image can serve the Pi's enlarged camera view: a sharp, live-cropped
+H.264 stream made from a camera's main stream. It is off unless
+`CAMERA_ZOOM_ENABLED=true`. Set `CAMERA_WALL_COMPOSE_ENABLED=false` to run only
+the admin web server and the zoom service, without the wall compositor.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `CAMERA_ZOOM_TOKEN` | required | Bearer token for the zoom API, at least 16 characters; separate from the admin password |
+| `CAMERA_ZOOM_SOURCES` | required | `1=rtsp://127.0.0.1:8554/cam_1_M 2=...`; camera id to source URL |
+| `CAMERA_ZOOM_OUTPUT_URL` | required | go2rtc publish target, e.g. `rtsp://127.0.0.1:8554/camera_zoom` |
+| `CAMERA_ZOOM_WIDTH` / `HEIGHT` | 1280 / 720 | Encoded output size |
+| `CAMERA_ZOOM_QP`, `CAMERA_ZOOM_GOP` | 24, 25 | VAAPI CQP quality and keyframe interval |
+| `CAMERA_ZOOM_MAX` | 4 | Largest zoom factor |
+| `CAMERA_ZOOM_IDLE_SECONDS` | 30 | Stop a session without requests or heartbeats |
+| `CAMERA_ZOOM_DEVICE`, `CAMERA_ZOOM_ZMQ_PORT` | `/dev/dri/renderD128`, 5556 | VAAPI device and local filter-control port |
+
+API (on the admin port, `Authorization: Bearer <token>`):
+
+- `POST /api/zoom` `{"camera": "1", "zoom": 2, "cx": 0.4, "cy": 0.6}` starts or
+  updates the session and acts as the heartbeat. `cx`/`cy` are the view centre
+  as fractions of the full frame; they are clamped to keep the window inside it.
+- `POST /api/zoom/release` stops it; `GET /api/zoom` returns its status.
+  `publishing: true` means FFmpeg is writing frames to go2rtc.
+
+One session runs at a time; another camera replaces it. The pipeline is VAAPI
+decode → `hwdownload` → `crop` → `hwupload` → `scale_vaapi` → `h264_vaapi`.
+FFmpeg's `zmq` filter receives live `crop` commands from a small built-in ZMTP
+client bound to `127.0.0.1`, so panning and zoom-level changes do not restart
+the stream. The crop height follows its width (`h=ow*ih/iw`) and offsets are
+fractions of the free range, so one zoom change is a single command. The crop
+starts at the full frame so its upload pool fits every later, smaller window.
+Measured on the i7-7700 for 20 s of the Vigi 2880×1620 HEVC main: ~0.8 s CPU
+without cropping, ~4.6 s with the CPU crop, ~22 s with libx264.
+
+Add an empty `camera_zoom:` stream next to `camera_wall:` in go2rtc and use
+host networking (or equivalent) so the container reaches go2rtc and keeps the
+zmq port local. The app requires the non-free Intel driver (see below).
+
 ## Input Hardware Decode
 
 Set `ffmpeg.input_hwaccel` or `CAMERA_WALL_INPUT_HWACCEL` to:

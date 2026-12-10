@@ -32,7 +32,14 @@
   with RTSP 404 and only the software transcode worked). `VLC_AVCODEC_OPTIONS={num_capture_buffers=8}`
   and `--no-disable-screensaver` are deployed; the Pi uses `cma-320`. CmaFree
   understates usable CMA (movable pages), so do not gate on it by default.
-  See `raspberry-player/measurements/zoom-cma-20261210.md`. The optional GPU
+  See `raspberry-player/measurements/zoom-cma-20261210.md`.
+  `GRID_ZOOM_API` switches the enlarged view to the camera-wall app's zoom
+  service (`src/camera_wall/zoom.py`, `raspberry-player/zoom_client.py`): the Pi
+  opens `camera_zoom` only after the NAS reports publishing; drag pans, double
+  tap cycles 1/2/3×, single tap returns after 0.35 s. NAS calls stay off the
+  controller thread. The NAS pipeline must keep the full-frame initial crop
+  (upload pool sizing), `h=ow*ih/iw`, localhost zmq and the non-free Intel
+  driver; `CAMERA_WALL_COMPOSE_ENABLED=false` runs it without the wall. The optional GPU
   trace collector costs ~10 points of total CPU while running; it was stopped
   and disabled on the deployed Pi on 2026-12-10 at the user's request
   (`sudo systemctl enable --now camwall-gpu-collector.service` restores it).

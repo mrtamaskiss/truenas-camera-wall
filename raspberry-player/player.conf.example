@@ -7,6 +7,11 @@ STREAM_URLS="rtsp://192.168.64.10:8554/cam_1_S rtsp://192.168.64.10:8554/cam_2_S
 # GRID_NETWORK_CACHING_MS=1000
 # Optional sharper stream per tile while enlarged; - disables a tile.
 # GRID_ZOOM_URLS="rtsp://192.168.64.10:8554/cam_1_zoom rtsp://192.168.64.10:8554/cam_2_zoom rtsp://192.168.64.10:8554/cam_3_zoom rtsp://192.168.64.10:8554/cam_4_M"
+# Or use the NAS zoom service (pan/zoom); see README "NAS zoom service".
+# GRID_ZOOM_API=http://192.168.64.10:8088/api/zoom
+# GRID_ZOOM_TOKEN=change-me-to-a-long-random-token
+# GRID_ZOOM_STREAM=rtsp://192.168.64.10:8554/camera_zoom
+# GRID_ZOOM_CAMERAS="1 2 3 4"
 # Fewer hardware-decoder frame buffers (default 20) to save CMA; measured on a Pi 3B.
 # VLC_AVCODEC_OPTIONS={num_capture_buffers=8}
 # Match only the intended touchscreen. Empty disables touchscreen input.
