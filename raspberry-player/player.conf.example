@@ -12,6 +12,7 @@ STREAM_URLS="rtsp://192.168.64.10:8554/cam_1_S rtsp://192.168.64.10:8554/cam_2_S
 # GRID_ZOOM_TOKEN=change-me-to-a-long-random-token
 # GRID_ZOOM_STREAM=rtsp://192.168.64.10:8554/camera_zoom
 # GRID_ZOOM_CAMERAS="1 2 3 4"
+# GRID_ZOOM_LINGER_SECONDS=60
 # Fewer hardware-decoder frame buffers (default 20) to save CMA; measured on a Pi 3B.
 # VLC_AVCODEC_OPTIONS={num_capture_buffers=8}
 # Match only the intended touchscreen. Empty disables touchscreen input.

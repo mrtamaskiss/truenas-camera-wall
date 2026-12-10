@@ -36,7 +36,8 @@
   `GRID_ZOOM_API` switches the enlarged view to the camera-wall app's zoom
   service (`src/camera_wall/zoom.py`, `raspberry-player/zoom_client.py`): the Pi
   opens `camera_zoom` only after the NAS reports publishing; drag pans, double
-  tap cycles 1/2/3×, single tap returns after 0.35 s. NAS calls stay off the
+  tap cycles 1/2/3×, single tap returns after 0.35 s. The NAS session lingers
+  `GRID_ZOOM_LINGER_SECONDS` (60) after returning; re-enlarging resets the view. NAS calls stay off the
   controller thread. The NAS pipeline must keep the full-frame initial crop
   (upload pool sizing), `h=ow*ih/iw`, localhost zmq and the non-free Intel
   driver; `CAMERA_WALL_COMPOSE_ENABLED=false` runs it without the wall. The optional GPU

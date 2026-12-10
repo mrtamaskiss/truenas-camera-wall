@@ -390,10 +390,39 @@ class ApiZoomTests(unittest.TestCase):
         self.player.handle_touch(("tap", 0.5, 0.5), 3.0)
         self.player.step_hd(3.2)
         self.assertEqual(self.player.zoom, 0)
-        self.player.step_hd(3.4)
+        with patch("grid_player.time.monotonic", return_value=3.4):
+            self.player.step_hd(3.4)
         self.assertIsNone(self.player.zoom)
-        self.player.zoom_client.set.assert_called_with(None)
         self.assertEqual(self.player.view, View())
+        # The NAS transcode lingers for 60 s before it is released.
+        self.assertNotEqual(self.player.zoom_client.set.call_args.args, (None,))
+        self.player.step_hd(63.0)
+        self.assertNotEqual(self.player.zoom_client.set.call_args.args, (None,))
+        self.player.step_hd(63.5)
+        self.player.zoom_client.set.assert_called_with(None)
+
+    def test_reenlarging_during_linger_reuses_session_and_resets_view(self):
+        self.player.zoom_client.publishing.return_value = True
+        self.enlarge()
+        self.player.handle_touch(("tap", 0.7, 0.6), 1.0)
+        self.player.handle_touch(("tap", 0.7, 0.6), 1.2)
+        self.assertEqual(self.player.view.zoom, 2.0)
+        with patch("grid_player.time.monotonic", return_value=2.0):
+            self.player.handle_touch(("tap", 0.5, 0.5), 2.0)
+            self.player.step_hd(2.4)
+        self.assertIsNone(self.player.zoom)
+        self.enlarge(now=10.0)
+        self.assertIsNone(self.player.release_at)
+        self.player.zoom_client.set.assert_called_with("1", View())
+        self.player.step_hd(70)
+        self.assertNotEqual(self.player.zoom_client.set.call_args.args, (None,))
+
+    def test_zero_linger_releases_immediately(self):
+        self.player.zoom_linger = 0
+        self.enlarge()
+        self.player.handle_touch(("tap", 0.5, 0.5), 1.0)
+        self.player.step_hd(1.4)
+        self.player.zoom_client.set.assert_called_with(None)
 
     def test_tile_without_nas_camera_returns_on_single_tap(self):
         self.enlarge(0.8, 0.8)

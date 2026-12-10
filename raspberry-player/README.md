@@ -91,7 +91,11 @@ the substream stays. A dropped sharp stream is requested again after 5 seconds.
 While enlarged: drag pans (at 2× and 3×), a double tap cycles 1× → 2× → 3× → 1×
 around the tapped point, and a single tap returns to the grid after a 0.35 s
 double-tap window. Requests are coalesced and sent with a heartbeat every 10 s;
-the NAS stops an idle session after 30 s. `GRID_DISPLAY_ASPECT` (1.6) and
+the NAS stops an idle session after 30 s. After returning to the grid the Pi
+keeps the NAS session for `GRID_ZOOM_LINGER_SECONDS` (default 60, 0 releases at
+once), so enlarging the same camera again skips the NAS start-up; the view is
+reset to 1× on the next enlargement. This costs about a quarter of one NAS core
+for that minute; VLC itself closes immediately. `GRID_DISPLAY_ASPECT` (1.6) and
 `GRID_VIDEO_ASPECT` (16/9) map taps through the letterbox. Pans reach the screen
 after the encoder, network and VLC buffer; `GRID_ZOOM_NETWORK_CACHING_MS` can
 lower the sharp stream's buffer. Translucent on-screen controls are a planned

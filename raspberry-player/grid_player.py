@@ -101,6 +101,12 @@ class GridPlayer:
         self.hd_wait_since = None
         self.pending_tap = None
         self.ignore_taps_until = 0.0
+        # Keep the NAS transcode warm after returning to the grid, so enlarging
+        # the same camera again skips the NAS start-up. 0 releases at once.
+        self.zoom_linger = float(env.get("GRID_ZOOM_LINGER_SECONDS", "60"))
+        if not 0 <= self.zoom_linger <= 600:
+            raise ValueError("GRID_ZOOM_LINGER_SECONDS must be between 0 and 600.")
+        self.release_at = None
         self.hd = None
         self.hd_ready = False
         self.hd_poll_at = 0.0
@@ -162,13 +168,18 @@ class GridPlayer:
         self.hd = None
         self.hd_ready = False
 
-    def end_zoom(self):
+    def end_zoom(self, linger=False):
         self.stop_hd()
         self.hd_wait_since = None
         self.pending_tap = None
         self.view = View()
         if self.zoom_client is not None:
-            self.zoom_client.set(None)
+            if linger and self.zoom_linger > 0:
+                # The client keeps heartbeating the last request until then.
+                self.release_at = time.monotonic() + self.zoom_linger
+            else:
+                self.release_at = None
+                self.zoom_client.set(None)
 
     def set_view(self, view):
         self.view = view
@@ -205,6 +216,9 @@ class GridPlayer:
             self.set_view(self.view.panned(dx * (unit[0] - origin[0]), dy * (unit[1] - origin[1])))
 
     def step_hd(self, now):
+        if self.release_at is not None and self.zoom is None and now >= self.release_at:
+            self.release_at = None
+            self.zoom_client.set(None)
         if self.pending_tap is not None and now - self.pending_tap > DOUBLE_TAP_SECONDS:
             self.pending_tap = None
             if self.zoom is not None:
@@ -276,7 +290,7 @@ class GridPlayer:
                 return
             self.zoom = None
             # The restored quadrant appears once the sharp window above it closes.
-            self.end_zoom()
+            self.end_zoom(linger=True)
         else:
             tile = self.tiles[index]
             decoder = tile.decoder
@@ -286,7 +300,9 @@ class GridPlayer:
             if not decoder.activate() or not decoder.fullscreen(True):
                 return
             self.zoom = index
-            self.view = View()
+            self.release_at = None
+            # A lingering NAS session may still hold the previous crop.
+            self.set_view(View())
             self.ignore_taps_until = began + ZOOM_IN_TAP_GUARD_SECONDS
             self.start_hd(index, began)
         self.last_switch_ms = round((time.monotonic() - began) * 1000)
