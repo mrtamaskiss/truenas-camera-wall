@@ -130,7 +130,8 @@ guards do not treat it as a failed output.
 The deployed Pi runs without the HDMI panel and without the desktop taskbar:
 its user `~/.config/labwc/autostart` repeats the stock pcmanfm-pi, kanshi and
 lxsession-xdg-autostart lines but not `wf-panel-pi`, which otherwise moved
-onto the camera grid once HDMI was unplugged.
+onto the camera grid once HDMI was unplugged. The HDMI display guard is disabled there
+(`DISPLAY_OUTPUT` / `DISPLAY_MODE` commented out).
 
 ### Decoder buffers
 

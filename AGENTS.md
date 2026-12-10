@@ -57,7 +57,12 @@
   moved onto the camera grid, so `~/.config/labwc/autostart` (which replaces
   `/etc/xdg/labwc/autostart`) keeps pcmanfm-pi, kanshi and
   lxsession-xdg-autostart but omits `wf-panel-pi`. Keep those three lines when
-  editing it; delete the file to restore the stock desktop with the taskbar. NAS calls stay off the
+  editing it; delete the file to restore the stock desktop with the taskbar.
+- With the HDMI panel gone, the display guard was disabled on 2026-12-10 by
+  commenting out `DISPLAY_OUTPUT` / `DISPLAY_MODE` in the private player config
+  (`camwall-display.service` now exits as disabled). The recovery guard's
+  desktop-reset path therefore never qualifies; its kernel-stall reboot path is
+  unchanged. Uncomment both lines to re-enable it for a reconnected HDMI panel. NAS calls stay off the
   controller thread. The NAS pipeline crops VAAPI frames on the GPU
   (trixie FFmpeg 7.1; no hwdownload/hwupload), keeps `h=ow*ih/iw`, localhost
   zmq and the non-free Intel driver; `CAMERA_WALL_COMPOSE_ENABLED=false` runs it without the wall. The optional GPU
