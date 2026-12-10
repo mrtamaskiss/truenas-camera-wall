@@ -1,0 +1,39 @@
+{
+  "timestamp": 1795728686.4697578,
+  "diagnostic_read_only": true,
+  "runtime_changed": false,
+  "brightness_changed": false,
+  "wiring_changed": false,
+  "display_power_cycled": false,
+  "panel_power_source": "Pi 5V/GND header, confirmed by user",
+  "pi_supply": "User-reported official micro-USB supply; label and exact rating not inspected",
+  "hdmi_panel_power_source": "unconfirmed",
+  "undervoltage_detected_local": "2026-11-26 22:18:13 Europe/Budapest",
+  "voltage_normalised_local": "2026-11-26 22:18:19 Europe/Budapest",
+  "wifi_power_save_changed_local": "2026-11-26 22:19:49 Europe/Budapest",
+  "current_alarm": "0",
+  "player": {
+    "camera": "cam_4_S",
+    "index": 4,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": 5,
+    "preload_ready": true,
+    "vlc_processes": 2,
+    "last_switch_ms": 1261,
+    "last_error": null,
+    "unavailable_indices": [],
+    "heartbeat_monotonic": 15223.641160409,
+    "frame_age_seconds": 0.91,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "services": [
+    "active",
+    "active"
+  ],
+  "config_sha256": "1e0130f369fab2f227d2c60eb06f6c1a51f343fa9c89bf07210a4f99962c0c53",
+  "player_sha256": "d5eb3cbfb4d984b46c2e756a45eacb3592913f49ef6f9aeb078b51a6d14d8405"
+}

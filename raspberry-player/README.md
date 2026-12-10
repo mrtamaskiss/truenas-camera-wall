@@ -96,8 +96,33 @@ reset to 1× on the next enlargement. This costs about a quarter of one NAS core
 for that minute; VLC itself closes immediately. `GRID_DISPLAY_ASPECT` (1.6) and
 `GRID_VIDEO_ASPECT` (16/9) map taps through the letterbox. Pans reach the screen
 after the encoder, network and VLC buffer; `GRID_ZOOM_NETWORK_CACHING_MS` can
-lower the sharp stream's buffer. Translucent on-screen controls are a planned
-alternative to the gestures.
+lower the sharp stream's buffer.
+
+### On-screen buttons and screen off
+
+Faint, round buttons are drawn by the overlay helper as small layer-shell
+surfaces above the video; they take no input themselves, and the controller
+hit-tests taps against the same layout (`GRID_BUTTONS`, `ZOOM_*_BUTTON(S)` in
+`grid_player.py`, with a 1.5× touch radius):
+
+- Grid: a power button at the centre, where the four tiles meet, switches the
+  screens off. The DSI backlight goes to 0 through sysfs (the `video` group can
+  write it), and each output in `SCREEN_OFF_OUTPUTS` (deployed: `HDMI-A-1`) is
+  put into power-off with `wlopm`. VLC keeps decoding, so waking is instant.
+- While dark, any touch wakes the screens at contact. That touch, and taps
+  within 1.2 s, select nothing. Other touchscreens (`SCREEN_WAKE_DEVICES`,
+  default `auto`) are grabbed while dark, so they also wake the screens
+  without clicking the desktop.
+- Enlarged: bottom left returns to the grid at once; with the NAS zoom service,
+  bottom right `−` / `+` step through 1×/2×/3× around the current centre.
+  Gestures keep working alongside.
+
+`SCREEN_OFF_BACKLIGHTS` (default `auto`: every `/sys/class/backlight` device)
+selects backlights. The saved brightness is kept in
+`$XDG_RUNTIME_DIR/camwall-screens.json`, so a controller restarted while dark
+turns the screens back on. With `wlopm` power-off the HDMI DRM connector reads
+`disabled`, but wlr-randr still reports it enabled, so the display and recovery
+guards do not treat it as a failed output.
 
 ### Decoder buffers
 
@@ -285,6 +310,7 @@ Run the installer as the graphical desktop user, **without sudo**. It installs:
 | `grid_player.py` | `~/.local/lib/camwall-player/grid_player.py` |
 | `loading_indicator.py` | `~/.local/lib/camwall-player/loading_indicator.py` |
 | `zoom_client.py` | `~/.local/lib/camwall-player/zoom_client.py` |
+| `screen_power.py` | `~/.local/lib/camwall-player/screen_power.py` |
 | `display_guard.py` | `~/.local/lib/camwall-player/display_guard.py` |
 | `camwall-player.service` | `~/.config/systemd/user/camwall-player.service` |
 | `camwall-display.service` | `~/.config/systemd/user/camwall-display.service` |
@@ -753,6 +779,7 @@ rm -f ~/.config/systemd/user/camwall-player.service \
       ~/.local/lib/camwall-player/loading_indicator.py \
       ~/.local/lib/camwall-player/grid_player.py \
       ~/.local/lib/camwall-player/zoom_client.py \
+      ~/.local/lib/camwall-player/screen_power.py \
       ~/.local/lib/camwall-player/display_guard.py \
       ~/.config/camwall-player/player.conf
 systemctl --user daemon-reload

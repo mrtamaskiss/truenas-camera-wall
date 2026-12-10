@@ -46,22 +46,36 @@ class LoadingIndicator:
         self.process = subprocess.Popen(args, stdin=subprocess.PIPE, bufsize=0, env=env)
         os.set_blocking(self.process.stdin.fileno(), False)
         self.message = None
+        self.buttons = None
         self.failed = False
 
     def show(self, text):
         if text == self.message or self.failed:
             return
-        data = (json.dumps({"text": text}, ensure_ascii=False) + "\n").encode()
+        if self._send({"text": text}):
+            self.message = text
+
+    def set_buttons(self, buttons):
+        """Faint, non-interactive on-screen buttons; touches stay with the controller."""
+        buttons = [dict(button) for button in buttons]
+        if buttons == self.buttons or self.failed:
+            return
+        if self._send({"buttons": buttons}):
+            self.buttons = buttons
+
+    def _send(self, message):
+        data = (json.dumps(message, ensure_ascii=False) + "\n").encode()
         try:
             # Messages fit PIPE_BUF: a full pipe raises instead of partially
-            # writing a command. Retry the latest desired label next tick.
+            # writing a command. Retry the latest desired state next tick.
             os.write(self.process.stdin.fileno(), data)
-            self.message = text
+            return True
         except BlockingIOError:
-            pass
+            return False
         except OSError as exc:
             self.failed = True
             LOG.warning("Loading indicator unavailable: %s", exc)
+            return False
 
     def hide(self):
         self.show("")
@@ -80,6 +94,49 @@ class LoadingIndicator:
                     self.process.wait(timeout=0.5)
                 except subprocess.TimeoutExpired:
                     LOG.warning("Loading indicator did not stop after SIGKILL")
+
+
+def draw_button(cr, icon, size):
+    """Draw a faint round button; icons are vector strokes, independent of fonts."""
+    import math
+    import cairo
+    cr.set_operator(cairo.OPERATOR_SOURCE)
+    cr.set_source_rgba(0, 0, 0, 0)
+    cr.paint()
+    cr.set_operator(cairo.OPERATOR_OVER)
+    c, r = size / 2, size / 2 - 2
+    cr.arc(c, c, r, 0, 2 * math.pi)
+    cr.set_source_rgba(0, 0, 0, 0.28)
+    cr.fill_preserve()
+    cr.set_line_width(2)
+    cr.set_source_rgba(1, 1, 1, 0.45)
+    cr.stroke()
+    cr.set_source_rgba(1, 1, 1, 0.75)
+    cr.set_line_width(max(2.5, size * 0.045))
+    cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    k = size * 0.22
+    if icon == "power":
+        cr.arc(c, c + k * 0.1, k, -math.pi / 2 + 0.7, -math.pi / 2 - 0.7 + 2 * math.pi)
+        cr.stroke()
+        cr.move_to(c, c - k * 1.15)
+        cr.line_to(c, c - k * 0.15)
+        cr.stroke()
+    elif icon in ("plus", "minus"):
+        cr.move_to(c - k, c)
+        cr.line_to(c + k, c)
+        if icon == "plus":
+            cr.move_to(c, c - k)
+            cr.line_to(c, c + k)
+        cr.stroke()
+    elif icon == "grid":
+        cr.set_line_width(max(2, size * 0.035))
+        cell, gap = k * 0.85, k * 0.3
+        for dx in (-1, 1):
+            for dy in (-1, 1):
+                x = c + (gap / 2 if dx > 0 else -gap / 2 - cell)
+                y = c + (gap / 2 if dy > 0 else -gap / 2 - cell)
+                cr.rectangle(x, y, cell, cell)
+        cr.stroke()
 
 
 def main():
@@ -161,6 +218,47 @@ def main():
         temporary.write_text(json.dumps(value, ensure_ascii=False) + "\n")
         temporary.replace(status_path)
 
+    button_windows = {}
+
+    def update_buttons(specs):
+        """Each button is a small overlay surface, so no full-screen blending is needed."""
+        if monitor is None:
+            specs = []
+        wanted = {spec["id"]: spec for spec in specs}
+        for key in list(button_windows):
+            if key not in wanted or button_windows[key][1] != wanted[key]:
+                button_windows.pop(key)[0].destroy()
+        if not wanted:
+            return
+        geometry = monitor.get_geometry()
+        for key, spec in wanted.items():
+            if key in button_windows:
+                continue
+            size = max(32, int(spec["size"] * geometry.height))
+            button = Gtk.Window(title="Camera control")
+            button.set_decorated(False)
+            button.set_app_paintable(True)
+            button.set_accept_focus(False)
+            if visual is not None:
+                button.set_visual(visual)
+            button.set_size_request(size, size)
+            GtkLayerShell.init_for_window(button)
+            GtkLayerShell.set_monitor(button, monitor)
+            GtkLayerShell.set_namespace(button, "camwall-button")
+            GtkLayerShell.set_layer(button, GtkLayerShell.Layer.OVERLAY)
+            GtkLayerShell.set_anchor(button, GtkLayerShell.Edge.TOP, True)
+            GtkLayerShell.set_anchor(button, GtkLayerShell.Edge.LEFT, True)
+            GtkLayerShell.set_margin(button, GtkLayerShell.Edge.LEFT,
+                                     max(0, int(spec["x"] * geometry.width - size / 2)))
+            GtkLayerShell.set_margin(button, GtkLayerShell.Edge.TOP,
+                                     max(0, int(spec["y"] * geometry.height - size / 2)))
+            GtkLayerShell.set_exclusive_zone(button, 0)
+            GtkLayerShell.set_keyboard_mode(button, GtkLayerShell.KeyboardMode.NONE)
+            button.connect("draw", lambda _w, cr, icon=spec["icon"], px=size: draw_button(cr, icon, px) or True)
+            button.connect("realize", lambda w: w.get_window().input_shape_combine_region(cairo.Region(), 0, 0))
+            button.show_all()
+            button_windows[key] = (button, spec)
+
     pending = bytearray()
     os.set_blocking(0, False)
 
@@ -175,11 +273,17 @@ def main():
                     Gtk.main_quit()
                     return False
                 pending.extend(chunk)
-            latest = None
+            latest = buttons = None
             while b"\n" in pending:
                 line, _, rest = pending.partition(b"\n")
                 pending[:] = rest
-                latest = json.loads(line)["text"]
+                message = json.loads(line)
+                if "text" in message:
+                    latest = message["text"]
+                if "buttons" in message:
+                    buttons = message["buttons"]
+            if buttons is not None:
+                update_buttons(buttons)
             if latest is not None:
                 texts = latest if grid else [latest]
                 for label, text in zip(labels, texts):
@@ -199,6 +303,7 @@ def main():
     try:
         Gtk.main()
     finally:
+        update_buttons([])
         window.destroy()
         status("")
 

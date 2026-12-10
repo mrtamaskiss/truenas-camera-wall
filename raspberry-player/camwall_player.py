@@ -113,6 +113,8 @@ class GestureTracker:
         events = []
         if down and not self.down:
             self.started, self.start, self.last, self.dragging = now, point, point, False
+            # Lets a dark screen wake on contact rather than only at release.
+            events.append(("down",))
         if down and point is not None:
             if self.start is None:
                 self.start = self.last = point

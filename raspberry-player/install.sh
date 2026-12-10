@@ -45,6 +45,7 @@ copy_file camwall_player.py "$HOME/.local/lib/camwall-player/camwall_player.py" 
 copy_file grid_player.py "$HOME/.local/lib/camwall-player/grid_player.py" 644
 copy_file loading_indicator.py "$HOME/.local/lib/camwall-player/loading_indicator.py" 644
 copy_file zoom_client.py "$HOME/.local/lib/camwall-player/zoom_client.py" 644
+copy_file screen_power.py "$HOME/.local/lib/camwall-player/screen_power.py" 644
 copy_file display_guard.py "$HOME/.local/lib/camwall-player/display_guard.py" 644
 if [ ! -e "$HOME/.config/camwall-player/player.conf" ]; then
     copy_file player.conf.example "$HOME/.config/camwall-player/player.conf" 600

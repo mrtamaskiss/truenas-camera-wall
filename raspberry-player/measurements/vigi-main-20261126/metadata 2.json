@@ -1,0 +1,8 @@
+{
+  "config_backup": "/home/pi/.local/state/camwall-player/vigi-main-20261126/player.conf.before-1795723168813452414",
+  "config_sha256": "1e0130f369fab2f227d2c60eb06f6c1a51f343fa9c89bf07210a4f99962c0c53",
+  "player_sha256": "d5eb3cbfb4d984b46c2e756a45eacb3592913f49ef6f9aeb078b51a6d14d8405",
+  "preload_next": "1",
+  "preload_exclude": "",
+  "renderer": "gles2"
+}

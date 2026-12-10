@@ -39,7 +39,13 @@
   service (`src/camera_wall/zoom.py`, `raspberry-player/zoom_client.py`): the Pi
   opens `camera_zoom` only after the NAS reports publishing; drag pans, double
   tap cycles 1/2/3×, single tap returns after 0.35 s. The NAS session lingers
-  `GRID_ZOOM_LINGER_SECONDS` (60) after returning; re-enlarging resets the view. NAS calls stay off the
+  `GRID_ZOOM_LINGER_SECONDS` (60) after returning; re-enlarging resets the view.
+  Faint overlay buttons (`loading_indicator.py` small OVERLAY surfaces, no input)
+  are hit-tested by the controller: grid centre power button, zoom back/−/+.
+  `screen_power.py` darkens the DSI backlight via sysfs and `SCREEN_OFF_OUTPUTS`
+  via wlopm while VLC keeps decoding; any touch wakes at contact and that touch
+  selects nothing. Never disable outputs for screen-off (that would move VLC
+  windows and trip the display guards). NAS calls stay off the
   controller thread. The NAS pipeline crops VAAPI frames on the GPU
   (trixie FFmpeg 7.1; no hwdownload/hwupload), keeps `h=ow*ih/iw`, localhost
   zmq and the non-free Intel driver; `CAMERA_WALL_COMPOSE_ENABLED=false` runs it without the wall. The optional GPU

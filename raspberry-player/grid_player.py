@@ -13,6 +13,7 @@ from camwall_player import (CANDIDATE_TIMEOUT_SECONDS, Decoder, LOG, camera_urls
                             find_touch, notify_watchdog,
                             remove_stale_endpoints)
 from loading_indicator import LoadingIndicator
+from screen_power import ScreenPower
 from zoom_client import View, ZoomClient, screen_to_video
 
 # Grid tiles are independent, so a brief network drop should recover quickly.
@@ -28,6 +29,16 @@ API_RETRY_SECONDS = 5
 DOUBLE_TAP_SECONDS = 0.35
 # Ignore a quick second tap right after a tile was enlarged.
 ZOOM_IN_TAP_GUARD_SECONDS = 0.4
+# The touch that wakes dark screens must not also select something.
+WAKE_TAP_GUARD_SECONDS = 1.2
+# Faint on-screen buttons: centre as fractions of the display, size as a
+# fraction of its height. Touches within HIT_SCALE x radius count as presses.
+BUTTON_SIZE = 0.09
+BUTTON_HIT_SCALE = 1.5
+GRID_BUTTONS = ({"id": "power", "icon": "power", "x": 0.5, "y": 0.5, "size": BUTTON_SIZE},)
+ZOOM_BACK_BUTTON = {"id": "back", "icon": "grid", "x": 0.055, "y": 0.9, "size": BUTTON_SIZE}
+ZOOM_LEVEL_BUTTONS = ({"id": "minus", "icon": "minus", "x": 0.87, "y": 0.9, "size": BUTTON_SIZE},
+                      {"id": "plus", "icon": "plus", "x": 0.945, "y": 0.9, "size": BUTTON_SIZE})
 
 
 def cma_free_mib(path="/proc/meminfo"):
@@ -107,6 +118,7 @@ class GridPlayer:
         if not 0 <= self.zoom_linger <= 600:
             raise ValueError("GRID_ZOOM_LINGER_SECONDS must be between 0 and 600.")
         self.release_at = None
+        self.screens = ScreenPower(env)
         self.hd = None
         self.hd_ready = False
         self.hd_poll_at = 0.0
@@ -191,11 +203,54 @@ class GridPlayer:
     def video_point(self, x, y):
         return screen_to_video(x, y, self.display_aspect, self.video_aspect)
 
+    def buttons(self):
+        if self.screens.is_off:
+            return []
+        if self.zoom is None:
+            return list(GRID_BUTTONS)
+        if self.zoom_client is not None and self.zoom_cameras[self.zoom] is not None:
+            return [ZOOM_BACK_BUTTON, *ZOOM_LEVEL_BUTTONS]
+        return [ZOOM_BACK_BUTTON]
+
+    def button_at(self, x, y):
+        for button in self.buttons():
+            dx = (x - button["x"]) * self.display_aspect
+            dy = y - button["y"]
+            if (dx * dx + dy * dy) ** 0.5 <= button["size"] / 2 * BUTTON_HIT_SCALE:
+                return button["id"]
+        return None
+
+    def press(self, button):
+        self.pending_tap = None
+        if button == "power":
+            self.screens.off(self.touch.device.path if self.touch is not None else None)
+        elif button == "back" and self.zoom is not None:
+            self.tap(self.zoom)
+        elif button in ("plus", "minus") and self.zoom is not None:
+            levels = (1.0, 2.0, 3.0)
+            step = 1 if button == "plus" else -1
+            index = min(range(len(levels)), key=lambda i: abs(levels[i] - self.view.zoom))
+            zoom = levels[min(max(index + step, 0), len(levels) - 1)]
+            self.set_view(View(zoom, self.view.cx, self.view.cy).clamped())
+            LOG.info("Zoom %.0fx on camera %d", zoom, self.zoom + 1)
+
+    def wake(self, now):
+        self.screens.on()
+        self.ignore_taps_until = now + WAKE_TAP_GUARD_SECONDS
+        self.pending_tap = None
+
     def handle_touch(self, event, now):
         kind = event[0]
+        if self.screens.is_off:
+            self.wake(now)
+            return
         if kind == "tap":
             _, x, y = event
             if now < self.ignore_taps_until:
+                return
+            button = self.button_at(x, y)
+            if button is not None:
+                self.press(button)
                 return
             if self.zoom is None:
                 self.tap(2 * (y >= 0.5) + (x >= 0.5))
@@ -266,6 +321,7 @@ class GridPlayer:
             "vlc_processes": sum(tile.decoder is not None for tile in self.tiles) + (self.hd is not None),
             "zoom_hd": ("requested" if self.hd is None and self.hd_wait_since is not None else
                         None if self.hd is None else "ready" if self.hd_ready else "loading"),
+            "screens_off": self.screens.is_off,
             "zoom_view": None if self.zoom is None else {
                 "zoom": self.view.zoom, "cx": round(self.view.cx, 4), "cy": round(self.view.cy, 4)},
             "tiles": [{"camera": i + 1, "ready": tile.ready, "offline": tile.offline,
@@ -351,6 +407,7 @@ class GridPlayer:
                     self.fail_tile(index, now, "player_start_failed")
         self.step_hd(now)
         if self.feedback is not None:
+            self.feedback.set_buttons(self.buttons())
             self.feedback.show(tuple(
                 "" if tile.ready else f"{index + 1}. kamera\n"
                 + ("Nem elérhető" if tile.offline else "Betöltés…")
@@ -368,6 +425,7 @@ class GridPlayer:
         for signum in (signal.SIGUSR1, signal.SIGUSR2):
             signal.signal(signum, signal.SIG_IGN)
         scan_at = state_at = 0.0
+        self.screens.restore_after_restart()
         if self.zoom_client is not None:
             self.zoom_client.start()
         try:
@@ -385,12 +443,18 @@ class GridPlayer:
                 if self.touch is None and self.touch_name and now >= scan_at:
                     self.touch = find_touch(self.touch_name, grid=True)
                     scan_at = now + 5
-                if self.touch is None:
+                wake_fds = self.screens.wake_fds()
+                if self.touch is None and not wake_fds:
                     time.sleep(0.1)
                     continue
                 try:
-                    readable, _, _ = select.select([self.touch.device.fd], [], [], 0.1)
-                    if readable:
+                    fds = wake_fds + ([self.touch.device.fd] if self.touch is not None else [])
+                    readable, _, _ = select.select(fds, [], [], 0.1)
+                    for fd in readable:
+                        if fd in wake_fds:
+                            if self.screens.drain(fd):
+                                self.wake(time.monotonic())
+                            continue
                         for event in self.touch.read():
                             self.handle_touch(event, time.monotonic())
                 except BlockingIOError:
@@ -405,6 +469,7 @@ class GridPlayer:
             if self.feedback is not None:
                 self.feedback.close()
             self.end_zoom()
+            self.screens.on()
             if self.zoom_client is not None:
                 self.zoom_client.close()
             for tile in self.tiles:

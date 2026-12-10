@@ -1,0 +1,41 @@
+{
+  "timestamp": 1795728127.9272282,
+  "player_config_byte_identical": true,
+  "config_mode": "0o600",
+  "player_code_unchanged": true,
+  "players": [
+    {
+      "pid": 34169,
+      "camera": "camera_wall",
+      "decoder_devices": [
+        {
+          "path": "/dev/video10",
+          "device": "bcm2835-codec-decode"
+        }
+      ]
+    },
+    {
+      "pid": 34266,
+      "camera": "cam_1_S",
+      "decoder_devices": [
+        {
+          "path": "/dev/video10",
+          "device": "bcm2835-codec-decode"
+        }
+      ]
+    }
+  ],
+  "services": [
+    "active",
+    "active"
+  ],
+  "hvs_underrun": "0",
+  "wifi_profile_power_save": "disable",
+  "wifi_runtime_power_save": "Power save: off",
+  "wifi_driver_error_lines_since_mitigation": 0,
+  "script_hashes": {
+    "profile_next.py": "b78cb43d618479a6d8a7289c27ba2a58eafcc7aca3896e89a0ca7143bdf4ae9b",
+    "followup.py": "de3301f32225b4d68f2455dc53ca2a333a67e68edf68319234b140c46281efaa",
+    "wall_validation.py": "2a2004dd78ba0fab46616a4434ad1411ec44248c30745a2103f2c9c44030d935"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "timestamp": 1795723555.4197814,
+  "config_byte_identical": true,
+  "config_mode": "0600",
+  "player_code_unchanged": true,
+  "current_names": [
+    "camera_wall",
+    "cam_1_S"
+  ],
+  "progress_before": {
+    "camera_wall": {
+      "decoded": 5623,
+      "displayed": 2824,
+      "lost": 1
+    },
+    "cam_1_S": {
+      "decoded": 9245,
+      "displayed": 4611,
+      "lost": 1
+    }
+  },
+  "progress_after": {
+    "camera_wall": {
+      "decoded": 5683,
+      "displayed": 2854,
+      "lost": 1
+    },
+    "cam_1_S": {
+      "decoded": 9337,
+      "displayed": 4657,
+      "lost": 1
+    }
+  },
+  "services": [
+    "active",
+    "active"
+  ],
+  "temperature_c": 78.978,
+  "hvs_underrun": "0",
+  "bench_sha256": "6716b58a23e6f2a7d155b65dce613b68b673ffd85bec93be599c6198b5d3ae36"
+}

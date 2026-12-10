@@ -253,15 +253,15 @@ class GridPlaybackTests(unittest.TestCase):
 class GestureTests(unittest.TestCase):
     def test_drag_emits_moves_without_a_tap_and_still_touch_is_a_tap(self):
         tracker = GestureTracker()
-        self.assertEqual(tracker.update(True, (0.5, 0.5), 0), [])
+        self.assertEqual(tracker.update(True, (0.5, 0.5), 0), [("down",)])
         self.assertEqual(tracker.update(True, (0.51, 0.5), 0.05), [])
         moved = tracker.update(True, (0.6, 0.45), 0.1)
         self.assertEqual(moved[0][0], "move")
         self.assertAlmostEqual(moved[0][1], 0.09)
         self.assertEqual(tracker.update(False, (0.6, 0.45), 0.2), [])
-        self.assertEqual(tracker.update(True, (0.2, 0.3), 1), [])
+        self.assertEqual(tracker.update(True, (0.2, 0.3), 1), [("down",)])
         self.assertEqual(tracker.update(False, (0.21, 0.3), 1.1), [("tap", 0.2, 0.3)])
-        self.assertEqual(tracker.update(True, (0.2, 0.3), 1.2), [])
+        self.assertEqual(tracker.update(True, (0.2, 0.3), 1.2), [("down",)])
         self.assertEqual(tracker.update(False, (0.2, 0.3), 1.25), [("tap", 0.2, 0.3)])
 
 
@@ -430,3 +430,106 @@ class ApiZoomTests(unittest.TestCase):
         self.player.zoom_client.set.assert_not_called()
         self.player.handle_touch(("tap", 0.5, 0.5), 1.0)
         self.assertIsNone(self.player.zoom)
+
+
+class ButtonTests(unittest.TestCase):
+    def setUp(self):
+        sources = " ".join(f"rtsp://camera{i}/stream2" for i in range(4))
+        self.player = GridPlayer({"GRID_STREAM_URLS": sources,
+                                  "GRID_ZOOM_API": "http://nas:8088/api/zoom",
+                                  "GRID_ZOOM_TOKEN": "t" * 16,
+                                  "GRID_ZOOM_STREAM": "rtsp://nas:8554/camera_zoom",
+                                  "GRID_ZOOM_CAMERAS": "1 2 3 -"})
+        self.player.write_state = Mock()
+        self.player.zoom_client = Mock(publishing=Mock(return_value=False))
+        self.player.screens = Mock(is_off=False)
+        self.player.screens.off.side_effect = lambda *_: setattr(self.player.screens, "is_off", True)
+        self.player.screens.on.side_effect = lambda: setattr(self.player.screens, "is_off", False)
+        for tile in self.player.tiles:
+            tile.decoder = Mock(last_progress=1.0, alive=Mock(return_value=True), ready=Mock(return_value=True),
+                                activate=Mock(return_value=True), fullscreen=Mock(return_value=True))
+            tile.ready = True
+
+    def test_grid_power_button_darkens_and_any_touch_wakes_without_selecting(self):
+        self.assertEqual([b["id"] for b in self.player.buttons()], ["power"])
+        self.player.handle_touch(("tap", 0.51, 0.49), 1.0)
+        self.player.screens.off.assert_called_once()
+        self.assertIsNone(self.player.zoom)
+        self.assertEqual(self.player.buttons(), [])
+        self.player.handle_touch(("down",), 5.0)
+        self.player.screens.on.assert_called_once()
+        self.player.handle_touch(("tap", 0.2, 0.2), 5.3)
+        self.assertIsNone(self.player.zoom)
+        with patch("grid_player.time.monotonic", return_value=7.0):
+            self.player.handle_touch(("tap", 0.2, 0.2), 7.0)
+        self.assertEqual(self.player.zoom, 0)
+
+    def test_zoom_buttons_return_at_once_and_step_zoom_levels(self):
+        with patch("grid_player.time.monotonic", return_value=0.0):
+            self.player.handle_touch(("tap", 0.2, 0.2), 0.0)
+        self.assertEqual([b["id"] for b in self.player.buttons()], ["back", "minus", "plus"])
+        self.player.handle_touch(("tap", 0.945, 0.9), 1.0)
+        self.assertEqual(self.player.view.zoom, 2.0)
+        self.player.handle_touch(("tap", 0.945, 0.9), 1.5)
+        self.player.handle_touch(("tap", 0.945, 0.9), 2.0)
+        self.assertEqual(self.player.view.zoom, 3.0)
+        self.player.zoom_client.set.assert_called_with("1", self.player.view)
+        self.player.handle_touch(("tap", 0.87, 0.9), 2.5)
+        self.assertEqual(self.player.view.zoom, 2.0)
+        self.assertIsNone(self.player.pending_tap)
+        with patch("grid_player.time.monotonic", return_value=3.0):
+            self.player.handle_touch(("tap", 0.055, 0.9), 3.0)
+        self.assertIsNone(self.player.zoom)
+
+    def test_tile_without_nas_zoom_only_shows_back(self):
+        with patch("grid_player.time.monotonic", return_value=0.0):
+            self.player.handle_touch(("tap", 0.8, 0.8), 0.0)
+        self.assertEqual([b["id"] for b in self.player.buttons()], ["back"])
+
+    def test_step_sends_current_buttons_to_overlay(self):
+        self.player.feedback = Mock()
+        self.player.step(1.0)
+        self.player.feedback.set_buttons.assert_called_with(list(self.player.buttons()))
+
+
+class ScreenPowerTests(unittest.TestCase):
+    def test_backlight_and_outputs_off_then_restored_also_after_restart(self):
+        from screen_power import ScreenPower
+        with TemporaryDirectory() as folder:
+            root = Path(folder) / "backlight"
+            panel = root / "10-0045"
+            panel.mkdir(parents=True)
+            (panel / "brightness").write_text("200\n")
+            (panel / "max_brightness").write_text("255\n")
+            runner = Mock()
+            env = {"XDG_RUNTIME_DIR": folder, "SCREEN_OFF_OUTPUTS": "HDMI-A-1"}
+            device = Mock(fd=42, read=Mock(return_value=iter([object()])))
+            screens = ScreenPower(env, runner=runner, backlight_root=root,
+                                  device_finder=lambda names, exclude: [device])
+            screens.off("/dev/input/event3")
+            self.assertTrue(screens.is_off)
+            self.assertEqual((panel / "brightness").read_text().strip(), "0")
+            self.assertEqual(runner.call_args.args[0], ["wlopm", "--off", "HDMI-A-1"])
+            self.assertEqual(screens.wake_fds(), [42])
+            self.assertTrue(screens.drain(42))
+            screens2 = ScreenPower(env, runner=runner, backlight_root=root)
+            screens2.restore_after_restart()
+            self.assertEqual((panel / "brightness").read_text().strip(), "200")
+            self.assertEqual(runner.call_args.args[0], ["wlopm", "--on", "HDMI-A-1"])
+            self.assertFalse(screens2.is_off)
+            screens.on()
+            device.close.assert_called_once_with()
+            self.assertEqual(screens.wake_fds(), [])
+
+
+class OverlayButtonTests(unittest.TestCase):
+    def test_buttons_are_sent_once_until_they_change(self):
+        from loading_indicator import LoadingIndicator
+        with patch("loading_indicator.subprocess.Popen"), patch("loading_indicator.os.set_blocking"), \
+                patch("loading_indicator.os.write") as write:
+            indicator = LoadingIndicator(grid_output="DSI-1")
+            indicator.set_buttons([{"id": "power"}])
+            indicator.set_buttons([{"id": "power"}])
+            indicator.set_buttons([])
+        self.assertEqual(write.call_count, 2)
+        self.assertIn(b'"buttons": [{"id": "power"}]', write.call_args_list[0].args[1])
