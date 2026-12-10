@@ -1,12 +1,16 @@
 FROM debian:bookworm-slim
 
-RUN apt-get update \
+# Debian's free iHD build lacks VideoProc and full-power H.264 encode on older
+# Intel GPUs (e.g. Kaby Lake HD 630); the non-free build provides both.
+RUN sed -i 's/^Components: main$/Components: main non-free non-free-firmware/' \
+        /etc/apt/sources.list.d/debian.sources \
+    && apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
         ffmpeg \
         fonts-dejavu-core \
         intel-gpu-tools \
-        intel-media-va-driver \
+        intel-media-va-driver-non-free \
         libva-drm2 \
         python3 \
         python3-yaml \

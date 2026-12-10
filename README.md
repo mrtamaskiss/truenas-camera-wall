@@ -283,6 +283,18 @@ VAAPI decode -> CPU scale/pad/overlay/drawtext -> VAAPI encode
 
 If a camera codec or driver rejects VAAPI decode, set `CAMERA_WALL_INPUT_HWACCEL: software` and apply again.
 
+### Intel driver build
+
+The image installs Debian's `intel-media-va-driver-non-free`. The free
+`intel-media-va-driver` on the deployed i7-7700 / HD 630 exposed only H.264
+`EncSliceLP` and no `VAProfileNone: VideoProc`, so `scale_vaapi` failed with
+"requested VAProfile is not supported". On 2026-12-10 a bookworm container with
+the non-free driver ran VAAPI decode → `scale_vaapi=1280:720` → `h264_vaapi`
+for 20 s on a Vigi H.264 848×480 substream and the HEVC 2880×1620 main stream
+(rc 0, ~0.8 s CPU for the main). The same main transcoded with `libx264
+-preset superfast` used ~22 s CPU in 20 s (about one core). Check `vainfo` for
+`VAEntrypointVideoProc` and `VAEntrypointEncSlice` after changing base images.
+
 ## GPU Metrics
 
 The image includes `intel_gpu_top` through the `intel-gpu-tools` package. When `/dev/dri` and the required Intel PMU/perf counters are available inside the container, the Status panel shows:
