@@ -47,7 +47,12 @@
   selects nothing. Never disable outputs for screen-off (that would move VLC
   windows and trip the display guards). The BTT HDMI7 panel was dropped from
   the project on 2026-12-10 (no backlight control, no DDC/CI); do not add
-  features for it. Its existing display guard settings were left unchanged. NAS calls stay off the
+  features for it. Its existing display guard settings were left unchanged.
+- At the owner's request (2026-12-10) the Pi desktop's default-password popup
+  is hidden per user with `~/.config/autostart/pprompt.desktop` (`Hidden=true`);
+  the system `/etc/xdg/autostart/pprompt.desktop` and the SSH login notice
+  (`/etc/profile.d/sshpwd.sh`) are unchanged. The `pi` password is still the
+  default; delete that file to restore the popup. NAS calls stay off the
   controller thread. The NAS pipeline crops VAAPI frames on the GPU
   (trixie FFmpeg 7.1; no hwdownload/hwupload), keeps `h=ow*ih/iw`, localhost
   zmq and the non-free Intel driver; `CAMERA_WALL_COMPOSE_ENABLED=false` runs it without the wall. The optional GPU
