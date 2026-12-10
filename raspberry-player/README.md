@@ -64,8 +64,10 @@ GRID_ZOOM_URLS="rtsp://192.168.64.10:8554/cam_1_zoom rtsp://192.168.64.10:8554/c
 
 The Pi 3 cannot decode the Vigi 2880×1620 HEVC mains, so `cam_N_zoom` must
 be an H.264 transcode on the NAS, for example a Frigate go2rtc stream
-`"ffmpeg:cam_1_M#video=h264#width=1280#height=720#hardware"`. go2rtc starts
-such a source only while a client is connected. The Tapo `cam_4_M` is already
+`"ffmpeg:cam_1_M#video=h264#width=1280#height=720"`. go2rtc starts such a
+source only while a client is connected. On the deployed NAS the `#hardware`
+and `#hardware=vaapi` variants failed to start (RTSP 404), while the software
+variant worked; check the Frigate go2rtc log before relying on VAAPI. The Tapo `cam_4_M` is already
 H.264 1280×720 and is used directly.
 
 ### Decoder buffers
