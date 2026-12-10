@@ -127,6 +127,11 @@ turns the screens back on. With `wlopm` power-off the HDMI DRM connector reads
 `disabled`, but wlr-randr still reports it enabled, so the display and recovery
 guards do not treat it as a failed output.
 
+The deployed Pi runs without the HDMI panel and without the desktop taskbar:
+its user `~/.config/labwc/autostart` repeats the stock pcmanfm-pi, kanshi and
+lxsession-xdg-autostart lines but not `wf-panel-pi`, which otherwise moved
+onto the camera grid once HDMI was unplugged.
+
 ### Decoder buffers
 
 `VLC_AVCODEC_OPTIONS={num_capture_buffers=8}` (any mode) reduces the hardware

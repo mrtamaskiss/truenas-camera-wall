@@ -52,7 +52,12 @@
   is hidden per user with `~/.config/autostart/pprompt.desktop` (`Hidden=true`);
   the system `/etc/xdg/autostart/pprompt.desktop` and the SSH login notice
   (`/etc/profile.d/sshpwd.sh`) are unchanged. The `pi` password is still the
-  default; delete that file to restore the popup. NAS calls stay off the
+  default; delete that file to restore the popup.
+- The owner unplugged the HDMI panel on 2026-12-10. The desktop taskbar then
+  moved onto the camera grid, so `~/.config/labwc/autostart` (which replaces
+  `/etc/xdg/labwc/autostart`) keeps pcmanfm-pi, kanshi and
+  lxsession-xdg-autostart but omits `wf-panel-pi`. Keep those three lines when
+  editing it; delete the file to restore the stock desktop with the taskbar. NAS calls stay off the
   controller thread. The NAS pipeline crops VAAPI frames on the GPU
   (trixie FFmpeg 7.1; no hwdownload/hwupload), keeps `h=ow*ih/iw`, localhost
   zmq and the non-free Intel driver; `CAMERA_WALL_COMPOSE_ENABLED=false` runs it without the wall. The optional GPU
