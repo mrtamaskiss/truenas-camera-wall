@@ -25,6 +25,7 @@ services:
             'webrtc:' \
             '  listen: ":8555"' \
             'streams:' \
+            '  camera_zoom: []' \
             '  camera_wall: []' > /config/.go2rtc.yaml.tmp
           mv /config/.go2rtc.yaml.tmp /config/go2rtc.yaml
         fi

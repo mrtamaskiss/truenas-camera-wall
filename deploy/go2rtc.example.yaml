@@ -4,11 +4,33 @@ rtsp:
   listen: ":8554"
 webrtc:
   listen: ":8555"
+
+# Stream names match the former Frigate go2rtc block, so the Pi, the zoom
+# service and VLC keep their URLs. Copy the real direct camera URLs from the
+# Frigate config; never commit them. M = main stream, S = substream.
 streams:
-  # Replace each empty list with the direct camera source from Frigate.
-  # These placeholders have no video until a real source is configured.
-  cam_a40ca720_1: []
-  cam_a70cabd8_1: []
-  cam_a60caa40_1: []
-  # Receive the wall published by camwall. Do not point this at itself.
+  cam_1_M:
+    - "rtsp://CAMERA_USER:URL_ENCODED_PASSWORD@192.168.64.5:554/stream1"
+  cam_1_S:
+    - "rtsp://CAMERA_USER:URL_ENCODED_PASSWORD@192.168.64.5:554/stream2"
+  cam_2_M:
+    - "rtsp://CAMERA_USER:URL_ENCODED_PASSWORD@192.168.64.6:554/stream1"
+  cam_2_S:
+    - "rtsp://CAMERA_USER:URL_ENCODED_PASSWORD@192.168.64.6:554/stream2"
+  cam_3_M:
+    - "rtsp://CAMERA_USER:URL_ENCODED_PASSWORD@192.168.64.7:554/stream1"
+  cam_3_S:
+    - "rtsp://CAMERA_USER:URL_ENCODED_PASSWORD@192.168.64.7:554/stream2"
+
+  # Tapo: H.264 1280x720 main; the Pi grid uses a small software transcode.
+  # Drop these three once the Tapo is replaced by a Vigi with a substream.
+  cam_4_M:
+    - "rtsp://CAMERA_USER:URL_ENCODED_PASSWORD@192.168.64.4:554/stream1"
+  cam_4_S:
+    - "rtsp://127.0.0.1:8554/cam_4_M"
+  cam_4_pi:
+    - "ffmpeg:cam_4_M#video=h264#width=640#height=360"
+
+  # Publish targets (no source): the camera_wall app writes these.
+  camera_zoom: []
   camera_wall: []
