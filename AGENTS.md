@@ -32,7 +32,9 @@
   and `--no-disable-screensaver` are deployed; the Pi uses `cma-320`. CmaFree
   understates usable CMA (movable pages), so do not gate on it by default.
   See `raspberry-player/measurements/zoom-cma-20261210.md`. The optional GPU
-  trace collector costs ~10 points of total CPU while running.
+  trace collector costs ~10 points of total CPU while running; it was stopped
+  and disabled on the deployed Pi on 2026-12-10 at the user's request
+  (`sudo systemctl enable --now camwall-gpu-collector.service` restores it).
   Preserve the 90° Goodix mapping and DSI-1 labwc window rules. Use
   `PLAYER_MODE=sequence` in the same private configuration to roll back.
   See `raspberry-player/measurements/local-grid-20261201.md` before changing the
