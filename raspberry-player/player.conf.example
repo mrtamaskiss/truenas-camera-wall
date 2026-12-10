@@ -13,7 +13,8 @@ STREAM_URLS="rtsp://192.168.64.10:8554/cam_1_S rtsp://192.168.64.10:8554/cam_2_S
 # GRID_ZOOM_STREAM=rtsp://192.168.64.10:8554/camera_zoom
 # GRID_ZOOM_CAMERAS="1 2 3 4"
 # GRID_ZOOM_LINGER_SECONDS=60
-# Grid power button: outputs without a sysfs backlight to switch off with wlopm.
+# Grid power button: outputs without a sysfs backlight to switch off with wlopm
+# (only useful if the panel turns its backlight off without a signal).
 # SCREEN_OFF_OUTPUTS=HDMI-A-1
 # Fewer hardware-decoder frame buffers (default 20) to save CMA; measured on a Pi 3B.
 # VLC_AVCODEC_OPTIONS={num_capture_buffers=8}

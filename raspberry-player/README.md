@@ -107,8 +107,11 @@ hit-tests taps against the same layout (`GRID_BUTTONS`, `ZOOM_*_BUTTON(S)` in
 
 - Grid: a power button at the centre, where the four tiles meet, switches the
   screens off. The DSI backlight goes to 0 through sysfs (the `video` group can
-  write it), and each output in `SCREEN_OFF_OUTPUTS` (deployed: `HDMI-A-1`) is
-  put into power-off with `wlopm`. VLC keeps decoding, so waking is instant.
+  write it), and each output in `SCREEN_OFF_OUTPUTS` is put into power-off with
+  `wlopm`. VLC keeps decoding, so waking is instant. The deployed Pi leaves
+  `SCREEN_OFF_OUTPUTS` empty: the BTT HDMI7 kept its backlight on without a
+  signal and answers no DDC/CI, so the owner dropped that panel from the
+  project on 2026-12-10.
 - While dark, any touch wakes the screens at contact. That touch, and taps
   within 1.2 s, select nothing. Other touchscreens (`SCREEN_WAKE_DEVICES`,
   default `auto`) are grabbed while dark, so they also wake the screens
