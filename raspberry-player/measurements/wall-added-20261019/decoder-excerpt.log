@@ -1,0 +1,8 @@
+cam_4_S: [0000007f9c010d10] avcodec decoder error: unspecified video dimensions
+cam_4_S: [0000007f84001410] wl_dmabuf vout display: <<< Open: DPV0 1280x720(1280x720 @ 0,0 0/0), cfg.display: 1280x720, source: 1280x720(1280x720 @ 0,0 1/1), scale=0/0
+cam_4_S: [0000007f9c010d10] avcodec decoder: Using DRM Video Accel for hardware decoding
+camera_wall: [0000007f6800d620] avcodec decoder error: unspecified video dimensions
+camera_wall: [0000007f6800d620] main decoder error: buffer deadlock prevented
+camera_wall: [0000007f50001410] wl_dmabuf vout display: <<< Open: DPV0 1920x1088(1920x1080 @ 0,0 0/0), cfg.display: 1920x1080, source: 1920x1088(1920x1080 @ 0,0 1/1), scale=0/0
+camera_wall: [0000007f6800d620] avcodec decoder: Using DRM Video Accel for hardware decoding
+camera_wall: [0000007f50001410] wl_dmabuf vout display: <<< Open: DPV0 1920x1080(1920x1080 @ 0,0 0/0), cfg.display: 1920x1080, source: 1920x1080(1920x1080 @ 0,0 1/1), scale=0/0

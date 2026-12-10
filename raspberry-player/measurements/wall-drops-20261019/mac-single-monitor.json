@@ -1,0 +1,1205 @@
+{
+  "samples": [
+    {
+      "timestamp": 1792432748.287477,
+      "counts": {
+        "decoded": 6,
+        "displayed": 0,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432749.29263,
+      "counts": {
+        "decoded": 30,
+        "displayed": 9,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432750.298196,
+      "counts": {
+        "decoded": 64,
+        "displayed": 25,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432751.3003578,
+      "counts": {
+        "decoded": 86,
+        "displayed": 40,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432752.3061671,
+      "counts": {
+        "decoded": 116,
+        "displayed": 54,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432753.3097138,
+      "counts": {
+        "decoded": 148,
+        "displayed": 73,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432754.314923,
+      "counts": {
+        "decoded": 184,
+        "displayed": 89,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432755.3173819,
+      "counts": {
+        "decoded": 208,
+        "displayed": 104,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432756.32493,
+      "counts": {
+        "decoded": 246,
+        "displayed": 121,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432757.328083,
+      "counts": {
+        "decoded": 268,
+        "displayed": 133,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432758.331326,
+      "counts": {
+        "decoded": 304,
+        "displayed": 150,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432759.339201,
+      "counts": {
+        "decoded": 334,
+        "displayed": 165,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432760.3435872,
+      "counts": {
+        "decoded": 360,
+        "displayed": 179,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432761.3510232,
+      "counts": {
+        "decoded": 396,
+        "displayed": 196,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432762.353281,
+      "counts": {
+        "decoded": 416,
+        "displayed": 209,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432763.359319,
+      "counts": {
+        "decoded": 450,
+        "displayed": 224,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432764.362252,
+      "counts": {
+        "decoded": 484,
+        "displayed": 239,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432765.365367,
+      "counts": {
+        "decoded": 506,
+        "displayed": 252,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432766.371686,
+      "counts": {
+        "decoded": 544,
+        "displayed": 270,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432767.376414,
+      "counts": {
+        "decoded": 568,
+        "displayed": 284,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432768.379296,
+      "counts": {
+        "decoded": 606,
+        "displayed": 301,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432769.385906,
+      "counts": {
+        "decoded": 636,
+        "displayed": 316,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432770.3928478,
+      "counts": {
+        "decoded": 668,
+        "displayed": 331,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432771.4002151,
+      "counts": {
+        "decoded": 694,
+        "displayed": 344,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432772.402219,
+      "counts": {
+        "decoded": 724,
+        "displayed": 361,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432773.405378,
+      "counts": {
+        "decoded": 756,
+        "displayed": 376,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432774.411711,
+      "counts": {
+        "decoded": 780,
+        "displayed": 387,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432775.4166908,
+      "counts": {
+        "decoded": 814,
+        "displayed": 406,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432776.4233758,
+      "counts": {
+        "decoded": 848,
+        "displayed": 422,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432777.426291,
+      "counts": {
+        "decoded": 876,
+        "displayed": 436,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432778.428746,
+      "counts": {
+        "decoded": 902,
+        "displayed": 449,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432779.4318788,
+      "counts": {
+        "decoded": 938,
+        "displayed": 467,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432780.436548,
+      "counts": {
+        "decoded": 964,
+        "displayed": 479,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432781.442941,
+      "counts": {
+        "decoded": 994,
+        "displayed": 496,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432782.446072,
+      "counts": {
+        "decoded": 1028,
+        "displayed": 512,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432783.449665,
+      "counts": {
+        "decoded": 1056,
+        "displayed": 526,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432784.451647,
+      "counts": {
+        "decoded": 1088,
+        "displayed": 542,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432785.458184,
+      "counts": {
+        "decoded": 1114,
+        "displayed": 555,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432786.4638028,
+      "counts": {
+        "decoded": 1148,
+        "displayed": 573,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432787.4691,
+      "counts": {
+        "decoded": 1178,
+        "displayed": 587,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432788.475368,
+      "counts": {
+        "decoded": 1204,
+        "displayed": 600,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432789.4810948,
+      "counts": {
+        "decoded": 1236,
+        "displayed": 618,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432790.487642,
+      "counts": {
+        "decoded": 1264,
+        "displayed": 629,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432791.493278,
+      "counts": {
+        "decoded": 1300,
+        "displayed": 649,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432792.5003269,
+      "counts": {
+        "decoded": 1326,
+        "displayed": 661,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432793.506628,
+      "counts": {
+        "decoded": 1362,
+        "displayed": 678,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432794.511255,
+      "counts": {
+        "decoded": 1388,
+        "displayed": 691,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432795.516963,
+      "counts": {
+        "decoded": 1414,
+        "displayed": 704,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432796.521472,
+      "counts": {
+        "decoded": 1448,
+        "displayed": 721,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432797.5256681,
+      "counts": {
+        "decoded": 1480,
+        "displayed": 739,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432798.531859,
+      "counts": {
+        "decoded": 1508,
+        "displayed": 752,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432799.534239,
+      "counts": {
+        "decoded": 1540,
+        "displayed": 768,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432800.5374248,
+      "counts": {
+        "decoded": 1568,
+        "displayed": 781,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432801.544322,
+      "counts": {
+        "decoded": 1592,
+        "displayed": 795,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432802.557458,
+      "counts": {
+        "decoded": 1628,
+        "displayed": 812,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432803.559873,
+      "counts": {
+        "decoded": 1664,
+        "displayed": 830,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432804.5665019,
+      "counts": {
+        "decoded": 1690,
+        "displayed": 843,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432805.570577,
+      "counts": {
+        "decoded": 1718,
+        "displayed": 857,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432806.576409,
+      "counts": {
+        "decoded": 1744,
+        "displayed": 869,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432807.581045,
+      "counts": {
+        "decoded": 1776,
+        "displayed": 886,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432808.5871592,
+      "counts": {
+        "decoded": 1814,
+        "displayed": 904,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432809.592821,
+      "counts": {
+        "decoded": 1838,
+        "displayed": 916,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432810.5979571,
+      "counts": {
+        "decoded": 1872,
+        "displayed": 935,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432811.602459,
+      "counts": {
+        "decoded": 1898,
+        "displayed": 947,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432812.609083,
+      "counts": {
+        "decoded": 1932,
+        "displayed": 964,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432813.616323,
+      "counts": {
+        "decoded": 1958,
+        "displayed": 977,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432814.621537,
+      "counts": {
+        "decoded": 1994,
+        "displayed": 995,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432815.6285388,
+      "counts": {
+        "decoded": 2024,
+        "displayed": 1009,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432816.636149,
+      "counts": {
+        "decoded": 2048,
+        "displayed": 1022,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432817.64188,
+      "counts": {
+        "decoded": 2084,
+        "displayed": 1040,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432818.64979,
+      "counts": {
+        "decoded": 2108,
+        "displayed": 1052,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432819.657608,
+      "counts": {
+        "decoded": 2144,
+        "displayed": 1070,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432820.660487,
+      "counts": {
+        "decoded": 2178,
+        "displayed": 1087,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432821.667854,
+      "counts": {
+        "decoded": 2204,
+        "displayed": 1100,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432822.676121,
+      "counts": {
+        "decoded": 2236,
+        "displayed": 1117,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432823.6800718,
+      "counts": {
+        "decoded": 2264,
+        "displayed": 1130,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432824.6839502,
+      "counts": {
+        "decoded": 2298,
+        "displayed": 1147,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432825.687948,
+      "counts": {
+        "decoded": 2324,
+        "displayed": 1159,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432826.6927009,
+      "counts": {
+        "decoded": 2350,
+        "displayed": 1173,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432827.6984892,
+      "counts": {
+        "decoded": 2386,
+        "displayed": 1191,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432828.704882,
+      "counts": {
+        "decoded": 2412,
+        "displayed": 1205,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432829.710386,
+      "counts": {
+        "decoded": 2448,
+        "displayed": 1222,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432830.7129002,
+      "counts": {
+        "decoded": 2474,
+        "displayed": 1235,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432831.715945,
+      "counts": {
+        "decoded": 2504,
+        "displayed": 1250,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432832.721431,
+      "counts": {
+        "decoded": 2530,
+        "displayed": 1263,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432833.727293,
+      "counts": {
+        "decoded": 2566,
+        "displayed": 1281,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432834.7326121,
+      "counts": {
+        "decoded": 2594,
+        "displayed": 1294,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432835.737887,
+      "counts": {
+        "decoded": 2626,
+        "displayed": 1312,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432836.7442088,
+      "counts": {
+        "decoded": 2652,
+        "displayed": 1325,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432837.7502542,
+      "counts": {
+        "decoded": 2688,
+        "displayed": 1342,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432838.757504,
+      "counts": {
+        "decoded": 2712,
+        "displayed": 1354,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432839.765274,
+      "counts": {
+        "decoded": 2750,
+        "displayed": 1372,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432840.770571,
+      "counts": {
+        "decoded": 2776,
+        "displayed": 1386,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432841.776489,
+      "counts": {
+        "decoded": 2804,
+        "displayed": 1400,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432842.781434,
+      "counts": {
+        "decoded": 2836,
+        "displayed": 1416,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432843.785575,
+      "counts": {
+        "decoded": 2870,
+        "displayed": 1432,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432844.79246,
+      "counts": {
+        "decoded": 2894,
+        "displayed": 1446,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432845.799606,
+      "counts": {
+        "decoded": 2924,
+        "displayed": 1460,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432846.805472,
+      "counts": {
+        "decoded": 2956,
+        "displayed": 1477,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432847.809767,
+      "counts": {
+        "decoded": 2984,
+        "displayed": 1489,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432848.816463,
+      "counts": {
+        "decoded": 3018,
+        "displayed": 1507,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432849.8234801,
+      "counts": {
+        "decoded": 3042,
+        "displayed": 1519,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432850.829129,
+      "counts": {
+        "decoded": 3076,
+        "displayed": 1536,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432851.8367958,
+      "counts": {
+        "decoded": 3108,
+        "displayed": 1553,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432852.842491,
+      "counts": {
+        "decoded": 3136,
+        "displayed": 1566,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432853.849792,
+      "counts": {
+        "decoded": 3172,
+        "displayed": 1584,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432854.851244,
+      "counts": {
+        "decoded": 3196,
+        "displayed": 1596,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432855.855335,
+      "counts": {
+        "decoded": 3232,
+        "displayed": 1614,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432856.859474,
+      "counts": {
+        "decoded": 3258,
+        "displayed": 1627,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432857.8655858,
+      "counts": {
+        "decoded": 3294,
+        "displayed": 1645,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432858.87076,
+      "counts": {
+        "decoded": 3318,
+        "displayed": 1657,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432859.875904,
+      "counts": {
+        "decoded": 3352,
+        "displayed": 1674,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432860.87745,
+      "counts": {
+        "decoded": 3378,
+        "displayed": 1687,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432861.881494,
+      "counts": {
+        "decoded": 3412,
+        "displayed": 1704,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432862.8863869,
+      "counts": {
+        "decoded": 3438,
+        "displayed": 1717,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432863.892429,
+      "counts": {
+        "decoded": 3472,
+        "displayed": 1735,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432864.8992262,
+      "counts": {
+        "decoded": 3498,
+        "displayed": 1747,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432865.906852,
+      "counts": {
+        "decoded": 3530,
+        "displayed": 1764,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432866.9143198,
+      "counts": {
+        "decoded": 3556,
+        "displayed": 1776,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432867.9197419,
+      "counts": {
+        "decoded": 3590,
+        "displayed": 1793,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432868.925971,
+      "counts": {
+        "decoded": 3616,
+        "displayed": 1806,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432869.933111,
+      "counts": {
+        "decoded": 3652,
+        "displayed": 1824,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432870.93678,
+      "counts": {
+        "decoded": 3676,
+        "displayed": 1836,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432871.9440389,
+      "counts": {
+        "decoded": 3710,
+        "displayed": 1852,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432872.949091,
+      "counts": {
+        "decoded": 3736,
+        "displayed": 1866,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432873.954891,
+      "counts": {
+        "decoded": 3772,
+        "displayed": 1885,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432874.9619021,
+      "counts": {
+        "decoded": 3802,
+        "displayed": 1899,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432875.966176,
+      "counts": {
+        "decoded": 3828,
+        "displayed": 1912,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432876.969312,
+      "counts": {
+        "decoded": 3854,
+        "displayed": 1924,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432877.9757571,
+      "counts": {
+        "decoded": 3892,
+        "displayed": 1944,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432878.977957,
+      "counts": {
+        "decoded": 3920,
+        "displayed": 1959,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432879.981833,
+      "counts": {
+        "decoded": 3946,
+        "displayed": 1971,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432880.984616,
+      "counts": {
+        "decoded": 3984,
+        "displayed": 1990,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432881.986751,
+      "counts": {
+        "decoded": 4010,
+        "displayed": 2002,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432882.994764,
+      "counts": {
+        "decoded": 4044,
+        "displayed": 2021,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432884.002406,
+      "counts": {
+        "decoded": 4070,
+        "displayed": 2032,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432885.011092,
+      "counts": {
+        "decoded": 4104,
+        "displayed": 2050,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432886.0150652,
+      "counts": {
+        "decoded": 4134,
+        "displayed": 2065,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432887.017832,
+      "counts": {
+        "decoded": 4164,
+        "displayed": 2081,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432888.026573,
+      "counts": {
+        "decoded": 4192,
+        "displayed": 2095,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432889.042479,
+      "counts": {
+        "decoded": 4220,
+        "displayed": 2107,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432890.049404,
+      "counts": {
+        "decoded": 4254,
+        "displayed": 2125,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432891.053848,
+      "counts": {
+        "decoded": 4286,
+        "displayed": 2143,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432892.0592031,
+      "counts": {
+        "decoded": 4314,
+        "displayed": 2156,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432893.0651689,
+      "counts": {
+        "decoded": 4344,
+        "displayed": 2170,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432894.071319,
+      "counts": {
+        "decoded": 4372,
+        "displayed": 2184,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432895.0757089,
+      "counts": {
+        "decoded": 4404,
+        "displayed": 2200,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432896.079386,
+      "counts": {
+        "decoded": 4432,
+        "displayed": 2215,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432897.0830898,
+      "counts": {
+        "decoded": 4466,
+        "displayed": 2232,
+        "lost": 0
+      }
+    },
+    {
+      "timestamp": 1792432898.090612,
+      "counts": {
+        "decoded": 4494,
+        "displayed": 2246,
+        "lost": 0
+      }
+    }
+  ],
+  "error": null
+}

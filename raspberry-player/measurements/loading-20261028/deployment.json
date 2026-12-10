@@ -1,0 +1,9 @@
+{
+  "backup_directory": "/home/pi/.local/state/camwall-player/backup-loading-20261028-535281460857918",
+  "tests_passed": 44,
+  "configuration_unchanged": true,
+  "hashes": {
+    "camwall_player.py": "7faa167b9778b6349f6274619cf37c50f8556a0c280f1ddcc3cc4b024ebb4179",
+    "loading_indicator.py": "48f69b38776e6f982c54af2c67a3464be53374b69682bedabd866f09f71587e1"
+  }
+}

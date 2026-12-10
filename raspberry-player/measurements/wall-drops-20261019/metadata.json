@@ -1,0 +1,32 @@
+{
+  "final_state": {
+    "camera": "camera_wall",
+    "index": 5,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": null,
+    "preload_ready": false,
+    "vlc_processes": 1,
+    "last_switch_ms": 4537,
+    "last_error": null,
+    "heartbeat_monotonic": 473760.512726839,
+    "frame_age_seconds": 0.0,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "service": "active",
+  "preload_next": "1",
+  "preload_exclude": "camera_wall",
+  "network_caching_overrides": {
+    "cam_4_S": 1500,
+    "cam_1_S": 1000,
+    "cam_2_S": 1000,
+    "cam_3_S": 1000,
+    "camera_wall": 1000
+  },
+  "model": "Raspberry Pi 3 Model B Rev 1.2",
+  "kernel": "6.18.50+rpt-rpi-v8",
+  "player_sha256": "d84d916b0b1e9f076c8ea0222b495bca490aa73195ae9197f174f473445e29c3"
+}

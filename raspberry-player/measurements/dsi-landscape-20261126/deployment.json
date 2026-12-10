@@ -1,0 +1,19 @@
+{
+  "backup": "/home/pi/.local/state/camwall-player/dsi-landscape-20261126/backup-1795720081214244862",
+  "transform": "90",
+  "logical_size": [
+    1280,
+    800
+  ],
+  "kanshi_profile": "camwall_both",
+  "output_position": {
+    "x": 1024,
+    "y": 0
+  },
+  "touch_rotation": 90,
+  "goodix_matrix": "0 -1 1 1 0 0",
+  "other_player_config_preserved": true,
+  "player_sha256": "d5eb3cbfb4d984b46c2e756a45eacb3592913f49ef6f9aeb078b51a6d14d8405",
+  "tests": 96,
+  "timestamp": 1795720144.1859457
+}

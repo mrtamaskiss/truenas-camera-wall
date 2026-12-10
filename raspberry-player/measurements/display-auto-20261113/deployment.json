@@ -1,0 +1,35 @@
+{
+  "backup": "/home/pi/.local/state/camwall-player/display-auto-20261113/backup-1794582673775742365",
+  "display_guard_sha256": "ff87bffe18a49c27db10a7e2566c44356ec4fd010cc753e8ea26f430edac22aa",
+  "player_sha256": "4e1e83db7d8508daadeddc79e3488774e935a2d17d325b6b1292fea5d94cdb4e",
+  "tests": 83,
+  "other_config_unchanged": true,
+  "config_mode": "0o600",
+  "before_vlc_pids": [
+    "45837",
+    "45867"
+  ],
+  "after_vlc_pids": [
+    "45837",
+    "45867"
+  ],
+  "before_controller_pid": "1091",
+  "after_controller_pid": "1091",
+  "detection_ms": 5668.0,
+  "display": {
+    "output": "HDMI-A-1",
+    "target_mode": "1024x600@59.993Hz",
+    "mode_policy": "auto",
+    "edid_sha256": "8c6a5ab5f24f4b421254e6f752713c86ea3dd1d638f9b9df0f6902bd62033d06",
+    "display_name": "Lontium Semi",
+    "detection": "edid_preferred",
+    "connector_status": "connected",
+    "present": true,
+    "configured": true,
+    "recoveries": 0,
+    "last_recovery": null,
+    "last_error": null,
+    "timestamp": 1794582737.3953476,
+    "heartbeat_monotonic": 30696.437685699
+  }
+}

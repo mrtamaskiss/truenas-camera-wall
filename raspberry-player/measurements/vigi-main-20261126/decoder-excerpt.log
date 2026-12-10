@@ -1,0 +1,20 @@
+[0000007fa8011cc0] avcodec decoder: Using DRM Video Accel for hardware decoding
+[hevc @ 0x7fa80955f0] Failed setup for format drm_prime: hwaccel initialisation returned error.
+[0000007fa8011cc0] avcodec decoder error: existing hardware acceleration cannot be reused
+READY main camera 1; active decoders 1
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[repeated lateness warnings omitted]
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+[0000007fa8011cc0] avcodec decoder error: more than 5 seconds of late video -> dropping frame (computer too slow ?)
+TRIAL STOP RuntimeError('Quality guard: fewer than 20 displayed fps from a 25 fps source')

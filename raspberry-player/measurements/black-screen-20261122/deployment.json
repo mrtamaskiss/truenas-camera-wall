@@ -1,0 +1,14 @@
+{
+  "backup": "/home/pi/.local/state/camwall-player/black-screen-20261122/backup-1795385008885084410",
+  "tests": 92,
+  "config_unchanged": true,
+  "before_vlc_pids": [
+    "1504696"
+  ],
+  "after_vlc_pids": [
+    "1504696"
+  ],
+  "display_guard_sha256": "3d54cebc5232a324c0645852216143e20e694f250edff364356b9ab70903657b",
+  "recovery_guard_sha256": "a749995a8b6b24dcdce2dac008eea61446e05925745f43b5e8838f2b48b7ef0c",
+  "player_sha256": "4e1e83db7d8508daadeddc79e3488774e935a2d17d325b6b1292fea5d94cdb4e"
+}

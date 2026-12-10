@@ -1,0 +1,11 @@
+[Unit]
+Description=Camwall HDMI display mode guard
+PartOf=camwall-player.service
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/camwall-player/player.conf
+ExecStart=/usr/bin/python3 %h/.local/lib/camwall-player/display_guard.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=8

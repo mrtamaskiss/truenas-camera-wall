@@ -1,0 +1,63 @@
+{
+  "switches": [
+    {
+      "index": 5,
+      "request_to_active_ms": 6484.6,
+      "controller_switch_ms": 6354
+    },
+    {
+      "index": 1,
+      "request_to_active_ms": 2975.6,
+      "controller_switch_ms": 2808
+    },
+    {
+      "index": 2,
+      "request_to_active_ms": 241.5,
+      "controller_switch_ms": 29
+    },
+    {
+      "index": 1,
+      "request_to_active_ms": 2454.2,
+      "controller_switch_ms": 2266
+    },
+    {
+      "index": 5,
+      "request_to_active_ms": 4775.0,
+      "controller_switch_ms": 4617
+    },
+    {
+      "index": 4,
+      "request_to_active_ms": 2679.4,
+      "controller_switch_ms": 2588
+    },
+    {
+      "index": 5,
+      "request_to_active_ms": 4680.4,
+      "controller_switch_ms": 4537
+    }
+  ],
+  "error": null,
+  "backup_directory": "/home/pi/.local/state/camwall-player/backup-wall-exclude-20261019-473572734324122",
+  "tests_returncode": 0,
+  "final_state": {
+    "camera": "camera_wall",
+    "index": 5,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": null,
+    "preload_ready": false,
+    "vlc_processes": 1,
+    "last_switch_ms": 4537,
+    "last_error": null,
+    "heartbeat_monotonic": 473688.679171318,
+    "frame_age_seconds": 0.0,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "installed_sha256": "d84d916b0b1e9f076c8ea0222b495bca490aa73195ae9197f174f473445e29c3",
+  "config_mode": "0o600",
+  "preload_exclude": "camera_wall",
+  "wall_cache_ms": 1000
+}

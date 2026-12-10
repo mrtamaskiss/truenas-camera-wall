@@ -1,0 +1,21 @@
+{
+  "bytes": 256,
+  "block_checksums": [
+    0,
+    0
+  ],
+  "detailed_timings": [
+    {
+      "pixel_clock_hz": 51200000,
+      "width": 1024,
+      "height": 600
+    },
+    {
+      "pixel_clock_hz": 51200000,
+      "width": 1024,
+      "height": 600
+    }
+  ],
+  "touch_usb_present": false,
+  "note": "Native EDID was readable after panel power-on, while compositor retained fallback modes and no make/model."
+}

@@ -1,0 +1,407 @@
+{
+  "transitions": [
+    {
+      "time": 540370.769371746,
+      "index": 1,
+      "loading_index": null,
+      "preloaded_index": 2,
+      "unavailable_indices": [],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180674.0416963
+      }
+    },
+    {
+      "time": 540370.769846796,
+      "index": 1,
+      "loading_index": null,
+      "preloaded_index": 2,
+      "unavailable_indices": [],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180674.0416963
+      }
+    },
+    {
+      "time": 540370.850920729,
+      "index": 1,
+      "loading_index": null,
+      "preloaded_index": 2,
+      "unavailable_indices": [],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180674.0416963
+      }
+    },
+    {
+      "time": 540370.901920517,
+      "index": 2,
+      "loading_index": null,
+      "preloaded_index": null,
+      "unavailable_indices": [],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180674.0416963
+      }
+    },
+    {
+      "time": 540370.902394369,
+      "index": 2,
+      "loading_index": null,
+      "preloaded_index": null,
+      "unavailable_indices": [],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180674.0416963
+      }
+    },
+    {
+      "time": 540372.27995357,
+      "index": 2,
+      "loading_index": null,
+      "preloaded_index": 3,
+      "unavailable_indices": [],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180724.533647
+      }
+    },
+    {
+      "time": 540375.004911719,
+      "index": 2,
+      "loading_index": null,
+      "preloaded_index": 3,
+      "unavailable_indices": [],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180724.533647
+      }
+    },
+    {
+      "time": 540375.056061297,
+      "index": 3,
+      "loading_index": null,
+      "preloaded_index": null,
+      "unavailable_indices": [],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180728.640808
+      }
+    },
+    {
+      "time": 540375.58512471,
+      "index": 3,
+      "loading_index": null,
+      "preloaded_index": 4,
+      "unavailable_indices": [],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180728.640808
+      }
+    },
+    {
+      "time": 540375.636206892,
+      "index": 3,
+      "loading_index": 4,
+      "preloaded_index": null,
+      "unavailable_indices": [],
+      "last_error": null,
+      "overlay": {
+        "visible": true,
+        "text": "4. kamera betöltése…",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180729.1899667
+      }
+    },
+    {
+      "time": 540376.479243574,
+      "index": 3,
+      "loading_index": 4,
+      "preloaded_index": null,
+      "unavailable_indices": [],
+      "last_error": null,
+      "overlay": {
+        "visible": true,
+        "text": "4. kamera betöltése…",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180729.1899667
+      }
+    },
+    {
+      "time": 540380.591014995,
+      "index": 3,
+      "loading_index": null,
+      "preloaded_index": null,
+      "unavailable_indices": [
+        4
+      ],
+      "last_error": "Camera 4 unavailable",
+      "overlay": {
+        "visible": true,
+        "text": "Kamerafal betöltése…",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180734.1757133
+      }
+    },
+    {
+      "time": 540380.692903578,
+      "index": 3,
+      "loading_index": 5,
+      "preloaded_index": null,
+      "unavailable_indices": [
+        4
+      ],
+      "last_error": "Camera 4 unavailable",
+      "overlay": {
+        "visible": true,
+        "text": "Kamerafal betöltése…",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180734.1757133
+      }
+    },
+    {
+      "time": 540387.658490916,
+      "index": 5,
+      "loading_index": null,
+      "preloaded_index": null,
+      "unavailable_indices": [
+        4
+      ],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180741.219087
+      }
+    },
+    {
+      "time": 540387.741414786,
+      "index": 5,
+      "loading_index": null,
+      "preloaded_index": null,
+      "unavailable_indices": [
+        4
+      ],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180741.219087
+      }
+    },
+    {
+      "time": 540389.067315553,
+      "index": 5,
+      "loading_index": 3,
+      "preloaded_index": null,
+      "unavailable_indices": [
+        4
+      ],
+      "last_error": null,
+      "overlay": {
+        "visible": true,
+        "text": "3. kamera betöltése…",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180741.3495262
+      }
+    },
+    {
+      "time": 540390.960293872,
+      "index": 3,
+      "loading_index": null,
+      "preloaded_index": null,
+      "unavailable_indices": [
+        4
+      ],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180744.5221367
+      }
+    },
+    {
+      "time": 540391.042186183,
+      "index": 3,
+      "loading_index": null,
+      "preloaded_index": null,
+      "unavailable_indices": [
+        4
+      ],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180744.5221367
+      }
+    },
+    {
+      "time": 540391.449618057,
+      "index": 3,
+      "loading_index": 5,
+      "preloaded_index": null,
+      "unavailable_indices": [
+        4
+      ],
+      "last_error": null,
+      "overlay": {
+        "visible": true,
+        "text": "Kamerafal betöltése…",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180744.653443
+      }
+    },
+    {
+      "time": 540397.342886006,
+      "index": 5,
+      "loading_index": null,
+      "preloaded_index": null,
+      "unavailable_indices": [
+        4
+      ],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180750.916084
+      }
+    },
+    {
+      "time": 540397.424926284,
+      "index": 5,
+      "loading_index": null,
+      "preloaded_index": null,
+      "unavailable_indices": [
+        4
+      ],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180750.916084
+      }
+    },
+    {
+      "time": 540398.700565879,
+      "index": 5,
+      "loading_index": 3,
+      "preloaded_index": null,
+      "unavailable_indices": [
+        4
+      ],
+      "last_error": null,
+      "overlay": {
+        "visible": true,
+        "text": "3. kamera betöltése…",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180751.0302563
+      }
+    },
+    {
+      "time": 540401.059719468,
+      "index": 3,
+      "loading_index": null,
+      "preloaded_index": null,
+      "unavailable_indices": [
+        4
+      ],
+      "last_error": null,
+      "overlay": {
+        "visible": false,
+        "text": "",
+        "pid": 892818,
+        "parent_pid": 892817,
+        "timestamp": 1793180754.6597085
+      }
+    }
+  ],
+  "max_vlc_processes": 2,
+  "error": null,
+  "old_picture_frames_during_failure": 30,
+  "first_failed_selection_skipped_to_wall_ms": 12074.6,
+  "actual_offline_skip_verified": true,
+  "known_offline_reverse_ms": 3221.3,
+  "known_offline_forward_ms": 6302.1,
+  "final_state": {
+    "camera": "cam_3_S",
+    "index": 3,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": null,
+    "preload_ready": false,
+    "vlc_processes": 1,
+    "last_switch_ms": 3522,
+    "last_error": null,
+    "unavailable_indices": [
+      4
+    ],
+    "heartbeat_monotonic": 540401.474223281,
+    "frame_age_seconds": 0.53,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "final_overlay": {
+    "visible": false,
+    "text": "",
+    "pid": 892818,
+    "parent_pid": 892817,
+    "timestamp": 1793180754.6597085
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "output": "HDMI-A-1",
+  "target_mode": "1024x600@59.993Hz",
+  "mode_policy": "auto",
+  "edid_sha256": "8c6a5ab5f24f4b421254e6f752713c86ea3dd1d638f9b9df0f6902bd62033d06",
+  "display_name": "Lontium Semi",
+  "detection": "edid_preferred",
+  "connector_status": "connected",
+  "present": true,
+  "configured": true,
+  "recoveries": 1,
+  "last_recovery": {
+    "timestamp": 1794582817.5995693,
+    "reason": "unexpected_output_configuration"
+  },
+  "last_error": null,
+  "timestamp": 1794582897.7672002,
+  "heartbeat_monotonic": 30856.809536921
+}

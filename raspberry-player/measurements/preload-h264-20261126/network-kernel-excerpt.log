@@ -1,0 +1,6 @@
+2026-11-26T22:08:36+01:00 raspberrypi kernel: brcmfmac: brcmf_sdio_readframes: read 1291 bytes from channel 2 failed: -5
+2026-11-26T22:08:36+01:00 raspberrypi kernel: brcmfmac: brcmf_sdio_rxfail: abort command, terminate frame
+2026-11-26T22:09:01+01:00 raspberrypi kernel: brcmfmac: brcmf_sdio_readframes: read 1536 bytes from channel 2 failed: -5
+2026-11-26T22:09:01+01:00 raspberrypi kernel: brcmfmac: brcmf_sdio_rxfail: abort command, terminate frame
+2026-11-26T22:15:47+01:00 raspberrypi kernel: brcmfmac: brcmf_sdio_readframes: read 1536 bytes from channel 2 failed: -5
+2026-11-26T22:15:47+01:00 raspberrypi kernel: brcmfmac: brcmf_sdio_rxfail: abort command, terminate frame

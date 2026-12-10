@@ -1,0 +1,30 @@
+{
+  "events": [
+    {
+      "signal": "SIGUSR2",
+      "target": 4,
+      "observed_ms": 2487,
+      "controller_ms": 2378
+    },
+    {
+      "signal": "SIGUSR1",
+      "target": 1,
+      "observed_ms": 88,
+      "controller_ms": 30
+    }
+  ],
+  "max_players": 2,
+  "final": {
+    "camera": "cam_1_S",
+    "index": 1,
+    "count": 4,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": 2,
+    "preload_ready": true,
+    "vlc_processes": 2,
+    "last_switch_ms": 30,
+    "last_error": null
+  }
+}

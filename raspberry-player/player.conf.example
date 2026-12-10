@@ -1,0 +1,31 @@
+# Read by systemd, not by a shell. M = main stream; S = substream.
+STREAM_URLS="rtsp://192.168.64.10:8554/cam_1_S rtsp://192.168.64.10:8554/cam_2_S rtsp://192.168.64.10:8554/cam_3_S rtsp://192.168.64.10:8554/cam_4_S rtsp://192.168.64.10:8554/camera_wall"
+# Optional local four-camera mode. Run install.sh --grid-output DSI-1 before enabling.
+# PLAYER_MODE=grid
+# GRID_OUTPUT=DSI-1
+# GRID_STREAM_URLS="rtsp://camera1/stream2 rtsp://camera2/stream2 rtsp://camera3/stream2 rtsp://192.168.64.10:8554/cam_4_pi"
+# GRID_NETWORK_CACHING_MS=1000
+# Optional sharper stream per tile while enlarged; - disables a tile.
+# GRID_ZOOM_URLS="rtsp://192.168.64.10:8554/cam_1_zoom rtsp://192.168.64.10:8554/cam_2_zoom rtsp://192.168.64.10:8554/cam_3_zoom rtsp://192.168.64.10:8554/cam_4_M"
+# Fewer hardware-decoder frame buffers (default 20) to save CMA; measured on a Pi 3B.
+# VLC_AVCODEC_OPTIONS={num_capture_buffers=8}
+# Match only the intended touchscreen. Empty disables touchscreen input.
+TOUCH_DEVICE_NAME=BTT-HDMI7
+# Match raw touchscreen coordinates to the display: 0, 90, 180 or 270 degrees.
+TOUCH_ROTATION=0
+# Optional named output for the loading label; leave empty for compositor default.
+LOADING_OUTPUT=
+# Recognize each HDMI display from EDID and restore its native mode, up to 1080p60.
+# A fixed value such as 1024x600@60Hz remains available for unusual displays.
+# Remove both settings to disable the display guard.
+DISPLAY_OUTPUT=HDMI-A-1
+DISPLAY_MODE=auto
+# Keep the next camera playing behind the visible one. Set 0 for on-demand loading.
+PRELOAD_NEXT=1
+# Conservative default: keep the wall alone unless this Pi has been measured.
+# The validated GLES2 display Pi uses PRELOAD_EXCLUDE= to preload every transition.
+PRELOAD_EXCLUDE=camera_wall
+# Reconnect a visible stream after this many seconds without displayed frames.
+STALL_TIMEOUT_SECONDS=15
+# Measured stream buffers: Vigi/wall 1000 ms, Tapo 1500 ms; other streams default to 300 ms.
+NETWORK_CACHING_OVERRIDES='{"cam_1_S":1000,"cam_2_S":1000,"cam_3_S":1000,"cam_4_S":1500,"camera_wall":1000}'

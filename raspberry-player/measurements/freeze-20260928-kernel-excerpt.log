@@ -1,0 +1,361 @@
+[Sun Sep 27 21:09:53 2026] ------------[ cut here ]------------
+[Sun Sep 27 21:09:53 2026] Firmware transaction 0x00038030 timeout
+[Sun Sep 27 21:09:53 2026] WARNING: CPU: 0 PID: 765597 at drivers/firmware/raspberrypi.c:131 rpi_firmware_property_list+0x20c/0x298
+[Sun Sep 27 21:09:53 2026] Modules linked in: snd_seq_dummy snd_hrtimer snd_seq snd_seq_device rfcomm cmac algif_hash aes_arm64 algif_skcipher af_alg bnep binfmt_misc brcmfmac_cyw brcmfmac brcmutil bcm2835_codec(C) hci_uart bcm2835_isp(C) bcm2835_v4l2(C) cfg80211 btbcm bcm2835_mmal_vchiq(C) bluetooth vc_sm_cma(C) v4l2_mem2mem videobuf2_vmalloc videobuf2_dma_contig videobuf2_memops videobuf2_v4l2 videodev raspberrypi_hwmon videobuf2_common mc ecdh_generic ecc rfkill snd_bcm2835(C) raspberrypi_gpiomem joydev hid_multitouch sch_fq_codel i2c_dev zram lz4_compress fuse nfnetlink ipv6 libsha1 vc4 snd_soc_hdmi_codec drm_client_lib snd_soc_core snd_compress snd_pcm_dmaengine snd_pcm snd_timer snd drm_exec drm_display_helper cec drm_dma_helper drm_kms_helper drm drm_panel_orientation_quirks backlight i2c_bcm2835
+[Sun Sep 27 21:09:53 2026] CPU: 0 UID: 1000 PID: 765597 Comm: Xwayland Tainted: G         C          6.18.50+rpt-rpi-v8 #1 PREEMPT  Debian 1:6.18.50-1+rpt1 
+[Sun Sep 27 21:09:53 2026] Tainted: [C]=CRAP
+[Sun Sep 27 21:09:53 2026] Hardware name: Raspberry Pi 3 Model B Rev 1.2 (DT)
+[Sun Sep 27 21:09:53 2026] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[Sun Sep 27 21:09:53 2026] pc : rpi_firmware_property_list+0x20c/0x298
+[Sun Sep 27 21:09:53 2026] lr : rpi_firmware_property_list+0x20c/0x298
+[Sun Sep 27 21:09:53 2026] sp : ffffffc082d8b870
+[Sun Sep 27 21:09:53 2026] x29: ffffffc082d8b890 x28: ffffff8002dcb400 x27: ffffff800248dfc0
+[Sun Sep 27 21:09:53 2026] x26: ffffffd3c29bc210 x25: ffffffc080680008 x24: 0000000000001000
+[Sun Sep 27 21:09:53 2026] x23: ffffff80030c3ac0 x22: 0000000000000008 x21: ffffff800248df80
+[Sun Sep 27 21:09:53 2026] x20: 0000000000000014 x19: ffffffc080680000 x18: 0000000000000008
+[Sun Sep 27 21:09:53 2026] x17: ffffffc0823bbc60 x16: 0000000000000000 x15: ffffffd3c2a5b03a
+[Sun Sep 27 21:09:53 2026] x14: ffffffc082d8b3f0 x13: ffffffd3c2a5b048 x12: 61736e6172742065
+[Sun Sep 27 21:09:53 2026] x11: 0000000000000058 x10: 0000000000000018 x9 : ffffffd3c134842c
+[Sun Sep 27 21:09:53 2026] x8 : 0000000000000223 x7 : ffffffd3c286ed70 x6 : ffffffd3c286ed70
+[Sun Sep 27 21:09:53 2026] x5 : ffffff803b1684c8 x4 : 0000000000000000 x3 : 0000000000000027
+[Sun Sep 27 21:09:53 2026] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffffff8007bc4380
+[Sun Sep 27 21:09:53 2026] Call trace:
+[Sun Sep 27 21:09:53 2026]  rpi_firmware_property_list+0x20c/0x298 (P)
+[Sun Sep 27 21:09:53 2026]  rpi_firmware_property+0x78/0xc8
+[Sun Sep 27 21:09:53 2026]  rpi_domain_on+0xa8/0xf0
+[Sun Sep 27 21:09:53 2026]  genpd_power_on+0x1f0/0x320
+[Sun Sep 27 21:09:53 2026]  genpd_runtime_resume+0xc4/0x278
+[Sun Sep 27 21:09:53 2026]  __rpm_callback+0x50/0x1f8
+[Sun Sep 27 21:09:53 2026]  rpm_callback+0x7c/0x90
+[Sun Sep 27 21:09:53 2026]  rpm_resume+0x454/0x658
+[Sun Sep 27 21:09:53 2026]  __pm_runtime_resume+0x58/0xa8
+[Sun Sep 27 21:09:53 2026]  vc4_v3d_pm_get+0x7c/0xc8 [vc4]
+[Sun Sep 27 21:09:53 2026]  vc4_submit_cl_ioctl+0xb4/0xb80 [vc4]
+[Sun Sep 27 21:09:53 2026]  drm_ioctl_kernel+0xc8/0x140 [drm]
+[Sun Sep 27 21:09:53 2026]  drm_ioctl+0x368/0x4e8 [drm]
+[Sun Sep 27 21:09:53 2026]  __arm64_sys_ioctl+0xb4/0x120
+[Sun Sep 27 21:09:53 2026]  invoke_syscall+0x4c/0x100
+[Sun Sep 27 21:09:53 2026]  el0_svc_common.constprop.0+0x48/0xf0
+[Sun Sep 27 21:09:53 2026]  do_el0_svc+0x24/0x38
+[Sun Sep 27 21:09:53 2026]  el0_svc+0x38/0x120
+[Sun Sep 27 21:09:53 2026]  el0t_64_sync_handler+0xa0/0xe8
+[Sun Sep 27 21:09:53 2026]  el0t_64_sync+0x198/0x1a0
+[Sun Sep 27 21:09:53 2026] ---[ end trace 0000000000000000 ]---
+[Sun Sep 27 21:09:53 2026] genpd_provider V3D: Failed to set domain to 1 (-110)
+[Sun Sep 27 21:09:56 2026] hwmon hwmon1: Failed to get throttled (-110)
+[Sun Sep 27 21:10:02 2026] raspberrypi-clk soc:firmware:clocks: Failed to change fw-clk-arm frequency: -110
+[Sun Sep 27 21:10:05 2026] raspberrypi-clk soc:firmware:clocks: Failed to get fw-clk-arm frequency: -110
+[Sun Sep 27 21:10:08 2026] raspberrypi-exp-gpio soc:firmware:expgpio: Failed to get GPIO 4 state (-110 84)
+[Sun Sep 27 21:12:22 2026] INFO: task vlc:716952 blocked for more than 120 seconds.
+[Sun Sep 27 21:12:22 2026]       Tainted: G        WC          6.18.50+rpt-rpi-v8 #1 Debian 1:6.18.50-1+rpt1
+[Sun Sep 27 21:12:22 2026] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[Sun Sep 27 21:12:22 2026] task:vlc             state:D stack:0     pid:716952 tgid:716943 ppid:1122   task_flags:0x400040 flags:0x00000009
+[Sun Sep 27 21:12:22 2026] Call trace:
+[Sun Sep 27 21:12:22 2026]  __switch_to+0xf0/0x1c8 (T)
+[Sun Sep 27 21:12:22 2026]  __schedule+0x3c8/0xc18
+[Sun Sep 27 21:12:22 2026]  schedule+0x3c/0xf0
+[Sun Sep 27 21:12:22 2026]  schedule_preempt_disabled+0x2c/0x58
+[Sun Sep 27 21:12:22 2026]  __mutex_lock.constprop.0+0x50c/0xc80
+[Sun Sep 27 21:12:22 2026]  __mutex_lock_slowpath+0x1c/0x30
+[Sun Sep 27 21:12:22 2026]  mutex_lock+0x50/0x70
+[Sun Sep 27 21:12:22 2026]  v4l2_m2m_fop_poll+0x38/0x80 [v4l2_mem2mem]
+[Sun Sep 27 21:12:22 2026]  v4l2_poll+0x50/0xc8 [videodev]
+[Sun Sep 27 21:12:22 2026]  do_sys_poll+0x29c/0x500
+[Sun Sep 27 21:12:22 2026]  __arm64_sys_ppoll+0xb4/0x148
+[Sun Sep 27 21:12:22 2026]  invoke_syscall+0x4c/0x100
+[Sun Sep 27 21:12:22 2026]  el0_svc_common.constprop.0+0x48/0xf0
+[Sun Sep 27 21:12:22 2026]  do_el0_svc+0x24/0x38
+[Sun Sep 27 21:12:22 2026]  el0_svc+0x38/0x120
+[Sun Sep 27 21:12:22 2026]  el0t_64_sync_handler+0xa0/0xe8
+[Sun Sep 27 21:12:22 2026]  el0t_64_sync+0x198/0x1a0
+[Sun Sep 27 21:12:22 2026] INFO: task vlc:716952 is blocked on a mutex likely owned by task vlc:716929.
+[Sun Sep 27 21:12:22 2026] task:vlc             state:S stack:0     pid:716929 tgid:716920 ppid:1122   task_flags:0x400040 flags:0x00000008
+[Sun Sep 27 21:12:22 2026] Call trace:
+[Sun Sep 27 21:12:22 2026]  __switch_to+0xf0/0x1c8 (T)
+[Sun Sep 27 21:12:22 2026]  __schedule+0x3c8/0xc18
+[Sun Sep 27 21:12:22 2026]  schedule+0x3c/0xf0
+[Sun Sep 27 21:12:22 2026]  schedule_timeout+0xdc/0x130
+[Sun Sep 27 21:12:22 2026]  __wait_for_common+0xc8/0x1d0
+[Sun Sep 27 21:12:22 2026]  wait_for_completion_interruptible+0x28/0x48
+[Sun Sep 27 21:12:22 2026]  vc_sm_cma_vchi_send_msg+0x1a4/0x3d8 [vc_sm_cma]
+[Sun Sep 27 21:12:22 2026]  vc_sm_cma_vchi_import+0x34/0x50 [vc_sm_cma]
+[Sun Sep 27 21:12:22 2026]  vc_sm_cma_import_dmabuf_internal+0x2a8/0x440 [vc_sm_cma]
+[Sun Sep 27 21:12:22 2026]  vc_sm_cma_import_dmabuf+0x60/0xf0 [vc_sm_cma]
+[Sun Sep 27 21:12:22 2026]  vchiq_mmal_submit_buffer+0xc4/0x188 [bcm2835_mmal_vchiq]
+[Sun Sep 27 21:12:22 2026]  device_run+0x114/0x210 [bcm2835_codec]
+[Sun Sep 27 21:12:22 2026]  v4l2_m2m_try_run+0x8c/0x150 [v4l2_mem2mem]
+[Sun Sep 27 21:12:22 2026]  v4l2_m2m_qbuf+0x18c/0x248 [v4l2_mem2mem]
+[Sun Sep 27 21:12:22 2026]  v4l2_m2m_ioctl_qbuf+0x20/0x1070 [v4l2_mem2mem]
+[Sun Sep 27 21:12:22 2026]  v4l_qbuf+0x4c/0x70 [videodev]
+[Sun Sep 27 21:12:22 2026]  __video_do_ioctl+0x354/0x410 [videodev]
+[Sun Sep 27 21:12:22 2026]  video_usercopy+0x1ec/0x760 [videodev]
+[Sun Sep 27 21:12:22 2026]  video_ioctl2+0x20/0x40 [videodev]
+[Sun Sep 27 21:12:22 2026]  v4l2_ioctl+0x48/0x78 [videodev]
+[Sun Sep 27 21:12:22 2026]  __arm64_sys_ioctl+0xb4/0x120
+[Sun Sep 27 21:12:22 2026]  invoke_syscall+0x4c/0x100
+[Sun Sep 27 21:12:22 2026]  el0_svc_common.constprop.0+0x48/0xf0
+[Sun Sep 27 21:12:22 2026]  do_el0_svc+0x24/0x38
+[Sun Sep 27 21:12:22 2026]  el0_svc+0x38/0x120
+[Sun Sep 27 21:12:22 2026]  el0t_64_sync_handler+0xa0/0xe8
+[Sun Sep 27 21:12:22 2026]  el0t_64_sync+0x198/0x1a0
+[Sun Sep 27 21:12:22 2026] INFO: task kworker/0:2:762973 blocked for more than 120 seconds.
+[Sun Sep 27 21:12:22 2026]       Tainted: G        WC          6.18.50+rpt-rpi-v8 #1 Debian 1:6.18.50-1+rpt1
+[Sun Sep 27 21:12:22 2026] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[Sun Sep 27 21:12:22 2026] task:kworker/0:2     state:D stack:0     pid:762973 tgid:762973 ppid:2      task_flags:0x4208060 flags:0x00000010
+[Sun Sep 27 21:12:22 2026] Workqueue: events dbs_work_handler
+[Sun Sep 27 21:12:22 2026] Call trace:
+[Sun Sep 27 21:12:22 2026]  __switch_to+0xf0/0x1c8 (T)
+[Sun Sep 27 21:12:22 2026]  __schedule+0x3c8/0xc18
+[Sun Sep 27 21:12:22 2026]  schedule+0x3c/0xf0
+[Sun Sep 27 21:12:22 2026]  schedule_preempt_disabled+0x2c/0x58
+[Sun Sep 27 21:12:22 2026]  __mutex_lock.constprop.0+0x50c/0xc80
+[Sun Sep 27 21:12:22 2026]  __mutex_lock_slowpath+0x1c/0x30
+[Sun Sep 27 21:12:22 2026]  mutex_lock+0x50/0x70
+[Sun Sep 27 21:12:22 2026]  rpi_firmware_property_list+0xf4/0x298
+[Sun Sep 27 21:12:22 2026]  rpi_firmware_property+0x78/0xc8
+[Sun Sep 27 21:12:22 2026]  raspberrypi_fw_set_rate+0x60/0xf0
+[Sun Sep 27 21:12:22 2026]  clk_change_rate+0xdc/0x4f8
+[Sun Sep 27 21:12:22 2026]  clk_core_set_rate_nolock+0x1dc/0x3c0
+[Sun Sep 27 21:12:22 2026]  clk_set_rate+0x40/0x190
+[Sun Sep 27 21:12:22 2026]  _opp_config_clk_single+0x38/0xa8
+[Sun Sep 27 21:12:22 2026]  _set_opp+0x140/0x4e8
+[Sun Sep 27 21:12:22 2026]  dev_pm_opp_set_rate+0x1b8/0x2c8
+[Sun Sep 27 21:12:22 2026]  set_target+0x38/0x50
+[Sun Sep 27 21:12:22 2026]  __cpufreq_driver_target+0x158/0x2c0
+[Sun Sep 27 21:12:22 2026]  od_dbs_update+0xc4/0x1c0
+[Sun Sep 27 21:12:22 2026]  dbs_work_handler+0x48/0x90
+[Sun Sep 27 21:12:22 2026]  process_one_work+0x158/0x3b8
+[Sun Sep 27 21:12:22 2026]  worker_thread+0x19c/0x328
+[Sun Sep 27 21:12:22 2026]  kthread+0x14c/0x210
+[Sun Sep 27 21:12:22 2026]  ret_from_fork+0x10/0x20
+[Sun Sep 27 21:12:22 2026] INFO: task kworker/0:2:762973 is blocked on a mutex likely owned by task vcgencmd:765636.
+[Sun Sep 27 21:12:22 2026] INFO: task kworker/0:0:764047 blocked for more than 120 seconds.
+[Sun Sep 27 21:12:22 2026]       Tainted: G        WC          6.18.50+rpt-rpi-v8 #1 Debian 1:6.18.50-1+rpt1
+[Sun Sep 27 21:12:22 2026] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[Sun Sep 27 21:12:22 2026] task:kworker/0:0     state:D stack:0     pid:764047 tgid:764047 ppid:2      task_flags:0x4208060 flags:0x00000010
+[Sun Sep 27 21:12:22 2026] Workqueue: events output_poll_execute [drm_kms_helper]
+[Sun Sep 27 21:12:22 2026] Call trace:
+[Sun Sep 27 21:12:22 2026]  __switch_to+0xf0/0x1c8 (T)
+[Sun Sep 27 21:12:22 2026]  __schedule+0x3c8/0xc18
+[Sun Sep 27 21:12:22 2026]  schedule+0x3c/0xf0
+[Sun Sep 27 21:12:22 2026]  schedule_preempt_disabled+0x2c/0x58
+[Sun Sep 27 21:12:22 2026]  __mutex_lock.constprop.0+0x50c/0xc80
+[Sun Sep 27 21:12:22 2026]  __mutex_lock_slowpath+0x1c/0x30
+[Sun Sep 27 21:12:22 2026]  mutex_lock+0x50/0x70
+[Sun Sep 27 21:12:22 2026]  rpi_firmware_property_list+0xf4/0x298
+[Sun Sep 27 21:12:22 2026]  rpi_firmware_property+0x78/0xc8
+[Sun Sep 27 21:12:22 2026]  rpi_exp_gpio_get+0x5c/0xf8
+[Sun Sep 27 21:12:22 2026]  gpiod_get_raw_value_commit+0x54/0x180
+[Sun Sep 27 21:12:22 2026]  gpiod_get_value_cansleep+0x2c/0x80
+[Sun Sep 27 21:12:22 2026]  vc4_hdmi_connector_detect_ctx+0x74/0x2e8 [vc4]
+[Sun Sep 27 21:12:22 2026]  detect_connector_status+0x28/0x70 [drm_kms_helper]
+[Sun Sep 27 21:12:22 2026]  drm_helper_probe_detect_ctx+0x88/0x108 [drm_kms_helper]
+[Sun Sep 27 21:12:22 2026]  output_poll_execute+0x140/0x2a8 [drm_kms_helper]
+[Sun Sep 27 21:12:22 2026]  process_one_work+0x158/0x3b8
+[Sun Sep 27 21:12:22 2026]  worker_thread+0x19c/0x328
+[Sun Sep 27 21:12:22 2026]  kthread+0x14c/0x210
+[Sun Sep 27 21:12:22 2026]  ret_from_fork+0x10/0x20
+[Sun Sep 27 21:12:22 2026] INFO: task kworker/0:0:764047 is blocked on a mutex likely owned by task vcgencmd:765636.
+[Sun Sep 27 21:12:22 2026] INFO: task kworker/0:1:765127 blocked for more than 120 seconds.
+[Sun Sep 27 21:12:22 2026]       Tainted: G        WC          6.18.50+rpt-rpi-v8 #1 Debian 1:6.18.50-1+rpt1
+[Sun Sep 27 21:12:22 2026] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[Sun Sep 27 21:12:22 2026] task:kworker/0:1     state:D stack:0     pid:765127 tgid:765127 ppid:2      task_flags:0x4208060 flags:0x00000010
+[Sun Sep 27 21:12:22 2026] Workqueue: events get_values_poll [raspberrypi_hwmon]
+[Sun Sep 27 21:12:22 2026] Call trace:
+[Sun Sep 27 21:12:22 2026]  __switch_to+0xf0/0x1c8 (T)
+[Sun Sep 27 21:12:22 2026]  __schedule+0x3c8/0xc18
+[Sun Sep 27 21:12:22 2026]  schedule+0x3c/0xf0
+[Sun Sep 27 21:12:22 2026]  schedule_preempt_disabled+0x2c/0x58
+[Sun Sep 27 21:12:22 2026]  __mutex_lock.constprop.0+0x50c/0xc80
+[Sun Sep 27 21:12:22 2026]  __mutex_lock_slowpath+0x1c/0x30
+[Sun Sep 27 21:12:22 2026]  mutex_lock+0x50/0x70
+[Sun Sep 27 21:12:22 2026]  rpi_firmware_property_list+0xf4/0x298
+[Sun Sep 27 21:12:22 2026]  rpi_firmware_property+0x78/0xc8
+[Sun Sep 27 21:12:22 2026]  get_values_poll+0x54/0x130 [raspberrypi_hwmon]
+[Sun Sep 27 21:12:22 2026]  process_one_work+0x158/0x3b8
+[Sun Sep 27 21:12:22 2026]  worker_thread+0x19c/0x328
+[Sun Sep 27 21:12:22 2026]  kthread+0x14c/0x210
+[Sun Sep 27 21:12:22 2026]  ret_from_fork+0x10/0x20
+[Sun Sep 27 21:12:22 2026] INFO: task kworker/0:1:765127 is blocked on a mutex likely owned by task vcgencmd:765636.
+[Sun Sep 27 21:12:22 2026] INFO: task vcgencmd:765636 blocked for more than 120 seconds.
+[Sun Sep 27 21:12:22 2026]       Tainted: G        WC          6.18.50+rpt-rpi-v8 #1 Debian 1:6.18.50-1+rpt1
+[Sun Sep 27 21:12:22 2026] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[Sun Sep 27 21:12:22 2026] task:vcgencmd        state:D stack:0     pid:765636 tgid:765636 ppid:981    task_flags:0x400000 flags:0x00000019
+[Sun Sep 27 21:12:22 2026] Call trace:
+[Sun Sep 27 21:12:22 2026]  __switch_to+0xf0/0x1c8 (T)
+[Sun Sep 27 21:12:22 2026]  __schedule+0x3c8/0xc18
+[Sun Sep 27 21:12:22 2026]  schedule+0x3c/0xf0
+[Sun Sep 27 21:12:22 2026]  schedule_timeout+0x94/0x130
+[Sun Sep 27 21:12:22 2026]  __wait_for_common+0xc8/0x1d0
+[Sun Sep 27 21:12:22 2026]  wait_for_completion_timeout+0x28/0x40
+[Sun Sep 27 21:12:22 2026]  mbox_send_message+0xc0/0x170
+[Sun Sep 27 21:12:22 2026]  rpi_firmware_property_list+0x104/0x298
+[Sun Sep 27 21:12:22 2026]  vcio_user_property_list+0x1e0/0x318
+[Sun Sep 27 21:12:22 2026]  vcio_device_ioctl+0x30/0x60
+[Sun Sep 27 21:12:22 2026]  __arm64_sys_ioctl+0xb4/0x120
+[Sun Sep 27 21:12:22 2026]  invoke_syscall+0x4c/0x100
+[Sun Sep 27 21:12:22 2026]  el0_svc_common.constprop.0+0x48/0xf0
+[Sun Sep 27 21:12:22 2026]  do_el0_svc+0x24/0x38
+[Sun Sep 27 21:12:22 2026]  el0_svc+0x38/0x120
+[Sun Sep 27 21:12:22 2026]  el0t_64_sync_handler+0xa0/0xe8
+[Sun Sep 27 21:12:22 2026]  el0t_64_sync+0x198/0x1a0
+[Sun Sep 27 21:12:22 2026] INFO: task Xwayland:765662 blocked for more than 120 seconds.
+[Sun Sep 27 21:12:22 2026]       Tainted: G        WC          6.18.50+rpt-rpi-v8 #1 Debian 1:6.18.50-1+rpt1
+[Sun Sep 27 21:12:22 2026] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[Sun Sep 27 21:12:22 2026] task:Xwayland        state:D stack:0     pid:765662 tgid:765662 ppid:1      task_flags:0x400000 flags:0x00000018
+[Sun Sep 27 21:12:22 2026] Call trace:
+[Sun Sep 27 21:12:22 2026]  __switch_to+0xf0/0x1c8 (T)
+[Sun Sep 27 21:12:22 2026]  __schedule+0x3c8/0xc18
+[Sun Sep 27 21:12:22 2026]  schedule+0x3c/0xf0
+[Sun Sep 27 21:12:22 2026]  schedule_preempt_disabled+0x2c/0x58
+[Sun Sep 27 21:12:22 2026]  __mutex_lock.constprop.0+0x50c/0xc80
+[Sun Sep 27 21:12:22 2026]  __mutex_lock_slowpath+0x1c/0x30
+[Sun Sep 27 21:12:22 2026]  mutex_lock+0x50/0x70
+[Sun Sep 27 21:12:22 2026]  drm_mode_getconnector+0x118/0x4a0 [drm]
+[Sun Sep 27 21:12:22 2026]  drm_ioctl_kernel+0xc8/0x140 [drm]
+[Sun Sep 27 21:12:22 2026]  drm_ioctl+0x368/0x4e8 [drm]
+[Sun Sep 27 21:12:22 2026]  __arm64_sys_ioctl+0xb4/0x120
+[Sun Sep 27 21:12:22 2026]  invoke_syscall+0x4c/0x100
+[Sun Sep 27 21:12:22 2026]  el0_svc_common.constprop.0+0x48/0xf0
+[Sun Sep 27 21:12:22 2026]  do_el0_svc+0x24/0x38
+[Sun Sep 27 21:12:22 2026]  el0_svc+0x38/0x120
+[Sun Sep 27 21:12:22 2026]  el0t_64_sync_handler+0xa0/0xe8
+[Sun Sep 27 21:12:22 2026]  el0t_64_sync+0x198/0x1a0
+[Sun Sep 27 21:12:22 2026] INFO: task Xwayland:765662 is blocked on a mutex likely owned by task kworker/0:0:764047.
+[Sun Sep 27 21:14:23 2026] INFO: task vlc:716952 blocked for more than 241 seconds.
+[Sun Sep 27 21:14:23 2026]       Tainted: G        WC          6.18.50+rpt-rpi-v8 #1 Debian 1:6.18.50-1+rpt1
+[Sun Sep 27 21:14:23 2026] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[Sun Sep 27 21:14:23 2026] task:vlc             state:D stack:0     pid:716952 tgid:716943 ppid:1122   task_flags:0x400040 flags:0x00000009
+[Sun Sep 27 21:14:23 2026] Call trace:
+[Sun Sep 27 21:14:23 2026]  __switch_to+0xf0/0x1c8 (T)
+[Sun Sep 27 21:14:23 2026]  __schedule+0x3c8/0xc18
+[Sun Sep 27 21:14:23 2026]  schedule+0x3c/0xf0
+[Sun Sep 27 21:14:23 2026]  schedule_preempt_disabled+0x2c/0x58
+[Sun Sep 27 21:14:23 2026]  __mutex_lock.constprop.0+0x50c/0xc80
+[Sun Sep 27 21:14:23 2026]  __mutex_lock_slowpath+0x1c/0x30
+[Sun Sep 27 21:14:23 2026]  mutex_lock+0x50/0x70
+[Sun Sep 27 21:14:23 2026]  v4l2_m2m_fop_poll+0x38/0x80 [v4l2_mem2mem]
+[Sun Sep 27 21:14:23 2026]  v4l2_poll+0x50/0xc8 [videodev]
+[Sun Sep 27 21:14:23 2026]  do_sys_poll+0x29c/0x500
+[Sun Sep 27 21:14:23 2026]  __arm64_sys_ppoll+0xb4/0x148
+[Sun Sep 27 21:14:23 2026]  invoke_syscall+0x4c/0x100
+[Sun Sep 27 21:14:23 2026]  el0_svc_common.constprop.0+0x48/0xf0
+[Sun Sep 27 21:14:23 2026]  do_el0_svc+0x24/0x38
+[Sun Sep 27 21:14:23 2026]  el0_svc+0x38/0x120
+[Sun Sep 27 21:14:23 2026]  el0t_64_sync_handler+0xa0/0xe8
+[Sun Sep 27 21:14:23 2026]  el0t_64_sync+0x198/0x1a0
+[Sun Sep 27 21:14:23 2026] INFO: task vlc:716952 is blocked on a mutex likely owned by task vlc:716929.
+[Sun Sep 27 21:14:23 2026] task:vlc             state:S stack:0     pid:716929 tgid:716920 ppid:1122   task_flags:0x400040 flags:0x00000008
+[Sun Sep 27 21:14:23 2026] Call trace:
+[Sun Sep 27 21:14:23 2026]  __switch_to+0xf0/0x1c8 (T)
+[Sun Sep 27 21:14:23 2026]  __schedule+0x3c8/0xc18
+[Sun Sep 27 21:14:23 2026]  schedule+0x3c/0xf0
+[Sun Sep 27 21:14:23 2026]  schedule_timeout+0xdc/0x130
+[Sun Sep 27 21:14:23 2026]  __wait_for_common+0xc8/0x1d0
+[Sun Sep 27 21:14:23 2026]  wait_for_completion_interruptible+0x28/0x48
+[Sun Sep 27 21:14:23 2026]  vc_sm_cma_vchi_send_msg+0x1a4/0x3d8 [vc_sm_cma]
+[Sun Sep 27 21:14:23 2026]  vc_sm_cma_vchi_import+0x34/0x50 [vc_sm_cma]
+[Sun Sep 27 21:14:23 2026]  vc_sm_cma_import_dmabuf_internal+0x2a8/0x440 [vc_sm_cma]
+[Sun Sep 27 21:14:23 2026]  vc_sm_cma_import_dmabuf+0x60/0xf0 [vc_sm_cma]
+[Sun Sep 27 21:14:23 2026]  vchiq_mmal_submit_buffer+0xc4/0x188 [bcm2835_mmal_vchiq]
+[Sun Sep 27 21:14:23 2026]  device_run+0x114/0x210 [bcm2835_codec]
+[Sun Sep 27 21:14:23 2026]  v4l2_m2m_try_run+0x8c/0x150 [v4l2_mem2mem]
+[Sun Sep 27 21:14:23 2026]  v4l2_m2m_qbuf+0x18c/0x248 [v4l2_mem2mem]
+[Sun Sep 27 21:14:23 2026]  v4l2_m2m_ioctl_qbuf+0x20/0x1070 [v4l2_mem2mem]
+[Sun Sep 27 21:14:23 2026]  v4l_qbuf+0x4c/0x70 [videodev]
+[Sun Sep 27 21:14:23 2026]  __video_do_ioctl+0x354/0x410 [videodev]
+[Sun Sep 27 21:14:23 2026]  video_usercopy+0x1ec/0x760 [videodev]
+[Sun Sep 27 21:14:23 2026]  video_ioctl2+0x20/0x40 [videodev]
+[Sun Sep 27 21:14:23 2026]  v4l2_ioctl+0x48/0x78 [videodev]
+[Sun Sep 27 21:14:23 2026]  __arm64_sys_ioctl+0xb4/0x120
+[Sun Sep 27 21:14:23 2026]  invoke_syscall+0x4c/0x100
+[Sun Sep 27 21:14:23 2026]  el0_svc_common.constprop.0+0x48/0xf0
+[Sun Sep 27 21:14:23 2026]  do_el0_svc+0x24/0x38
+[Sun Sep 27 21:14:23 2026]  el0_svc+0x38/0x120
+[Sun Sep 27 21:14:23 2026]  el0t_64_sync_handler+0xa0/0xe8
+[Sun Sep 27 21:14:23 2026]  el0t_64_sync+0x198/0x1a0
+[Sun Sep 27 21:14:23 2026] INFO: task kworker/0:2:762973 blocked for more than 241 seconds.
+[Sun Sep 27 21:14:23 2026]       Tainted: G        WC          6.18.50+rpt-rpi-v8 #1 Debian 1:6.18.50-1+rpt1
+[Sun Sep 27 21:14:23 2026] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[Sun Sep 27 21:14:23 2026] task:kworker/0:2     state:D stack:0     pid:762973 tgid:762973 ppid:2      task_flags:0x4208060 flags:0x00000010
+[Sun Sep 27 21:14:23 2026] Workqueue: events dbs_work_handler
+[Sun Sep 27 21:14:23 2026] Call trace:
+[Sun Sep 27 21:14:23 2026]  __switch_to+0xf0/0x1c8 (T)
+[Sun Sep 27 21:14:23 2026]  __schedule+0x3c8/0xc18
+[Sun Sep 27 21:14:23 2026]  schedule+0x3c/0xf0
+[Sun Sep 27 21:14:23 2026]  schedule_preempt_disabled+0x2c/0x58
+[Sun Sep 27 21:14:23 2026]  __mutex_lock.constprop.0+0x50c/0xc80
+[Sun Sep 27 21:14:23 2026]  __mutex_lock_slowpath+0x1c/0x30
+[Sun Sep 27 21:14:23 2026]  mutex_lock+0x50/0x70
+[Sun Sep 27 21:14:23 2026]  rpi_firmware_property_list+0xf4/0x298
+[Sun Sep 27 21:14:23 2026]  rpi_firmware_property+0x78/0xc8
+[Sun Sep 27 21:14:23 2026]  raspberrypi_fw_set_rate+0x60/0xf0
+[Sun Sep 27 21:14:23 2026]  clk_change_rate+0xdc/0x4f8
+[Sun Sep 27 21:14:23 2026]  clk_core_set_rate_nolock+0x1dc/0x3c0
+[Sun Sep 27 21:14:23 2026]  clk_set_rate+0x40/0x190
+[Sun Sep 27 21:14:23 2026]  _opp_config_clk_single+0x38/0xa8
+[Sun Sep 27 21:14:23 2026]  _set_opp+0x140/0x4e8
+[Sun Sep 27 21:14:23 2026]  dev_pm_opp_set_rate+0x1b8/0x2c8
+[Sun Sep 27 21:14:23 2026]  set_target+0x38/0x50
+[Sun Sep 27 21:14:23 2026]  __cpufreq_driver_target+0x158/0x2c0
+[Sun Sep 27 21:14:23 2026]  od_dbs_update+0xc4/0x1c0
+[Sun Sep 27 21:14:23 2026]  dbs_work_handler+0x48/0x90
+[Sun Sep 27 21:14:23 2026]  process_one_work+0x158/0x3b8
+[Sun Sep 27 21:14:23 2026]  worker_thread+0x19c/0x328
+[Sun Sep 27 21:14:23 2026]  kthread+0x14c/0x210
+[Sun Sep 27 21:14:23 2026]  ret_from_fork+0x10/0x20
+[Sun Sep 27 21:14:23 2026] INFO: task kworker/0:2:762973 is blocked on a mutex likely owned by task vcgencmd:765636.
+[Sun Sep 27 21:14:23 2026] INFO: task kworker/0:0:764047 blocked for more than 241 seconds.
+[Sun Sep 27 21:14:23 2026]       Tainted: G        WC          6.18.50+rpt-rpi-v8 #1 Debian 1:6.18.50-1+rpt1
+[Sun Sep 27 21:14:23 2026] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[Sun Sep 27 21:14:23 2026] task:kworker/0:0     state:D stack:0     pid:764047 tgid:764047 ppid:2      task_flags:0x4208060 flags:0x00000010
+[Sun Sep 27 21:14:23 2026] Workqueue: events output_poll_execute [drm_kms_helper]
+[Sun Sep 27 21:14:23 2026] Call trace:
+[Sun Sep 27 21:14:23 2026]  __switch_to+0xf0/0x1c8 (T)
+[Sun Sep 27 21:14:23 2026]  __schedule+0x3c8/0xc18
+[Sun Sep 27 21:14:23 2026]  schedule+0x3c/0xf0
+[Sun Sep 27 21:14:23 2026]  schedule_preempt_disabled+0x2c/0x58
+[Sun Sep 27 21:14:23 2026]  __mutex_lock.constprop.0+0x50c/0xc80
+[Sun Sep 27 21:14:23 2026]  __mutex_lock_slowpath+0x1c/0x30
+[Sun Sep 27 21:14:23 2026]  mutex_lock+0x50/0x70
+[Sun Sep 27 21:14:23 2026]  rpi_firmware_property_list+0xf4/0x298
+[Sun Sep 27 21:14:23 2026]  rpi_firmware_property+0x78/0xc8
+[Sun Sep 27 21:14:23 2026]  rpi_exp_gpio_get+0x5c/0xf8
+[Sun Sep 27 21:14:23 2026]  gpiod_get_raw_value_commit+0x54/0x180
+[Sun Sep 27 21:14:23 2026]  gpiod_get_value_cansleep+0x2c/0x80
+[Sun Sep 27 21:14:23 2026]  vc4_hdmi_connector_detect_ctx+0x74/0x2e8 [vc4]
+[Sun Sep 27 21:14:23 2026]  detect_connector_status+0x28/0x70 [drm_kms_helper]
+[Sun Sep 27 21:14:23 2026]  drm_helper_probe_detect_ctx+0x88/0x108 [drm_kms_helper]
+[Sun Sep 27 21:14:23 2026]  output_poll_execute+0x140/0x2a8 [drm_kms_helper]
+[Sun Sep 27 21:14:23 2026]  process_one_work+0x158/0x3b8
+[Sun Sep 27 21:14:23 2026]  worker_thread+0x19c/0x328
+[Sun Sep 27 21:14:23 2026]  kthread+0x14c/0x210
+[Sun Sep 27 21:14:23 2026]  ret_from_fork+0x10/0x20
+[Sun Sep 27 21:14:23 2026] INFO: task kworker/0:0:764047 is blocked on a mutex likely owned by task vcgencmd:765636.
+[Sun Sep 27 21:14:23 2026] INFO: task kworker/0:1:765127 blocked for more than 241 seconds.
+[Sun Sep 27 21:14:23 2026]       Tainted: G        WC          6.18.50+rpt-rpi-v8 #1 Debian 1:6.18.50-1+rpt1
+[Sun Sep 27 21:14:23 2026] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[Sun Sep 27 21:14:23 2026] task:kworker/0:1     state:D stack:0     pid:765127 tgid:765127 ppid:2      task_flags:0x4208060 flags:0x00000010
+[Sun Sep 27 21:14:23 2026] Workqueue: events get_values_poll [raspberrypi_hwmon]
+[Sun Sep 27 21:14:23 2026] Call trace:
+[Sun Sep 27 21:14:23 2026]  __switch_to+0xf0/0x1c8 (T)
+[Sun Sep 27 21:14:23 2026]  __schedule+0x3c8/0xc18
+[Sun Sep 27 21:14:23 2026]  schedule+0x3c/0xf0
+[Sun Sep 27 21:14:23 2026]  schedule_preempt_disabled+0x2c/0x58
+[Sun Sep 27 21:14:23 2026]  __mutex_lock.constprop.0+0x50c/0xc80
+[Sun Sep 27 21:14:23 2026]  __mutex_lock_slowpath+0x1c/0x30
+[Sun Sep 27 21:14:23 2026]  mutex_lock+0x50/0x70
+[Sun Sep 27 21:14:23 2026]  rpi_firmware_property_list+0xf4/0x298
+[Sun Sep 27 21:14:23 2026]  rpi_firmware_property+0x78/0xc8
+[Sun Sep 27 21:14:23 2026]  get_values_poll+0x54/0x130 [raspberrypi_hwmon]
+[Sun Sep 27 21:14:23 2026]  process_one_work+0x158/0x3b8
+[Sun Sep 27 21:14:23 2026]  worker_thread+0x19c/0x328
+[Sun Sep 27 21:14:23 2026]  kthread+0x14c/0x210
+[Sun Sep 27 21:14:23 2026]  ret_from_fork+0x10/0x20
+[Sun Sep 27 21:14:23 2026] INFO: task kworker/0:1:765127 is blocked on a mutex likely owned by task vcgencmd:765636.
+[Sun Sep 27 21:14:23 2026] Future hung task reports are suppressed, see sysctl kernel.hung_task_warnings
+[Sun Sep 27 22:10:28 2026] raspberrypi-firmware soc:firmware: mbox_send_message returned -62
+[Sun Sep 27 23:11:38 2026] raspberrypi-firmware soc:firmware: mbox_send_message returned -62
+[Sun Sep 27 23:11:38 2026] raspberrypi-clk soc:firmware:clocks: Failed to change fw-clk-arm frequency: -62
+[Mon Sep 28 00:12:48 2026] raspberrypi-firmware soc:firmware: mbox_send_message returned -62
+[Mon Sep 28 00:12:48 2026] raspberrypi-clk soc:firmware:clocks: Failed to get fw-clk-arm frequency: -62

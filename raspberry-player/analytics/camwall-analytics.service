@@ -1,0 +1,13 @@
+[Unit]
+Description=Camwall read-only analytics dashboard
+After=network.target
+
+[Service]
+EnvironmentFile=%h/.config/camwall-player/analytics.conf
+ExecStart=/usr/bin/python3 /usr/local/lib/camwall-analytics/dashboard.py --bind ${ANALYTICS_BIND} --port ${ANALYTICS_PORT}
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

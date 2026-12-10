@@ -1,0 +1,1 @@
+{"output": "HDMI-A-1", "target_mode": "1024x600@60Hz", "connector_status": "connected", "present": true, "configured": true, "recoveries": 1, "last_recovery": {"timestamp": 1794560207.69682, "reason": "unexpected_output_configuration"}, "last_error": null, "timestamp": 1794582315.9411845, "heartbeat_monotonic": 30274.983521095}

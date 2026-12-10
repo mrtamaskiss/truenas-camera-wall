@@ -1,0 +1,1 @@
+<ns0:windowRule xmlns:ns0="http://openbox.org/3.4/rc" title="Camwall-*"><ns0:action name="MoveToOutput" output="DSI-1" /><ns0:action name="Lower" /></ns0:windowRule>

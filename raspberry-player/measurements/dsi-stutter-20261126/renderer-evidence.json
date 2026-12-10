@@ -1,0 +1,22 @@
+{
+  "labwc_pid": 18938,
+  "graphics_libraries": [
+    "/usr/lib/aarch64-linux-gnu/libEGL.so.1.1.0",
+    "/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0",
+    "/usr/lib/aarch64-linux-gnu/libGLESv2.so.2.1.0",
+    "/usr/lib/aarch64-linux-gnu/libgallium-26.2.2-1~bpo13+0~rpt1.so"
+  ],
+  "renderer_override": "WLR_RENDERER=gles2",
+  "launcher": "#!/bin/sh\n\n. /usr/bin/setup_env\n\nif [ -f \"$HOME/.config/gtk-3.0/gtk.css\" ] ; then\n  rm \"$HOME/.config/gtk-3.0/gtk.css\"\n  sync\nfi\n\nif [ ! -f \"$HOME/.config/kanshi/config\" ] ; then\n  mkdir -p \"$HOME/.config/kanshi\"\n  touch \"$HOME/.config/kanshi/config\"\nfi\n\nif raspi-config nonint is_pi ; then\n    export WLR_DRM_FORCE_LIBLIFTOFF=1\n\n    if ! raspi-config nonint gpu_has_mmu ; then\n        export WLR_RENDERER=pixman\n    fi\nfi\n\nexec /usr/bin/labwc -m $@\n\n\n",
+  "gpu_has_mmu": "gpu_has_mmu() {\n  if is_pifour || is_pifive ; then\n    return 0\n  else\n    return 1\n  fi\n}\n",
+  "hvs_underrun": "0",
+  "service_active": [
+    "active",
+    "active"
+  ],
+  "installed_hashes": {
+    "camwall_player.py": "d5eb3cbfb4d984b46c2e756a45eacb3592913f49ef6f9aeb078b51a6d14d8405",
+    "loading_indicator.py": "fa8b95e81cbfa249f1d66659003a19e4ba783db500c99d12ee6027f72611b7f0",
+    "display_guard.py": "3d54cebc5232a324c0645852216143e20e694f250edff364356b9ab70903657b"
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "HDMI-A-1",
+    "description": "LTM Lontium Semi 0x01010101 (HDMI-A-1)",
+    "make": "LTM",
+    "model": "Lontium Semi",
+    "serial": "0x01010101",
+    "physical_size": {
+      "width": 890,
+      "height": 500
+    },
+    "enabled": true,
+    "modes": [
+      {
+        "width": 1024,
+        "height": 600,
+        "refresh": 59.993000,
+        "preferred": true,
+        "current": true
+      },
+      {
+        "width": 1024,
+        "height": 600,
+        "refresh": 59.993000,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 640,
+        "height": 480,
+        "refresh": 60.000000,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 640,
+        "height": 480,
+        "refresh": 59.939999,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 640,
+        "height": 480,
+        "refresh": 59.939999,
+        "preferred": false,
+        "current": false
+      }
+    ],
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "transform": "normal",
+    "scale": 1.000000,
+    "adaptive_sync": false
+  }
+]

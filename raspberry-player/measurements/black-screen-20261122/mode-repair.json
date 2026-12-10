@@ -1,0 +1,61 @@
+[
+  {
+    "command": [
+      "wlr-randr",
+      "--dryrun",
+      "--output",
+      "HDMI-A-1",
+      "--on",
+      "--custom-mode",
+      "1024x600@59.993Hz",
+      "--pos",
+      "0,0",
+      "--scale",
+      "1",
+      "--transform",
+      "normal"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "failed to apply configuration\n"
+  },
+  {
+    "command": [
+      "wlr-randr",
+      "--dryrun",
+      "--output",
+      "HDMI-A-1",
+      "--on",
+      "--custom-mode",
+      "1024x600@60Hz",
+      "--pos",
+      "0,0",
+      "--scale",
+      "1",
+      "--transform",
+      "normal"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "failed to apply configuration\n"
+  },
+  {
+    "command": [
+      "wlr-randr",
+      "--output",
+      "HDMI-A-1",
+      "--on",
+      "--custom-mode",
+      "1024x600@60Hz",
+      "--pos",
+      "0,0",
+      "--scale",
+      "1",
+      "--transform",
+      "normal"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "failed to apply configuration\n"
+  }
+]

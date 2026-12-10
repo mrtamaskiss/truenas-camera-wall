@@ -1,0 +1,107 @@
+[
+  {
+    "name": "cam_1_S",
+    "returncode": 0,
+    "data": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "High",
+          "width": 848,
+          "height": 480,
+          "pix_fmt": "yuvj420p",
+          "level": 30,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "name": "cam_2_S",
+    "returncode": 0,
+    "data": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "High",
+          "width": 848,
+          "height": 480,
+          "pix_fmt": "yuvj420p",
+          "level": 30,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "name": "cam_3_S",
+    "returncode": 0,
+    "data": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "High",
+          "width": 848,
+          "height": 480,
+          "pix_fmt": "yuvj420p",
+          "level": 30,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "name": "cam_4_S",
+    "returncode": 0,
+    "data": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Main",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuvj420p",
+          "level": 50,
+          "r_frame_rate": "20/1",
+          "avg_frame_rate": "15/1"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "name": "camera_wall",
+    "returncode": 0,
+    "data": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "High",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "level": 40,
+          "r_frame_rate": "15/1",
+          "avg_frame_rate": "15/1"
+        }
+      ]
+    },
+    "stderr": ""
+  }
+]

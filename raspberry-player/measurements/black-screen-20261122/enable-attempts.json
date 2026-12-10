@@ -1,0 +1,192 @@
+[
+  {
+    "args": [
+      "--output",
+      "HDMI-A-1",
+      "--on"
+    ],
+    "returncode": 1,
+    "stderr": "failed to apply configuration\n",
+    "output": [
+      {
+        "name": "HDMI-A-1",
+        "description": "(null) (null) (HDMI-A-1)",
+        "make": null,
+        "model": null,
+        "serial": null,
+        "physical_size": {
+          "width": 0,
+          "height": 0
+        },
+        "enabled": false,
+        "modes": [
+          {
+            "width": 1024,
+            "height": 768,
+            "refresh": 60.004002,
+            "preferred": false,
+            "current": false
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "refresh": 60.317001,
+            "preferred": false,
+            "current": false
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "refresh": 56.25,
+            "preferred": false,
+            "current": false
+          },
+          {
+            "width": 848,
+            "height": 480,
+            "refresh": 60.0,
+            "preferred": false,
+            "current": false
+          },
+          {
+            "width": 640,
+            "height": 480,
+            "refresh": 59.939999,
+            "preferred": false,
+            "current": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "args": [
+      "--output",
+      "HDMI-A-1",
+      "--on",
+      "--mode",
+      "1024x768@60.004002Hz"
+    ],
+    "returncode": 1,
+    "stderr": "failed to apply configuration\n",
+    "output": [
+      {
+        "name": "HDMI-A-1",
+        "description": "(null) (null) (HDMI-A-1)",
+        "make": null,
+        "model": null,
+        "serial": null,
+        "physical_size": {
+          "width": 0,
+          "height": 0
+        },
+        "enabled": false,
+        "modes": [
+          {
+            "width": 1024,
+            "height": 768,
+            "refresh": 60.004002,
+            "preferred": false,
+            "current": false
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "refresh": 60.317001,
+            "preferred": false,
+            "current": false
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "refresh": 56.25,
+            "preferred": false,
+            "current": false
+          },
+          {
+            "width": 848,
+            "height": 480,
+            "refresh": 60.0,
+            "preferred": false,
+            "current": false
+          },
+          {
+            "width": 640,
+            "height": 480,
+            "refresh": 59.939999,
+            "preferred": false,
+            "current": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "args": [
+      "--output",
+      "HDMI-A-1",
+      "--on",
+      "--custom-mode",
+      "1024x600@60Hz",
+      "--pos",
+      "0,0",
+      "--scale",
+      "1",
+      "--transform",
+      "normal"
+    ],
+    "returncode": 1,
+    "stderr": "failed to apply configuration\n",
+    "output": [
+      {
+        "name": "HDMI-A-1",
+        "description": "(null) (null) (HDMI-A-1)",
+        "make": null,
+        "model": null,
+        "serial": null,
+        "physical_size": {
+          "width": 0,
+          "height": 0
+        },
+        "enabled": false,
+        "modes": [
+          {
+            "width": 1024,
+            "height": 768,
+            "refresh": 60.004002,
+            "preferred": false,
+            "current": false
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "refresh": 60.317001,
+            "preferred": false,
+            "current": false
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "refresh": 56.25,
+            "preferred": false,
+            "current": false
+          },
+          {
+            "width": 848,
+            "height": 480,
+            "refresh": 60.0,
+            "preferred": false,
+            "current": false
+          },
+          {
+            "width": 640,
+            "height": 480,
+            "refresh": 59.939999,
+            "preferred": false,
+            "current": false
+          }
+        ]
+      }
+    ]
+  }
+]

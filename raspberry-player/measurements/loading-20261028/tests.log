@@ -1,0 +1,56 @@
+test_completion_of_job_started_before_attachment_is_ignored (test_analytics.ActivityTests.test_completion_of_job_started_before_attachment_is_ignored) ... ok
+test_job_spanning_sample_boundaries (test_analytics.ActivityTests.test_job_spanning_sample_boundaries) ... ok
+test_loss_and_unfinished_jobs_report_unknown (test_analytics.ActivityTests.test_loss_and_unfinished_jobs_report_unknown) ... ok
+test_overlapping_jobs_are_not_double_counted (test_analytics.ActivityTests.test_overlapping_jobs_are_not_double_counted) ... ok
+test_parses_both_engines_and_completion (test_analytics.ActivityTests.test_parses_both_engines_and_completion) ... ok
+test_camera_list_and_legacy_config (test_player.CameraSelectionTests.test_camera_list_and_legacy_config) ... ok
+test_debounce (test_player.CameraSelectionTests.test_debounce) ... ok
+test_drag_hold_and_missing_coordinate_do_not_switch (test_player.CameraSelectionTests.test_drag_hold_and_missing_coordinate_do_not_switch) ... ok
+test_network_buffer_override_is_scoped_to_camera (test_player.CameraSelectionTests.test_network_buffer_override_is_scoped_to_camera) ... ok
+test_repeated_taps_without_repeated_absolute_coordinates (test_player.CameraSelectionTests.test_repeated_taps_without_repeated_absolute_coordinates) ... ok
+test_touch_fires_once_at_release (test_player.CameraSelectionTests.test_touch_fires_once_at_release) ... ok
+test_wrap_both_directions (test_player.CameraSelectionTests.test_wrap_both_directions) ... ok
+test_old_stays_live_until_new_frames_and_activation (test_player.HandoverTests.test_old_stays_live_until_new_frames_and_activation) ... ok
+test_rapid_requests_cancel_pending_and_never_launch_third (test_player.HandoverTests.test_rapid_requests_cancel_pending_and_never_launch_third) ... ok
+test_return_to_visible_camera_cancels_loading (test_player.HandoverTests.test_return_to_visible_camera_cancels_loading) ... ok
+test_stats_require_actual_displayed_frames (test_player.HandoverTests.test_stats_require_actual_displayed_frames) ... ok
+test_timeout_keeps_old_picture (test_player.HandoverTests.test_timeout_keeps_old_picture) ... Camera 2 did not become ready; keeping the previous camera
+ok
+test_window_rule_preserves_settings_and_is_idempotent (test_player.HandoverTests.test_window_rule_preserves_settings_and_is_idempotent) ... ok
+test_background_preloading_has_no_loading_label (test_player.LoadingFeedbackTests.test_background_preloading_has_no_loading_label) ... ok
+test_failed_requested_camera_shows_brief_error_then_clears (test_player.LoadingFeedbackTests.test_failed_requested_camera_shows_brief_error_then_clears) ... Camera 2 did not become ready; keeping the previous camera
+ok
+test_feedback_precedes_stopping_an_obsolete_preload (test_player.LoadingFeedbackTests.test_feedback_precedes_stopping_an_obsolete_preload) ... ok
+test_loading_clears_only_after_ready_frames_and_activation (test_player.LoadingFeedbackTests.test_loading_clears_only_after_ready_frames_and_activation) ... ok
+test_pending_request_gets_feedback_during_retirement_guard (test_player.LoadingFeedbackTests.test_pending_request_gets_feedback_during_retirement_guard) ... ok
+test_return_to_visible_camera_clears_loading (test_player.LoadingFeedbackTests.test_return_to_visible_camera_clears_loading) ... ok
+test_broken_overlay_cannot_break_playback (test_player.LoadingTransportTests.test_broken_overlay_cannot_break_playback) ... Loading indicator unavailable: 
+ok
+test_duplicate_messages_do_not_repaint_and_pipe_pressure_is_nonblocking (test_player.LoadingTransportTests.test_duplicate_messages_do_not_repaint_and_pipe_pressure_is_nonblocking) ... ok
+test_overlay_shutdown_waits_are_bounded_after_sigkill (test_player.LoadingTransportTests.test_overlay_shutdown_waits_are_bounded_after_sigkill) ... Loading indicator did not stop after SIGKILL
+ok
+test_background_keeps_running_without_automatic_switch (test_player.PreloadTests.test_background_keeps_running_without_automatic_switch) ... ok
+test_backward_discards_wrong_preload_and_loads_requested_camera (test_player.PreloadTests.test_backward_discards_wrong_preload_and_loads_requested_camera) ... ok
+test_cancelled_request_does_not_leave_old_timeout_for_reconnect (test_player.PreloadTests.test_cancelled_request_does_not_leave_old_timeout_for_reconnect) ... ok
+test_dead_preload_is_retried_without_stopping_visible_camera (test_player.PreloadTests.test_dead_preload_is_retried_without_stopping_visible_camera) ... Camera 2 did not become ready; keeping the previous camera
+ok
+test_excluded_next_stream_is_loaded_only_when_requested (test_player.PreloadTests.test_excluded_next_stream_is_loaded_only_when_requested) ... ok
+test_excluded_visible_stream_does_not_preload_background (test_player.PreloadTests.test_excluded_visible_stream_does_not_preload_background) ... ok
+test_failed_request_resets_timeout_before_retry (test_player.PreloadTests.test_failed_request_resets_timeout_before_retry) ... Camera 1 did not become ready; keeping the previous camera
+ok
+test_forward_reuses_warm_player_then_preloads_next_after_retirement (test_player.PreloadTests.test_forward_reuses_warm_player_then_preloads_next_after_retirement) ... ok
+test_nonexcluded_pair_still_preloads (test_player.PreloadTests.test_nonexcluded_pair_still_preloads) ... ok
+test_old_frame_counters_do_not_keep_stalled_preload_ready (test_player.PreloadTests.test_old_frame_counters_do_not_keep_stalled_preload_ready) ... ok
+test_preload_exclusion_configuration_parses_stream_names (test_player.PreloadTests.test_preload_exclusion_configuration_parses_stream_names) ... ok
+test_single_camera_does_not_preload_duplicate (test_player.PreloadTests.test_single_camera_does_not_preload_duplicate) ... ok
+test_blocked_task_parser_ignores_normal_sleep_and_unrelated_io (test_recovery.RecoveryTests.test_blocked_task_parser_ignores_normal_sleep_and_unrelated_io) ... ok
+test_dead_kernel_task_stop_has_bounded_wait_even_after_sigkill (test_recovery.RecoveryTests.test_dead_kernel_task_stop_has_bounded_wait_even_after_sigkill) ... ok
+test_frozen_visible_stream_reconnects_same_camera_without_third_decoder (test_recovery.RecoveryTests.test_frozen_visible_stream_reconnects_same_camera_without_third_decoder) ... Visible camera 1 stalled for 16.0s; reconnecting (recovery 1)
+ok
+test_network_outage_or_absent_state_never_reboots_without_kernel_wait (test_recovery.RecoveryTests.test_network_outage_or_absent_state_never_reboots_without_kernel_wait) ... ok
+test_requires_same_blocked_task_for_90_seconds_and_unhealthy_player (test_recovery.RecoveryTests.test_requires_same_blocked_task_for_90_seconds_and_unhealthy_player) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.324s
+
+OK

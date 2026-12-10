@@ -4,6 +4,10 @@ Dockerized FFmpeg camera wall for TrueNAS SCALE custom apps.
 
 It reads multiple RTSP or HTTP camera inputs, renders them into one H.264 wall stream, and publishes that stream to an existing go2rtc RTSP ingest endpoint. It includes a small password-protected admin UI for editing cameras, output settings, and layout without SSH.
 
+For the Raspberry Pi camera display and ESP32 Home Assistant panel, start with the [DisplayWall deployment and operations handbook](DISPLAYWALL.md). The [DisplayWall v1 specification](DISPLAYWALL-V1.md) covers the common home UI, household configuration and future installations.
+
+The [Pi player installation guide](raspberry-player/README.md) covers both the local four-camera grid and the sequence mode that can show individual streams and the composed wall.
+
 ## Architecture
 
 - `camera_wall.config` loads YAML, resolves environment variables and Docker secrets, and validates the wall layout.

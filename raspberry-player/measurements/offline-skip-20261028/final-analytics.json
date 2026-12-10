@@ -1,0 +1,61 @@
+{
+  "timestamp": 1793181085.7811077,
+  "cpu_pct": 29.16,
+  "gpu": {
+    "timestamp": 1793181085.5079448,
+    "monotonic": 540731.903616649,
+    "window_seconds": 2.000414522946812,
+    "trace_overruns": 0,
+    "method": "vc4 BCL/RCL submission-to-completion IRQ union",
+    "decoder_busy_pct": null,
+    "busy_pct": 0.0,
+    "jobs_started": 0,
+    "valid": true,
+    "reason": null
+  },
+  "available_mib": 478.5,
+  "used_mib": 426.6,
+  "cma_free_mib": 116.5,
+  "temperature_c": 63.376,
+  "clocks_mhz": {
+    "v3d": null,
+    "h264": null
+  },
+  "throttled": null,
+  "player": {
+    "camera": "cam_1_S",
+    "index": 1,
+    "count": 5,
+    "preloaded_index": 2,
+    "preload_ready": true,
+    "vlc_processes": 2,
+    "last_error": null,
+    "heartbeat_monotonic": 540731.560264919,
+    "frame_age_seconds": 0.0,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "videos": [
+    {
+      "camera": "cam_2_S",
+      "displayed_per_second": 23.0,
+      "lost_delta": 0,
+      "counts": {
+        "decoded": 3187,
+        "displayed": 1582,
+        "lost": 0
+      }
+    },
+    {
+      "camera": "cam_1_S",
+      "displayed_per_second": 27.5,
+      "lost_delta": 0,
+      "counts": {
+        "decoded": 3319,
+        "displayed": 1645,
+        "lost": 0
+      }
+    }
+  ],
+  "web_cpu_one_core_pct": 0.31
+}

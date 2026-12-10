@@ -1,0 +1,176 @@
+[
+  {
+    "timestamp_us": "1792431835606523",
+    "pid": "943909",
+    "camera": "cam_1_S",
+    "message": "[0000007f8c000ca0] main input error: ES_OUT_SET_(GROUP_)PCR  is called too late (pts_delay increased to 1167 ms)"
+  },
+  {
+    "timestamp_us": "1792431835608451",
+    "pid": "943909",
+    "camera": "cam_1_S",
+    "message": "[0000007f90011a10] main decoder error: Timestamp conversion failed for 1792431834295368: no reference clock"
+  },
+  {
+    "timestamp_us": "1792431836076886",
+    "pid": "943909",
+    "camera": "cam_1_S",
+    "message": "[0000007f90011a10] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792431837544470",
+    "pid": "943888",
+    "camera": "camera_wall",
+    "message": "[0000007f70000ca0] main input error: ES_OUT_SET_(GROUP_)PCR  is called too late (pts_delay increased to 1761 ms)"
+  },
+  {
+    "timestamp_us": "1792431838212422",
+    "pid": "943888",
+    "camera": "camera_wall",
+    "message": "[0000007f7400d4a0] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792431864813737",
+    "pid": "943909",
+    "camera": "cam_1_S",
+    "message": "[0000007f8c000ca0] main input error: ES_OUT_SET_(GROUP_)PCR  is called too late (pts_delay increased to 1193 ms)"
+  },
+  {
+    "timestamp_us": "1792431864889498",
+    "pid": "943888",
+    "camera": "camera_wall",
+    "message": "[0000007f70000ca0] main input error: ES_OUT_SET_(GROUP_)PCR  is called too late (pts_delay increased to 2525 ms)"
+  },
+  {
+    "timestamp_us": "1792431865648534",
+    "pid": "943909",
+    "camera": "cam_1_S",
+    "message": "[0000007f90011a10] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792431872004618",
+    "pid": "943888",
+    "camera": "camera_wall",
+    "message": "[0000007f7400d4a0] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792432601784119",
+    "pid": "973631",
+    "camera": null,
+    "message": "[0000007f84011770] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792432603516445",
+    "pid": "973661",
+    "camera": "camera_wall",
+    "message": "[0000007f9000d450] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792432604235694",
+    "pid": "973661",
+    "camera": "camera_wall",
+    "message": "MultiFramedRTPSource::doGetNextFrame1(): The total received frame size exceeds the client's buffer size (250000).  197329 bytes of trailing data will be dropped!"
+  },
+  {
+    "timestamp_us": "1792432745812972",
+    "pid": "974000",
+    "camera": "camera_wall",
+    "message": "[0000007f7400d720] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792432746181259",
+    "pid": "974000",
+    "camera": "camera_wall",
+    "message": "MultiFramedRTPSource::doGetNextFrame1(): The total received frame size exceeds the client's buffer size (250000).  195763 bytes of trailing data will be dropped!"
+  },
+  {
+    "timestamp_us": "1792432869901635",
+    "pid": "974130",
+    "camera": null,
+    "message": "[0000007f7c011520] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792432871285938",
+    "pid": "974160",
+    "camera": "camera_wall",
+    "message": "[0000007f6400d4a0] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792432872209636",
+    "pid": "974160",
+    "camera": "camera_wall",
+    "message": "MultiFramedRTPSource::doGetNextFrame1(): The total received frame size exceeds the client's buffer size (250000).  195164 bytes of trailing data will be dropped!"
+  },
+  {
+    "timestamp_us": "1792433075419242",
+    "pid": "974411",
+    "camera": null,
+    "message": "[0000007f74011a50] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792433077664697",
+    "pid": "974448",
+    "camera": null,
+    "message": "[0000007f64011520] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792433081111685",
+    "pid": "974476",
+    "camera": null,
+    "message": "[0000007f6c00d950] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792433082191548",
+    "pid": "974476",
+    "camera": null,
+    "message": "MultiFramedRTPSource::doGetNextFrame1(): The total received frame size exceeds the client's buffer size (250000).  195384 bytes of trailing data will be dropped!"
+  },
+  {
+    "timestamp_us": "1792433086822847",
+    "pid": "974496",
+    "camera": null,
+    "message": "[0000007fa4011650] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792433092908320",
+    "pid": "974555",
+    "camera": null,
+    "message": "[0000007f94011520] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792433098893163",
+    "pid": "974612",
+    "camera": null,
+    "message": "[0000007fa00117a0] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792433102187635",
+    "pid": "974640",
+    "camera": null,
+    "message": "MultiFramedRTPSource::doGetNextFrame1(): The total received frame size exceeds the client's buffer size (250000).  194364 bytes of trailing data will be dropped!"
+  },
+  {
+    "timestamp_us": "1792433102606515",
+    "pid": "974640",
+    "camera": null,
+    "message": "[0000007f6c00d4a0] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792433107243175",
+    "pid": "974660",
+    "camera": null,
+    "message": "[0000007f8c011480] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792433109797969",
+    "pid": "974678",
+    "camera": "camera_wall",
+    "message": "[0000007f7000e290] main decoder error: buffer deadlock prevented"
+  },
+  {
+    "timestamp_us": "1792433110196373",
+    "pid": "974678",
+    "camera": "camera_wall",
+    "message": "MultiFramedRTPSource::doGetNextFrame1(): The total received frame size exceeds the client's buffer size (250000).  195215 bytes of trailing data will be dropped!"
+  }
+]

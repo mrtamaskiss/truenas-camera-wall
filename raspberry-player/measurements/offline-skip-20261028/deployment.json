@@ -1,0 +1,25 @@
+{
+  "backup_directory": "/home/pi/.local/state/camwall-player/backup-offline-skip-20261028-540315538612020",
+  "initial_state": {
+    "camera": "cam_2_S",
+    "index": 2,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": 3,
+    "preload_ready": true,
+    "vlc_processes": 2,
+    "last_switch_ms": 55,
+    "last_error": null,
+    "heartbeat_monotonic": 540314.660806696,
+    "frame_age_seconds": 0.0,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "tests_passed": 55,
+  "configuration_unchanged": true,
+  "player_sha256": "4e1e83db7d8508daadeddc79e3488774e935a2d17d325b6b1292fea5d94cdb4e",
+  "notice_correction_backup": "/home/pi/.local/state/camwall-player/backup-offline-notice-20261028-540953976338871",
+  "final_tests_passed": 55
+}

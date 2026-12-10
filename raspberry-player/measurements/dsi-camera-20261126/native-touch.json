@@ -1,0 +1,52 @@
+{
+  "transitions": [
+    {
+      "from": 1,
+      "to": 5,
+      "elapsed_ms": 7178.0
+    },
+    {
+      "from": 5,
+      "to": 1,
+      "elapsed_ms": 2160.8
+    }
+  ],
+  "loading_observed": {
+    "visible": true,
+    "text": "1. kamera bet\u00f6lt\u00e9se\u2026",
+    "pid": 14751,
+    "requested_output": "DSI-1",
+    "monitor_selected": true,
+    "parent_pid": 14749,
+    "timestamp": 1795719470.2226205
+  },
+  "max_vlc_processes": 2,
+  "final_player": {
+    "camera": "cam_1_S",
+    "index": 1,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": null,
+    "preload_ready": false,
+    "vlc_processes": 2,
+    "last_switch_ms": 1392,
+    "last_error": null,
+    "unavailable_indices": [],
+    "heartbeat_monotonic": 6009.110931364,
+    "frame_age_seconds": 0.08,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "final_loading": {
+    "visible": false,
+    "text": "",
+    "pid": 14751,
+    "requested_output": "DSI-1",
+    "monitor_selected": true,
+    "parent_pid": 14749,
+    "timestamp": 1795719471.5994387
+  },
+  "verified": true
+}

@@ -1,0 +1,20 @@
+{
+  "before": {
+    "camwall-1504461-5.sock": {
+      "displayed": 5847,
+      "lost": 9
+    }
+  },
+  "after": {
+    "camwall-1504461-5.sock": {
+      "displayed": 6012,
+      "lost": 9
+    }
+  },
+  "deltas": {
+    "camwall-1504461-5.sock": {
+      "displayed": 165,
+      "lost": 0
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "touches": [
+    {
+      "text": "Kamerafal betöltése…",
+      "release_to_observed_feedback_ms": 22.6,
+      "visible_camera_at_feedback": 1
+    },
+    {
+      "text": "1. kamera betöltése…",
+      "release_to_observed_feedback_ms": 24.1,
+      "visible_camera_at_feedback": 5
+    },
+    {
+      "text": "1. kamera betöltése…",
+      "release_to_observed_feedback_ms": 22.5,
+      "visible_camera_at_feedback": 2
+    },
+    {
+      "text": "Kamerafal betöltése…",
+      "release_to_observed_feedback_ms": 528.1,
+      "visible_camera_at_feedback": 2
+    }
+  ],
+  "max_vlc_processes": 2,
+  "error": null,
+  "old_picture_frame_progress_during_loading": 22,
+  "cold_touch_to_wall_ms": 9555.1,
+  "warm_touch_to_stable_ms": 2530.9,
+  "hidden_overlay_idle_cpu_one_core_pct": 0.0,
+  "hidden_overlay_pss_mib": 28.46,
+  "wall_lost_increment_during_idle_check": 0,
+  "final_state": {
+    "camera": "camera_wall",
+    "index": 5,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": null,
+    "preload_ready": false,
+    "vlc_processes": 1,
+    "last_switch_ms": 6919,
+    "last_error": null,
+    "heartbeat_monotonic": 535448.952560147,
+    "frame_age_seconds": 0.0,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "final_overlay": {
+    "visible": false,
+    "text": "",
+    "pid": 882867,
+    "parent_pid": 882866,
+    "timestamp": 1793175781.0781236
+  }
+}

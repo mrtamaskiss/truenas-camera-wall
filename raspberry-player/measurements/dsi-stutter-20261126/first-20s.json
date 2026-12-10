@@ -1,0 +1,88 @@
+{
+  "seconds": 20.133416534999924,
+  "total_cpu_pct": 53.92,
+  "temperature": 81.668,
+  "freq": [
+    "1200000",
+    "1200000",
+    "1200000",
+    "1200000"
+  ],
+  "process_cpu_one_core": [
+    {
+      "name": "python3",
+      "ticks": 2445,
+      "state": "S",
+      "pid": "681",
+      "pct": 0.55
+    },
+    {
+      "name": "python3",
+      "ticks": 371,
+      "state": "S",
+      "pid": "940",
+      "pct": 0.05
+    },
+    {
+      "name": "python3",
+      "ticks": 3025,
+      "state": "S",
+      "pid": "974",
+      "pct": 0.4
+    },
+    {
+      "name": "labwc",
+      "ticks": 168068,
+      "state": "R",
+      "pid": "980",
+      "pct": 97.9
+    },
+    {
+      "name": "python3",
+      "ticks": 201,
+      "state": "S",
+      "pid": "16826",
+      "pct": 0.15
+    },
+    {
+      "name": "python3",
+      "ticks": 1401,
+      "state": "S",
+      "pid": "16827",
+      "pct": 1.29
+    },
+    {
+      "name": "python3",
+      "ticks": 164,
+      "state": "S",
+      "pid": "16829",
+      "pct": 0.0
+    },
+    {
+      "name": "vlc",
+      "ticks": 78566,
+      "state": "S",
+      "pid": "17308",
+      "pct": 96.51
+    },
+    {
+      "name": "python3",
+      "ticks": 59,
+      "state": "R",
+      "pid": "18690",
+      "pct": 0.6
+    }
+  ],
+  "video_before": {
+    "camwall-16827-12.sock": {
+      "frames displayed": 12923,
+      "frames lost": 68
+    }
+  },
+  "video_after": {
+    "camwall-16827-12.sock": {
+      "frames displayed": 13255,
+      "frames lost": 68
+    }
+  }
+}

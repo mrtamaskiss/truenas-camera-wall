@@ -1,0 +1,7 @@
+XKB_DEFAULT_MODEL=pc105
+XKB_DEFAULT_LAYOUT=hu
+XKB_DEFAULT_VARIANT=
+XKB_DEFAULT_OPTIONS=
+
+# GPU composition for the rotated Waveshare camera display.
+WLR_RENDERER=gles2

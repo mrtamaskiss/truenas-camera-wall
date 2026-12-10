@@ -1,0 +1,270 @@
+{
+  "label": "controlled-camera4",
+  "seconds": 25,
+  "logical_cpus": 4,
+  "summary": {
+    "system_cpu_pct": {
+      "mean": 15.37,
+      "max": 31.59,
+      "min": 13.14
+    },
+    "player_cpu_one_core_pct": {
+      "mean": 42.44,
+      "max": 47.48,
+      "min": 39.01
+    },
+    "player_pss_mib": {
+      "mean": 30.11,
+      "max": 31.09,
+      "min": 29.86
+    },
+    "vlc_count": {
+      "mean": 1,
+      "max": 1,
+      "min": 1
+    },
+    "available_mib": {
+      "mean": 528.47,
+      "max": 541.17,
+      "min": 499.62
+    },
+    "cma_free_mib": {
+      "mean": 53.02,
+      "max": 53.05,
+      "min": 52.99
+    },
+    "temperature_c": {
+      "mean": 58.23,
+      "max": 59.07,
+      "min": 56.92
+    }
+  },
+  "throttled": "throttled=0x0",
+  "samples": [
+    {
+      "system_cpu_pct": 19.471153846153847,
+      "player_cpu_one_core_pct": 45.51076206302299,
+      "player_pss_mib": 29.859375,
+      "vlc_count": 1,
+      "available_mib": 541.171875,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 59.072
+    },
+    {
+      "system_cpu_pct": 13.526570048309178,
+      "player_cpu_one_core_pct": 39.765121176669965,
+      "player_pss_mib": 29.859375,
+      "vlc_count": 1,
+      "available_mib": 539.234375,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 59.072
+    },
+    {
+      "system_cpu_pct": 14.251207729468598,
+      "player_cpu_one_core_pct": 41.826383683421106,
+      "player_pss_mib": 29.859375,
+      "vlc_count": 1,
+      "available_mib": 539.27734375,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 59.072
+    },
+    {
+      "system_cpu_pct": 13.526570048309178,
+      "player_cpu_one_core_pct": 39.825279633095846,
+      "player_pss_mib": 29.859375,
+      "vlc_count": 1,
+      "available_mib": 539.31640625,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 58.534
+    },
+    {
+      "system_cpu_pct": 14.077669902912621,
+      "player_cpu_one_core_pct": 41.68003443253386,
+      "player_pss_mib": 29.859375,
+      "vlc_count": 1,
+      "available_mib": 539.32421875,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 58.534
+    },
+    {
+      "system_cpu_pct": 15.458937198067632,
+      "player_cpu_one_core_pct": 42.716074729051556,
+      "player_pss_mib": 31.09375,
+      "vlc_count": 1,
+      "available_mib": 537.36328125,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 58.534
+    },
+    {
+      "system_cpu_pct": 14.320388349514563,
+      "player_cpu_one_core_pct": 43.63027720918011,
+      "player_pss_mib": 30.7578125,
+      "vlc_count": 1,
+      "available_mib": 537.36328125,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 13.592233009708737,
+      "player_cpu_one_core_pct": 41.705997594559996,
+      "player_pss_mib": 31.0625,
+      "vlc_count": 1,
+      "available_mib": 537.36328125,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 58.534
+    },
+    {
+      "system_cpu_pct": 13.592233009708737,
+      "player_cpu_one_core_pct": 40.952366599589794,
+      "player_pss_mib": 29.859375,
+      "vlc_count": 1,
+      "available_mib": 537.36328125,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 13.235294117647058,
+      "player_cpu_one_core_pct": 44.18005092456654,
+      "player_pss_mib": 29.859375,
+      "vlc_count": 1,
+      "available_mib": 537.36328125,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 58.534
+    },
+    {
+      "system_cpu_pct": 18.009478672985782,
+      "player_cpu_one_core_pct": 42.896222981464014,
+      "player_pss_mib": 29.8583984375,
+      "vlc_count": 1,
+      "available_mib": 533.69921875,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 31.59144893111639,
+      "player_cpu_one_core_pct": 47.48480702950898,
+      "player_pss_mib": 29.8623046875,
+      "vlc_count": 1,
+      "available_mib": 499.62109375,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 58.534
+    },
+    {
+      "system_cpu_pct": 13.317191283292978,
+      "player_cpu_one_core_pct": 41.69651817537433,
+      "player_pss_mib": 30.7138671875,
+      "vlc_count": 1,
+      "available_mib": 504.8984375,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 15.789473684210526,
+      "player_cpu_one_core_pct": 41.63672481455947,
+      "player_pss_mib": 31.0654296875,
+      "vlc_count": 1,
+      "available_mib": 509.25,
+      "cma_free_mib": 52.9921875,
+      "temperature_c": 58.534
+    },
+    {
+      "system_cpu_pct": 14.797136038186158,
+      "player_cpu_one_core_pct": 42.255760523421,
+      "player_pss_mib": 29.8623046875,
+      "vlc_count": 1,
+      "available_mib": 513.47265625,
+      "cma_free_mib": 53.05078125,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 15.587529976019185,
+      "player_cpu_one_core_pct": 42.83888712658182,
+      "player_pss_mib": 30.6865234375,
+      "vlc_count": 1,
+      "available_mib": 517.6328125,
+      "cma_free_mib": 53.05078125,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 14.5933014354067,
+      "player_cpu_one_core_pct": 42.65943955335382,
+      "player_pss_mib": 29.8623046875,
+      "vlc_count": 1,
+      "available_mib": 519.66796875,
+      "cma_free_mib": 53.05078125,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 15.55023923444976,
+      "player_cpu_one_core_pct": 42.76057103967215,
+      "player_pss_mib": 29.8623046875,
+      "vlc_count": 1,
+      "available_mib": 520.89453125,
+      "cma_free_mib": 53.05078125,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 13.138686131386862,
+      "player_cpu_one_core_pct": 40.72643094622001,
+      "player_pss_mib": 29.8623046875,
+      "vlc_count": 1,
+      "available_mib": 525.61328125,
+      "cma_free_mib": 53.05078125,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 14.698795180722891,
+      "player_cpu_one_core_pct": 42.69414797649753,
+      "player_pss_mib": 29.8623046875,
+      "vlc_count": 1,
+      "available_mib": 526.08203125,
+      "cma_free_mib": 53.05078125,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 14.622641509433961,
+      "player_cpu_one_core_pct": 42.640335633965805,
+      "player_pss_mib": 29.8623046875,
+      "vlc_count": 1,
+      "available_mib": 528.12109375,
+      "cma_free_mib": 53.05078125,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 15.012106537530267,
+      "player_cpu_one_core_pct": 42.708352367164196,
+      "player_pss_mib": 29.8623046875,
+      "vlc_count": 1,
+      "available_mib": 529.16796875,
+      "cma_free_mib": 53.05078125,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 14.182692307692308,
+      "player_cpu_one_core_pct": 39.01018929115811,
+      "player_pss_mib": 29.8623046875,
+      "vlc_count": 1,
+      "available_mib": 532.4609375,
+      "cma_free_mib": 53.05078125,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 13.658536585365853,
+      "player_cpu_one_core_pct": 44.423702041329896,
+      "player_pss_mib": 29.8623046875,
+      "vlc_count": 1,
+      "available_mib": 532.42578125,
+      "cma_free_mib": 53.05078125,
+      "temperature_c": 57.996
+    },
+    {
+      "system_cpu_pct": 14.663461538461538,
+      "player_cpu_one_core_pct": 42.75068160828278,
+      "player_pss_mib": 29.8623046875,
+      "vlc_count": 1,
+      "available_mib": 533.5,
+      "cma_free_mib": 53.05078125,
+      "temperature_c": 56.92
+    }
+  ]
+}

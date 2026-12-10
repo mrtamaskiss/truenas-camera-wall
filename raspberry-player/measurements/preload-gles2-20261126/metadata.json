@@ -1,0 +1,13 @@
+{
+  "config_backup": "/home/pi/.local/state/camwall-player/preload-gles2-20261126/player.conf.before-1795721998531059364",
+  "config_sha256": "bffa32cae77330ebec2505a9ecf72b23e369008ca863a97e4fb3190f059a409c",
+  "renderer": "gles2",
+  "installed_player_sha256": "d5eb3cbfb4d984b46c2e756a45eacb3592913f49ef6f9aeb078b51a6d14d8405",
+  "trial_guards": {
+    "cma_min_mib": 10,
+    "available_min_mib": 100,
+    "cpu_above_92_samples": 5,
+    "temperature_above_84_5_samples": 5,
+    "additional_lost_frames": 10
+  }
+}

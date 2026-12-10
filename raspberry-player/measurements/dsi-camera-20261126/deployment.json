@@ -1,0 +1,11 @@
+{
+  "backup": "/home/pi/.local/state/camwall-player/dsi-camera-20261126/backup-1795719260332210650",
+  "output": "DSI-1",
+  "touch_device_substring": "Goodix Capacitive TouchScreen",
+  "loading_output": "DSI-1",
+  "other_config_preserved": true,
+  "tests": 92,
+  "loading_indicator_sha256": "fa8b95e81cbfa249f1d66659003a19e4ba783db500c99d12ee6027f72611b7f0",
+  "player_sha256": "4e1e83db7d8508daadeddc79e3488774e935a2d17d325b6b1292fea5d94cdb4e",
+  "timestamp": 1795719321.3737917
+}

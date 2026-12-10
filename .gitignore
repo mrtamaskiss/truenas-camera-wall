@@ -1,5 +1,6 @@
 .env
 config.yaml
+go2rtc.yaml
 secrets/
 __pycache__/
 *.py[cod]

@@ -1,0 +1,50 @@
+[
+  {
+    "signal": "SIGUSR1",
+    "target": 1,
+    "seconds": 1.575,
+    "max_vlc": 2,
+    "state": {
+      "camera": "cam_1_S",
+      "index": 1,
+      "count": 5,
+      "player_running": true,
+      "loading_index": null,
+      "preload_next": true,
+      "preloaded_index": null,
+      "preload_ready": false,
+      "vlc_processes": 2,
+      "last_switch_ms": 1290,
+      "last_error": null,
+      "unavailable_indices": [],
+      "heartbeat_monotonic": 8104.071208799,
+      "frame_age_seconds": 0.04,
+      "recoveries": 0,
+      "last_recovery": null
+    }
+  },
+  {
+    "signal": "SIGUSR2",
+    "target": 5,
+    "seconds": 6.089,
+    "max_vlc": 2,
+    "state": {
+      "camera": "camera_wall",
+      "index": 5,
+      "count": 5,
+      "player_running": true,
+      "loading_index": null,
+      "preload_next": true,
+      "preloaded_index": null,
+      "preload_ready": false,
+      "vlc_processes": 2,
+      "last_switch_ms": 6051,
+      "last_error": null,
+      "unavailable_indices": [],
+      "heartbeat_monotonic": 8110.328484195,
+      "frame_age_seconds": 0.05,
+      "recoveries": 0,
+      "last_recovery": null
+    }
+  }
+]

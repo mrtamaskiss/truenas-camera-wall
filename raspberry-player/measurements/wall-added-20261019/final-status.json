@@ -1,0 +1,22 @@
+{
+  "service": "active",
+  "config_mode": "0600",
+  "stream_order": ["cam_1_S", "cam_2_S", "cam_3_S", "cam_4_S", "camera_wall"],
+  "state": {
+    "camera": "camera_wall",
+    "index": 5,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": 1,
+    "preload_ready": true,
+    "vlc_processes": 2,
+    "last_switch_ms": 3422,
+    "last_error": null,
+    "heartbeat_monotonic": 458235.453082357,
+    "frame_age_seconds": 0.0,
+    "recoveries": 0,
+    "last_recovery": null
+  }
+}

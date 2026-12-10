@@ -1,0 +1,1444 @@
+{
+  "label": "cache300",
+  "start_timestamp": 1792432496.843895,
+  "state_before": {
+    "camera": "camera_wall",
+    "index": 5,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": 1,
+    "preload_ready": true,
+    "vlc_processes": 2,
+    "last_switch_ms": 5157,
+    "last_error": null,
+    "heartbeat_monotonic": 472998.060639958,
+    "frame_age_seconds": 0.01,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "network_before": {
+    "rx_bytes": 70224727528,
+    "rx_packets": 65833787,
+    "rx_errors": 0,
+    "rx_dropped": 469934,
+    "tx_errors": 40
+  },
+  "before": {
+    "camera_wall": {
+      "pid": "943888",
+      "decoded": 428337,
+      "displayed": 234495,
+      "lost": 1685
+    },
+    "cam_1_S": {
+      "pid": "943909",
+      "decoded": 714263,
+      "displayed": 357036,
+      "lost": 314
+    }
+  },
+  "samples": [
+    {
+      "timestamp": 1792432498.2029843,
+      "system_cpu_pct": 53.1322505800464,
+      "vlc_count": 2,
+      "available_mib": 374.296875,
+      "cma_free_mib": 53.6953125,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428377,
+          "displayed": 234515,
+          "lost": 1685
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 714333,
+          "displayed": 357071,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432499.4063864,
+      "system_cpu_pct": 56.09243697478992,
+      "vlc_count": 2,
+      "available_mib": 370.40625,
+      "cma_free_mib": 53.6953125,
+      "temperature_c": 76.288,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428413,
+          "displayed": 234534,
+          "lost": 1685
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 714387,
+          "displayed": 357098,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432500.5871754,
+      "system_cpu_pct": 55.824175824175825,
+      "vlc_count": 2,
+      "available_mib": 370.40625,
+      "cma_free_mib": 53.6953125,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428451,
+          "displayed": 234556,
+          "lost": 1685
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 714451,
+          "displayed": 357130,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432501.8091507,
+      "system_cpu_pct": 74.56140350877193,
+      "vlc_count": 2,
+      "available_mib": 355.6640625,
+      "cma_free_mib": 53.6953125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428483,
+          "displayed": 234572,
+          "lost": 1685
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 714517,
+          "displayed": 357163,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432503.089819,
+      "system_cpu_pct": 70.76023391812865,
+      "vlc_count": 2,
+      "available_mib": 342.10546875,
+      "cma_free_mib": 39.8203125,
+      "temperature_c": 77.902,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428523,
+          "displayed": 234590,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 714575,
+          "displayed": 357192,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432504.3133483,
+      "system_cpu_pct": 59.130434782608695,
+      "vlc_count": 2,
+      "available_mib": 337.6328125,
+      "cma_free_mib": 39.73828125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428563,
+          "displayed": 234612,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 714633,
+          "displayed": 357221,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432505.50278,
+      "system_cpu_pct": 55.11482254697286,
+      "vlc_count": 2,
+      "available_mib": 338.96484375,
+      "cma_free_mib": 39.0,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428601,
+          "displayed": 234633,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 714701,
+          "displayed": 357255,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432506.6850686,
+      "system_cpu_pct": 55.98290598290598,
+      "vlc_count": 2,
+      "available_mib": 338.96875,
+      "cma_free_mib": 39.0,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428635,
+          "displayed": 234652,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 714759,
+          "displayed": 357284,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432507.8630352,
+      "system_cpu_pct": 52.069716775599126,
+      "vlc_count": 2,
+      "available_mib": 338.96875,
+      "cma_free_mib": 39.0,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428669,
+          "displayed": 234672,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 714811,
+          "displayed": 357310,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432509.0468605,
+      "system_cpu_pct": 56.170212765957444,
+      "vlc_count": 2,
+      "available_mib": 339.015625,
+      "cma_free_mib": 39.4921875,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428707,
+          "displayed": 234693,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 714875,
+          "displayed": 357342,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432510.2609034,
+      "system_cpu_pct": 52.95404814004377,
+      "vlc_count": 2,
+      "available_mib": 335.32421875,
+      "cma_free_mib": 37.41796875,
+      "temperature_c": 77.902,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428735,
+          "displayed": 234708,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 714929,
+          "displayed": 357369,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432511.4545295,
+      "system_cpu_pct": 54.065934065934066,
+      "vlc_count": 2,
+      "available_mib": 337.7109375,
+      "cma_free_mib": 37.99609375,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428773,
+          "displayed": 234729,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 714997,
+          "displayed": 357403,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432512.6543381,
+      "system_cpu_pct": 56.11353711790393,
+      "vlc_count": 2,
+      "available_mib": 337.72265625,
+      "cma_free_mib": 37.99609375,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428811,
+          "displayed": 234750,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715049,
+          "displayed": 357429,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432513.8457406,
+      "system_cpu_pct": 52.58620689655172,
+      "vlc_count": 2,
+      "available_mib": 337.52734375,
+      "cma_free_mib": 37.99609375,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428845,
+          "displayed": 234769,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715113,
+          "displayed": 357461,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432515.0557454,
+      "system_cpu_pct": 57.71670190274841,
+      "vlc_count": 2,
+      "available_mib": 358.1953125,
+      "cma_free_mib": 38.18359375,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428881,
+          "displayed": 234789,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715177,
+          "displayed": 357493,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432516.2785656,
+      "system_cpu_pct": 54.37100213219616,
+      "vlc_count": 2,
+      "available_mib": 378.10546875,
+      "cma_free_mib": 50.22265625,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428923,
+          "displayed": 234812,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715231,
+          "displayed": 357520,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432517.4535005,
+      "system_cpu_pct": 55.76923076923077,
+      "vlc_count": 2,
+      "available_mib": 380.0625,
+      "cma_free_mib": 51.13671875,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428959,
+          "displayed": 234831,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715291,
+          "displayed": 357550,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432518.6251304,
+      "system_cpu_pct": 55.55555555555556,
+      "vlc_count": 2,
+      "available_mib": 376.37109375,
+      "cma_free_mib": 51.13671875,
+      "temperature_c": 76.288,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 428995,
+          "displayed": 234851,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715359,
+          "displayed": 357584,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432519.8172405,
+      "system_cpu_pct": 52.66524520255864,
+      "vlc_count": 2,
+      "available_mib": 376.37109375,
+      "cma_free_mib": 51.13671875,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429023,
+          "displayed": 234867,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715413,
+          "displayed": 357611,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432521.0134654,
+      "system_cpu_pct": 54.34782608695652,
+      "vlc_count": 2,
+      "available_mib": 376.37109375,
+      "cma_free_mib": 51.13671875,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429057,
+          "displayed": 234885,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715475,
+          "displayed": 357642,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432522.2267077,
+      "system_cpu_pct": 53.79609544468546,
+      "vlc_count": 2,
+      "available_mib": 377.37890625,
+      "cma_free_mib": 51.72265625,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429103,
+          "displayed": 234910,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715529,
+          "displayed": 357669,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432523.4202452,
+      "system_cpu_pct": 55.349794238683124,
+      "vlc_count": 2,
+      "available_mib": 377.390625,
+      "cma_free_mib": 51.72265625,
+      "temperature_c": 76.288,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429139,
+          "displayed": 234929,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715593,
+          "displayed": 357701,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432524.6114128,
+      "system_cpu_pct": 55.21739130434783,
+      "vlc_count": 2,
+      "available_mib": 377.390625,
+      "cma_free_mib": 51.72265625,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429165,
+          "displayed": 234943,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715645,
+          "displayed": 357727,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432525.7992468,
+      "system_cpu_pct": 52.22222222222222,
+      "vlc_count": 2,
+      "available_mib": 377.5859375,
+      "cma_free_mib": 51.72265625,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429203,
+          "displayed": 234965,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715715,
+          "displayed": 357762,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432526.9682026,
+      "system_cpu_pct": 54.42764578833693,
+      "vlc_count": 2,
+      "available_mib": 376.91796875,
+      "cma_free_mib": 52.23046875,
+      "temperature_c": 76.288,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429239,
+          "displayed": 234984,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715773,
+          "displayed": 357791,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432528.1837304,
+      "system_cpu_pct": 52.56124721603563,
+      "vlc_count": 2,
+      "available_mib": 376.91796875,
+      "cma_free_mib": 52.23046875,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429283,
+          "displayed": 235008,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715835,
+          "displayed": 357822,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432529.4135404,
+      "system_cpu_pct": 57.17213114754098,
+      "vlc_count": 2,
+      "available_mib": 376.67578125,
+      "cma_free_mib": 52.23046875,
+      "temperature_c": 76.288,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429315,
+          "displayed": 235026,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715891,
+          "displayed": 357850,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432530.6127217,
+      "system_cpu_pct": 56.75105485232068,
+      "vlc_count": 2,
+      "available_mib": 376.94921875,
+      "cma_free_mib": 52.23046875,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429351,
+          "displayed": 235046,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 715959,
+          "displayed": 357884,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432531.809671,
+      "system_cpu_pct": 74.84008528784648,
+      "vlc_count": 2,
+      "available_mib": 353.8359375,
+      "cma_free_mib": 52.23046875,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429389,
+          "displayed": 235065,
+          "lost": 1687
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716021,
+          "displayed": 357915,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432533.077858,
+      "system_cpu_pct": 61.904761904761905,
+      "vlc_count": 2,
+      "available_mib": 341.6171875,
+      "cma_free_mib": 39.578125,
+      "temperature_c": 77.902,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429427,
+          "displayed": 235084,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716079,
+          "displayed": 357944,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432534.2804592,
+      "system_cpu_pct": 60.348583877995644,
+      "vlc_count": 2,
+      "available_mib": 337.72265625,
+      "cma_free_mib": 39.578125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429459,
+          "displayed": 235102,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716131,
+          "displayed": 357970,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432535.4798028,
+      "system_cpu_pct": 55.43933054393305,
+      "vlc_count": 2,
+      "available_mib": 336.74609375,
+      "cma_free_mib": 39.578125,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429497,
+          "displayed": 235123,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716195,
+          "displayed": 358002,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432536.6542535,
+      "system_cpu_pct": 56.65961945031712,
+      "vlc_count": 2,
+      "available_mib": 337.96484375,
+      "cma_free_mib": 39.51953125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429533,
+          "displayed": 235143,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716251,
+          "displayed": 358030,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432537.8364537,
+      "system_cpu_pct": 53.03030303030303,
+      "vlc_count": 2,
+      "available_mib": 337.91015625,
+      "cma_free_mib": 39.5546875,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429567,
+          "displayed": 235162,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716307,
+          "displayed": 358058,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432539.0066216,
+      "system_cpu_pct": 56.209150326797385,
+      "vlc_count": 2,
+      "available_mib": 340.625,
+      "cma_free_mib": 39.578125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429603,
+          "displayed": 235181,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716373,
+          "displayed": 358091,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432540.2198284,
+      "system_cpu_pct": 53.15904139433551,
+      "vlc_count": 2,
+      "available_mib": 338.20703125,
+      "cma_free_mib": 39.578125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429639,
+          "displayed": 235202,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716427,
+          "displayed": 358118,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432541.4185221,
+      "system_cpu_pct": 54.8728813559322,
+      "vlc_count": 2,
+      "available_mib": 338.9453125,
+      "cma_free_mib": 39.578125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429675,
+          "displayed": 235221,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716495,
+          "displayed": 358152,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432542.6105943,
+      "system_cpu_pct": 56.808510638297875,
+      "vlc_count": 2,
+      "available_mib": 338.94921875,
+      "cma_free_mib": 39.578125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429705,
+          "displayed": 235237,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716547,
+          "displayed": 358178,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432543.8110664,
+      "system_cpu_pct": 52.82608695652174,
+      "vlc_count": 2,
+      "available_mib": 338.2109375,
+      "cma_free_mib": 39.578125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429751,
+          "displayed": 235263,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716611,
+          "displayed": 358210,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432544.998732,
+      "system_cpu_pct": 57.72532188841202,
+      "vlc_count": 2,
+      "available_mib": 358.0546875,
+      "cma_free_mib": 39.58203125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429785,
+          "displayed": 235282,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716665,
+          "displayed": 358237,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432546.2121952,
+      "system_cpu_pct": 52.48868778280543,
+      "vlc_count": 2,
+      "available_mib": 380.44921875,
+      "cma_free_mib": 55.453125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429819,
+          "displayed": 235300,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716733,
+          "displayed": 358271,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432547.4438365,
+      "system_cpu_pct": 55.6935817805383,
+      "vlc_count": 2,
+      "available_mib": 383.78125,
+      "cma_free_mib": 55.453125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429851,
+          "displayed": 235318,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716797,
+          "displayed": 358303,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432548.6213524,
+      "system_cpu_pct": 55.798687089715536,
+      "vlc_count": 2,
+      "available_mib": 383.47265625,
+      "cma_free_mib": 55.453125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429889,
+          "displayed": 235339,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716853,
+          "displayed": 358331,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432549.807489,
+      "system_cpu_pct": 52.608695652173914,
+      "vlc_count": 2,
+      "available_mib": 380.25,
+      "cma_free_mib": 55.453125,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429923,
+          "displayed": 235357,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716907,
+          "displayed": 358358,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432550.9697511,
+      "system_cpu_pct": 56.16740088105727,
+      "vlc_count": 2,
+      "available_mib": 380.578125,
+      "cma_free_mib": 55.453125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429959,
+          "displayed": 235377,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 716975,
+          "displayed": 358392,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432552.1445878,
+      "system_cpu_pct": 49.321266968325794,
+      "vlc_count": 2,
+      "available_mib": 381.71875,
+      "cma_free_mib": 55.453125,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 429999,
+          "displayed": 235399,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717031,
+          "displayed": 358420,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432553.3822646,
+      "system_cpu_pct": 57.17299578059072,
+      "vlc_count": 2,
+      "available_mib": 377.296875,
+      "cma_free_mib": 55.453125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430035,
+          "displayed": 235418,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717091,
+          "displayed": 358450,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432554.5705237,
+      "system_cpu_pct": 54.54545454545455,
+      "vlc_count": 2,
+      "available_mib": 377.296875,
+      "cma_free_mib": 55.453125,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430073,
+          "displayed": 235439,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717143,
+          "displayed": 358476,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432555.744572,
+      "system_cpu_pct": 51.19825708061002,
+      "vlc_count": 2,
+      "available_mib": 377.296875,
+      "cma_free_mib": 55.453125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430103,
+          "displayed": 235455,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717213,
+          "displayed": 358511,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432556.9364681,
+      "system_cpu_pct": 55.38116591928251,
+      "vlc_count": 2,
+      "available_mib": 377.296875,
+      "cma_free_mib": 55.453125,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430137,
+          "displayed": 235474,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717269,
+          "displayed": 358539,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432558.1413684,
+      "system_cpu_pct": 53.347732181425485,
+      "vlc_count": 2,
+      "available_mib": 380.90625,
+      "cma_free_mib": 55.453125,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430173,
+          "displayed": 235494,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717321,
+          "displayed": 358565,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432559.4518576,
+      "system_cpu_pct": 56.29770992366412,
+      "vlc_count": 2,
+      "available_mib": 383.6484375,
+      "cma_free_mib": 56.91796875,
+      "temperature_c": 76.826,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430213,
+          "displayed": 235516,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717391,
+          "displayed": 358600,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432560.607336,
+      "system_cpu_pct": 54.956896551724135,
+      "vlc_count": 2,
+      "available_mib": 382.0703125,
+      "cma_free_mib": 57.00390625,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430249,
+          "displayed": 235535,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717457,
+          "displayed": 358633,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432561.832426,
+      "system_cpu_pct": 71.86813186813187,
+      "vlc_count": 2,
+      "available_mib": 355.484375,
+      "cma_free_mib": 57.3671875,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430290,
+          "displayed": 235556,
+          "lost": 1688
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717513,
+          "displayed": 358661,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432563.0619674,
+      "system_cpu_pct": 61.111111111111114,
+      "vlc_count": 2,
+      "available_mib": 340.5,
+      "cma_free_mib": 39.7734375,
+      "temperature_c": 78.44,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430321,
+          "displayed": 235571,
+          "lost": 1689
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717581,
+          "displayed": 358695,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432564.302962,
+      "system_cpu_pct": 60.08583690987125,
+      "vlc_count": 2,
+      "available_mib": 337.87109375,
+      "cma_free_mib": 39.7734375,
+      "temperature_c": 77.902,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430359,
+          "displayed": 235592,
+          "lost": 1689
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717633,
+          "displayed": 358721,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432565.4904554,
+      "system_cpu_pct": 60.29106029106029,
+      "vlc_count": 2,
+      "available_mib": 347.796875,
+      "cma_free_mib": 39.7734375,
+      "temperature_c": 77.902,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430395,
+          "displayed": 235611,
+          "lost": 1689
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717701,
+          "displayed": 358755,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432566.6686518,
+      "system_cpu_pct": 58.36820083682009,
+      "vlc_count": 2,
+      "available_mib": 341.359375,
+      "cma_free_mib": 39.7734375,
+      "temperature_c": 77.902,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430435,
+          "displayed": 235633,
+          "lost": 1689
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717755,
+          "displayed": 358782,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432567.8425062,
+      "system_cpu_pct": 52.608695652173914,
+      "vlc_count": 2,
+      "available_mib": 341.359375,
+      "cma_free_mib": 39.7734375,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430469,
+          "displayed": 235652,
+          "lost": 1689
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717821,
+          "displayed": 358815,
+          "lost": 314
+        }
+      }
+    },
+    {
+      "timestamp": 1792432569.040799,
+      "system_cpu_pct": 55.863539445628994,
+      "vlc_count": 2,
+      "available_mib": 341.140625,
+      "cma_free_mib": 39.7734375,
+      "temperature_c": 77.364,
+      "videos": {
+        "camera_wall": {
+          "pid": "943888",
+          "decoded": 430505,
+          "displayed": 235672,
+          "lost": 1689
+        },
+        "cam_1_S": {
+          "pid": "943909",
+          "decoded": 717871,
+          "displayed": 358840,
+          "lost": 314
+        }
+      }
+    }
+  ],
+  "wireless": "Inter-| sta-|   Quality        |   Discarded packets               | Missed | WE\n face | tus | link level noise |  nwid  crypt   frag  retry   misc | beacon | 22\n wlan0: 0000   56.  -54.  -256        0      0      0   1704      0        0\n",
+  "after": {
+    "camera_wall": {
+      "pid": "943888",
+      "decoded": 430505,
+      "displayed": 235672,
+      "lost": 1689
+    },
+    "cam_1_S": {
+      "pid": "943909",
+      "decoded": 717871,
+      "displayed": 358840,
+      "lost": 314
+    }
+  },
+  "state_after": {
+    "camera": "camera_wall",
+    "index": 5,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": 1,
+    "preload_ready": true,
+    "vlc_processes": 2,
+    "last_switch_ms": 5157,
+    "last_error": null,
+    "heartbeat_monotonic": 473070.708689713,
+    "frame_age_seconds": 0.0,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "elapsed_seconds": 72.13,
+  "end_timestamp": 1792432569.185132,
+  "network_delta": {
+    "rx_bytes": 29996538,
+    "rx_packets": 22194,
+    "rx_errors": 0,
+    "rx_dropped": 71,
+    "tx_errors": 0
+  },
+  "summary": {
+    "system_cpu_pct": {
+      "mean": 56.52,
+      "min": 49.32,
+      "max": 74.84
+    },
+    "vlc_count": {
+      "mean": 2,
+      "min": 2,
+      "max": 2
+    },
+    "available_mib": {
+      "mean": 359.46,
+      "min": 335.32,
+      "max": 383.78
+    },
+    "cma_free_mib": {
+      "mean": 46.97,
+      "min": 37.42,
+      "max": 57.37
+    },
+    "temperature_c": {
+      "mean": 77.21,
+      "min": 76.29,
+      "max": 78.44
+    }
+  },
+  "frame_deltas": {
+    "camera_wall": {
+      "decoded": 2168,
+      "displayed": 1177,
+      "lost": 4
+    },
+    "cam_1_S": {
+      "decoded": 3608,
+      "displayed": 1804,
+      "lost": 0
+    }
+  }
+}

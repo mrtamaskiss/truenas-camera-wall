@@ -1,0 +1,98 @@
+[
+  {
+    "mono": 13978.534981557,
+    "index": 5,
+    "preloaded_index": 1,
+    "ready": false,
+    "vlc_processes": 2,
+    "cma_free_mib": 31.38671875
+  },
+  {
+    "mono": 13979.5365275,
+    "index": 5,
+    "preloaded_index": 1,
+    "ready": false,
+    "vlc_processes": 2,
+    "cma_free_mib": 30.50390625
+  },
+  {
+    "mono": 13980.538015424,
+    "index": 5,
+    "preloaded_index": 1,
+    "ready": true,
+    "vlc_processes": 2,
+    "cma_free_mib": 30.5
+  },
+  {
+    "mono": 13981.539413768,
+    "index": 5,
+    "preloaded_index": 1,
+    "ready": true,
+    "vlc_processes": 2,
+    "cma_free_mib": 30.5
+  },
+  {
+    "mono": 13982.540962112,
+    "index": 5,
+    "preloaded_index": 1,
+    "ready": true,
+    "vlc_processes": 2,
+    "cma_free_mib": 30.5
+  },
+  {
+    "mono": 13983.542381345,
+    "index": 5,
+    "preloaded_index": 1,
+    "ready": true,
+    "vlc_processes": 2,
+    "cma_free_mib": 30.5
+  },
+  {
+    "mono": 13984.544467658,
+    "index": 5,
+    "preloaded_index": 1,
+    "ready": true,
+    "vlc_processes": 2,
+    "cma_free_mib": 30.5
+  },
+  {
+    "mono": 13985.546502305,
+    "index": 5,
+    "preloaded_index": 1,
+    "ready": true,
+    "vlc_processes": 2,
+    "cma_free_mib": 30.5
+  },
+  {
+    "mono": 13986.548830703,
+    "index": 5,
+    "preloaded_index": 1,
+    "ready": true,
+    "vlc_processes": 2,
+    "cma_free_mib": 30.5
+  },
+  {
+    "mono": 13987.550633221,
+    "index": 5,
+    "preloaded_index": 1,
+    "ready": true,
+    "vlc_processes": 2,
+    "cma_free_mib": 30.5
+  },
+  {
+    "mono": 13988.553414535,
+    "index": 5,
+    "preloaded_index": 1,
+    "ready": true,
+    "vlc_processes": 2,
+    "cma_free_mib": 30.5
+  },
+  {
+    "mono": 13989.554859092,
+    "index": 5,
+    "preloaded_index": 1,
+    "ready": true,
+    "vlc_processes": 2,
+    "cma_free_mib": 30.8515625
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "name": "HDMI-A-1",
+    "description": "(null) (null) (HDMI-A-1)",
+    "make": null,
+    "model": null,
+    "serial": null,
+    "physical_size": {
+      "width": 0,
+      "height": 0
+    },
+    "enabled": false,
+    "modes": [
+      {
+        "width": 1024,
+        "height": 768,
+        "refresh": 60.004002,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 800,
+        "height": 600,
+        "refresh": 60.317001,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 800,
+        "height": 600,
+        "refresh": 56.250000,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 848,
+        "height": 480,
+        "refresh": 60.000000,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 640,
+        "height": 480,
+        "refresh": 59.939999,
+        "preferred": false,
+        "current": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+services:
+  go2rtc:
+    image: alexxit/go2rtc:1.9.14
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      TZ: Europe/Budapest
+    volumes:
+      - type: bind
+        source: /mnt/CHANGE_ME/apps/go2rtc
+        target: /config
+        bind:
+          create_host_path: false
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        umask 077
+        if [ ! -e /config/go2rtc.yaml ]; then
+          printf '%s\n' \
+            'api:' \
+            '  listen: ":1984"' \
+            'rtsp:' \
+            '  listen: ":8554"' \
+            'webrtc:' \
+            '  listen: ":8555"' \
+            'streams:' \
+            '  camera_wall: []' > /config/.go2rtc.yaml.tmp
+          mv /config/.go2rtc.yaml.tmp /config/go2rtc.yaml
+        fi
+        exec /usr/local/bin/go2rtc -config /config/go2rtc.yaml
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--max-time", "3", "http://127.0.0.1:1984/api/streams"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

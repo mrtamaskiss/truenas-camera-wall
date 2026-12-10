@@ -1,0 +1,16 @@
+[Unit]
+Description=Camwall display session and VideoCore kernel stall recovery
+After=multi-user.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/default/camwall-recovery
+ExecStart=/usr/bin/python3 /usr/local/lib/camwall-recovery/recovery_guard.py --uid ${CAMWALL_UID}
+Restart=on-failure
+RestartSec=10
+StateDirectory=camwall-recovery
+StateDirectoryMode=0700
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

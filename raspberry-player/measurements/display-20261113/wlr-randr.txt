@@ -1,0 +1,15 @@
+HDMI-A-1 "(null) (null) (HDMI-A-1)"
+  Make: (null)
+  Model: (null)
+  Serial: (null)
+  Enabled: yes
+  Modes:
+    1024x768 px, 60.004002 Hz (current)
+    800x600 px, 60.317001 Hz
+    800x600 px, 56.250000 Hz
+    848x480 px, 60.000000 Hz
+    640x480 px, 59.939999 Hz
+  Position: 0,0
+  Transform: normal
+  Scale: 1.000000
+  Adaptive Sync: disabled

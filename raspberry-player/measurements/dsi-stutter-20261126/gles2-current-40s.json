@@ -1,0 +1,1020 @@
+{
+  "summary": {
+    "total_cpu_pct": {
+      "mean": 8.57,
+      "min": 5.35,
+      "max": 29.48
+    },
+    "temperature_c": {
+      "mean": 75.21,
+      "min": 74.14,
+      "max": 76.29
+    },
+    "frame_age_seconds": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "vlc_processes": {
+      "mean": 1,
+      "min": 1,
+      "max": 1
+    },
+    "process_cpu_one_core_mean": {
+      "labwc": 6.56,
+      "vlc": 6.28,
+      "python3": 12.98
+    },
+    "video_deltas": {
+      "camwall-19092-8.sock": {
+        "video decoded": 1284,
+        "frames displayed": 644,
+        "frames lost": 0
+      }
+    },
+    "seconds": 42.767299796999396,
+    "camera_names": [
+      "camera_wall"
+    ]
+  },
+  "samples": [
+    {
+      "seconds": 1.0575546800000666,
+      "total_cpu_pct": 7.524271844660191,
+      "temperature_c": 75.75,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 12.292508601067494,
+        "labwc": 6.619043092882497,
+        "vlc": 6.619043092882497
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0537930820000838,
+      "total_cpu_pct": 7.246376811594201,
+      "temperature_c": 76.288,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 10.43848188785047,
+        "labwc": 6.642670292268481,
+        "vlc": 4.7447644944774865
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 32,
+          "frames displayed": 17,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0494989879998684,
+      "total_cpu_pct": 8.048780487804875,
+      "temperature_c": 76.288,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 12.386862825637742,
+        "labwc": 5.717013611832804,
+        "vlc": 6.6698492138049374
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 26,
+          "frames displayed": 14,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.092002491999665,
+      "total_cpu_pct": 7.81990521327014,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 14.65198121544663,
+        "labwc": 8.24173943368873,
+        "vlc": 5.494492955792486
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 34,
+          "frames displayed": 17,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0565749460001825,
+      "total_cpu_pct": 6.896551724137934,
+      "temperature_c": 75.75,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 10.410998331582718,
+        "labwc": 6.625180756461729,
+        "vlc": 6.625180756461729
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0593408710001313,
+      "total_cpu_pct": 6.295399515738498,
+      "temperature_c": 75.75,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 12.27178178042598,
+        "labwc": 5.66389928327353,
+        "vlc": 5.66389928327353
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 28,
+          "frames displayed": 14,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.055444012999942,
+      "total_cpu_pct": 7.9903147699757815,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 12.317091044033155,
+        "labwc": 6.63227979294093,
+        "vlc": 6.63227979294093
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0858400739998615,
+      "total_cpu_pct": 8.274231678486998,
+      "temperature_c": 75.75,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 13.814188994466889,
+        "labwc": 6.446621530751215,
+        "vlc": 5.525675597786756
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 26,
+          "frames displayed": 13,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.092744417999711,
+      "total_cpu_pct": 13.776722090261284,
+      "temperature_c": 75.75,
+      "freq_khz": "800000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 15.557160228847305,
+        "labwc": 6.405889505995949,
+        "vlc": 7.321016578281085
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 34,
+          "frames displayed": 17,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0713086820005628,
+      "total_cpu_pct": 8.78859857482185,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 14.001566730504775,
+        "labwc": 6.534064474235562,
+        "vlc": 7.4675022562692135
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.063338405999275,
+      "total_cpu_pct": 5.839416058394164,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 11.285212621209679,
+        "labwc": 6.583040695705646,
+        "vlc": 4.702171925504033
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 34,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0609334170003422,
+      "total_cpu_pct": 7.299270072992703,
+      "temperature_c": 75.75,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 12.253360853460428,
+        "labwc": 6.597963536478692,
+        "vlc": 7.540529755975648
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 26,
+          "frames displayed": 12,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0570574969997324,
+      "total_cpu_pct": 7.451923076923073,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 10.406245668964576,
+        "labwc": 4.730111667711171,
+        "vlc": 3.7840893341689363
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 32,
+          "frames displayed": 16,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0930285849999564,
+      "total_cpu_pct": 9.579439252336453,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 13.72333734529056,
+        "labwc": 8.234002407174337,
+        "vlc": 8.234002407174337
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 30,
+          "frames displayed": 16,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0599362870007099,
+      "total_cpu_pct": 5.825242718446599,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 14.151794012492331,
+        "labwc": 5.6607176049969326,
+        "vlc": 3.773811736664622
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 17,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0586362409994763,
+      "total_cpu_pct": 7.299270072992703,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 10.390726837024506,
+        "labwc": 5.667669183831548,
+        "vlc": 6.612280714470139
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0626501810002082,
+      "total_cpu_pct": 7.692307692307687,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 12.233564942099655,
+        "labwc": 6.587304199592122,
+        "vlc": 4.705217285422944
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 28,
+          "frames displayed": 14,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.059741183999904,
+      "total_cpu_pct": 9.903381642512077,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 15.09802604784061,
+        "labwc": 6.605386395930267,
+        "vlc": 7.549013023920305
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.08351993100041,
+      "total_cpu_pct": 7.14285714285714,
+      "temperature_c": 75.212,
+      "freq_khz": "900000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 11.997933427950095,
+        "labwc": 7.38334364796929,
+        "vlc": 5.537507735976967
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 26,
+          "frames displayed": 14,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0868888219993096,
+      "total_cpu_pct": 12.0,
+      "temperature_c": 74.136,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 16.56103148332078,
+        "labwc": 7.360458437031458,
+        "vlc": 9.200573046289321
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 17,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0577240070006155,
+      "total_cpu_pct": 5.853658536585371,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 11.345114529477648,
+        "labwc": 6.617983475528628,
+        "vlc": 4.7271310539490194
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 28,
+          "frames displayed": 14,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0586673359994165,
+      "total_cpu_pct": 8.272506082725062,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 15.113340570667063,
+        "labwc": 6.612086499666839,
+        "vlc": 7.556670285333531
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0692201530000602,
+      "total_cpu_pct": 7.159904534606209,
+      "temperature_c": 74.674,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 11.22313301552531,
+        "labwc": 5.611566507762655,
+        "vlc": 5.611566507762655
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 26,
+          "frames displayed": 13,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0561880250006652,
+      "total_cpu_pct": 7.055961070559613,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 11.361613383178096,
+        "labwc": 6.62760780685389,
+        "vlc": 5.680806691589049
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 30,
+          "frames displayed": 15,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.101069591999476,
+      "total_cpu_pct": 10.304449648711945,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 16.347740534104737,
+        "labwc": 6.3574546521518425,
+        "vlc": 9.082078074502633
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 19,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0555483409998487,
+      "total_cpu_pct": 6.0679611650485406,
+      "temperature_c": 74.674,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 11.368498754527169,
+        "labwc": 6.631624273474182,
+        "vlc": 4.736874481052987
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0585593160003555,
+      "total_cpu_pct": 7.352941176470584,
+      "temperature_c": 74.674,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 12.280842276386554,
+        "labwc": 5.668081050639948,
+        "vlc": 6.612761225746606
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 28,
+          "frames displayed": 13,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0580843719999393,
+      "total_cpu_pct": 6.763285024154586,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 11.341250582236828,
+        "labwc": 6.615729506304816,
+        "vlc": 4.725521075932011
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0600053520001893,
+      "total_cpu_pct": 9.352517985611508,
+      "temperature_c": 74.674,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 12.264089021314373,
+        "labwc": 6.603740242246201,
+        "vlc": 6.603740242246201
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 24,
+          "frames displayed": 12,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0852815399994142,
+      "total_cpu_pct": 8.21596244131455,
+      "temperature_c": 74.674,
+      "freq_khz": "800000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 14.74271828120161,
+        "labwc": 7.371359140600805,
+        "vlc": 5.528519355450603
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 38,
+          "frames displayed": 19,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0735776350002197,
+      "total_cpu_pct": 8.674698795180724,
+      "temperature_c": 74.674,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 14.903440122424612,
+        "labwc": 5.58879004590923,
+        "vlc": 7.451720061212306
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 19,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0590834300001006,
+      "total_cpu_pct": 5.3527980535279855,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 10.386339440698222,
+        "labwc": 5.665276058562666,
+        "vlc": 4.721063382135555
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 26,
+          "frames displayed": 13,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0604764970003089,
+      "total_cpu_pct": 8.048780487804875,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 12.25864037229692,
+        "labwc": 6.600806354313726,
+        "vlc": 6.600806354313726
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 34,
+          "frames displayed": 16,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0593979089999266,
+      "total_cpu_pct": 6.95443645083933,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 12.271121067505241,
+        "labwc": 5.663594338848573,
+        "vlc": 5.663594338848573
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0907120370002303,
+      "total_cpu_pct": 8.510638297872342,
+      "temperature_c": 74.136,
+      "freq_khz": "700000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 13.752484149028266,
+        "labwc": 8.25149048941696,
+        "vlc": 6.417825936213191
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 28,
+          "frames displayed": 14,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.061824876999708,
+      "total_cpu_pct": 5.867970660146704,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 13.184848371191297,
+        "labwc": 4.708874418282606,
+        "vlc": 5.6506493019391275
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 34,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0962121689999549,
+      "total_cpu_pct": 29.481132075471695,
+      "temperature_c": 75.75,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 16.420178966286173,
+        "labwc": 10.034553812730438,
+        "vlc": 8.210089483143085
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 34,
+          "frames displayed": 16,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0797149009995337,
+      "total_cpu_pct": 14.893617021276595,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 14.818726670520322,
+        "labwc": 7.409363335260162,
+        "vlc": 6.483192918352641
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 24,
+          "frames displayed": 12,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.0597297829999661,
+      "total_cpu_pct": 6.796116504854366,
+      "temperature_c": 75.212,
+      "freq_khz": "1200000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 11.32364135886552,
+        "labwc": 5.66182067943276,
+        "vlc": 5.66182067943276
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 36,
+          "frames displayed": 18,
+          "frames lost": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.1063897280000674,
+      "total_cpu_pct": 8.94117647058823,
+      "temperature_c": 74.674,
+      "freq_khz": "800000",
+      "camera": "camera_wall",
+      "vlc_processes": 1,
+      "frame_age_seconds": 0.0,
+      "process_cpu_one_core": {
+        "python3": 16.269131522521604,
+        "labwc": 7.230725121120713,
+        "vlc": 9.038406401400891
+      },
+      "videos": {
+        "camwall-19092-8.sock": {
+          "video decoded": 34,
+          "frames displayed": 17,
+          "frames lost": 0
+        }
+      }
+    }
+  ],
+  "final": {
+    "mono": 7919.411625655,
+    "cpu": [
+      874150,
+      0,
+      171715,
+      2012021,
+      6178,
+      0,
+      12955,
+      0
+    ],
+    "processes": {
+      "681": {
+        "name": "python3",
+        "ticks": 3570,
+        "state": "S"
+      },
+      "940": {
+        "name": "python3",
+        "ticks": 465,
+        "state": "S"
+      },
+      "974": {
+        "name": "python3",
+        "ticks": 3269,
+        "state": "S"
+      },
+      "18938": {
+        "name": "labwc",
+        "ticks": 1790,
+        "state": "S"
+      },
+      "19090": {
+        "name": "python3",
+        "ticks": 84,
+        "state": "S"
+      },
+      "19092": {
+        "name": "python3",
+        "ticks": 341,
+        "state": "R"
+      },
+      "19114": {
+        "name": "python3",
+        "ticks": 248,
+        "state": "S"
+      },
+      "19593": {
+        "name": "vlc",
+        "ticks": 518,
+        "state": "S"
+      },
+      "19656": {
+        "name": "python3",
+        "ticks": 325,
+        "state": "R"
+      }
+    },
+    "temperature_c": 74.674,
+    "stats": {
+      "camwall-19092-8.sock": {
+        "video decoded": 1917,
+        "frames displayed": 966,
+        "frames lost": 0
+      }
+    },
+    "player": {
+      "camera": "camera_wall",
+      "index": 5,
+      "count": 5,
+      "player_running": true,
+      "loading_index": null,
+      "preload_next": true,
+      "preloaded_index": null,
+      "preload_ready": false,
+      "vlc_processes": 1,
+      "last_switch_ms": 5677,
+      "last_error": null,
+      "unavailable_indices": [],
+      "heartbeat_monotonic": 7919.4044485,
+      "frame_age_seconds": 0.0,
+      "recoveries": 0,
+      "last_recovery": null
+    },
+    "freq_khz": "800000"
+  },
+  "analytics_latest": {
+    "timestamp": 1795721381.753314,
+    "cpu_pct": 6.18,
+    "gpu": {
+      "timestamp": 1795721380.0924835,
+      "monotonic": 7917.608780801,
+      "window_seconds": 2.000216251999518,
+      "trace_overruns": 0,
+      "method": "vc4 BCL/RCL submission-to-completion IRQ union",
+      "decoder_busy_pct": null,
+      "busy_pct": 23.43,
+      "jobs_started": 239,
+      "valid": true,
+      "reason": null
+    },
+    "available_mib": 420.9,
+    "used_mib": 484.1,
+    "cma_free_mib": 65.5,
+    "temperature_c": 75.212,
+    "clocks_mhz": {
+      "v3d": null,
+      "h264": null
+    },
+    "throttled": null,
+    "player": {
+      "camera": "camera_wall",
+      "index": 5,
+      "count": 5,
+      "preloaded_index": null,
+      "preload_ready": false,
+      "vlc_processes": 1,
+      "last_error": null,
+      "heartbeat_monotonic": 7918.393376674,
+      "frame_age_seconds": 0.0,
+      "recoveries": 0,
+      "last_recovery": null
+    },
+    "videos": [
+      {
+        "camera": "camera_wall",
+        "displayed_per_second": 13.5,
+        "lost_delta": 0,
+        "counts": {
+          "decoded": 1911,
+          "displayed": 963,
+          "lost": 0
+        }
+      }
+    ],
+    "web_cpu_one_core_pct": 0.33
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "started": 1794560168.5653934,
+  "before_output": {
+    "name": "HDMI-A-1",
+    "description": "(null) (null) (HDMI-A-1)",
+    "make": null,
+    "model": null,
+    "serial": null,
+    "physical_size": {
+      "width": 0,
+      "height": 0
+    },
+    "enabled": true,
+    "modes": [
+      {
+        "width": 1024,
+        "height": 768,
+        "refresh": 60.004002,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 800,
+        "height": 600,
+        "refresh": 60.317001,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 800,
+        "height": 600,
+        "refresh": 56.25,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 848,
+        "height": 480,
+        "refresh": 60.0,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 640,
+        "height": 480,
+        "refresh": 59.939999,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 1024,
+        "height": 600,
+        "refresh": 60.0,
+        "preferred": false,
+        "current": true
+      }
+    ],
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "transform": "normal",
+    "scale": 1.0,
+    "adaptive_sync": false
+  },
+  "before_display": {
+    "output": "HDMI-A-1",
+    "target_mode": "1024x600@60Hz",
+    "connector_status": "connected",
+    "present": true,
+    "configured": true,
+    "recoveries": 0,
+    "last_recovery": null,
+    "last_error": null,
+    "timestamp": 1794560167.5886462,
+    "heartbeat_monotonic": 8126.630982046
+  },
+  "before_player": {
+    "camera": "cam_1_S",
+    "index": 1,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": 2,
+    "preload_ready": true,
+    "vlc_processes": 2,
+    "last_switch_ms": 9623,
+    "last_error": null,
+    "unavailable_indices": [],
+    "heartbeat_monotonic": 8126.769941517,
+    "frame_age_seconds": 0.81,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "before_stats": {
+    "camwall-1091-2.sock": {
+      "displayed": 202035,
+      "lost": 5
+    },
+    "camwall-1091-1.sock": {
+      "displayed": 202118,
+      "lost": 3
+    }
+  },
+  "before_vlc_pids": [
+    "1126",
+    "1415"
+  ],
+  "error": "Command '['wlr-randr', '--output', 'HDMI-A-1', '--mode', '1024x768@60.004002Hz']' returned non-zero exit status 1."
+}

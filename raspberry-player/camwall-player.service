@@ -1,0 +1,16 @@
+[Unit]
+Description=Camwall touchscreen camera display
+Wants=camwall-display.service
+After=camwall-display.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/camwall-player/player.conf
+ExecStart=/usr/bin/python3 %h/.local/lib/camwall-player/camwall_player.py
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+WatchdogSec=30
+WatchdogSignal=SIGKILL
+NotifyAccess=main

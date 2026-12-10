@@ -1,0 +1,9 @@
+{
+  "backup": "/home/pi/.local/state/camwall-player/display-20261113/backup-1794560074003279227",
+  "timestamp": 1794560077.065039,
+  "other_configuration_unchanged": true,
+  "config_mode": "0o600",
+  "player_unchanged_sha256": "4e1e83db7d8508daadeddc79e3488774e935a2d17d325b6b1292fea5d94cdb4e",
+  "display_guard_sha256": "d20a02849c619f36a8fce9dd28c688e24dc45523c892d0d2433774f3cc5f083a",
+  "tests": 67
+}

@@ -1,0 +1,1 @@
+{"command": ["wlr-randr", "--dryrun", "--output", "HDMI-A-1", "--on", "--custom-mode", "1024x600@60Hz", "--pos", "0,0", "--scale", "1", "--transform", "normal"], "returncode": 0, "stdout": "", "stderr": ""}

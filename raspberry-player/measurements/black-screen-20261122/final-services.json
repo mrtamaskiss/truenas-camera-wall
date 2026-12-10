@@ -1,0 +1,6 @@
+{
+  "camwall-player.service": "active",
+  "camwall-display.service": "active",
+  "camwall-recovery.service": "active",
+  "display_manager_aliases": "lightdm.service display-manager.service"
+}

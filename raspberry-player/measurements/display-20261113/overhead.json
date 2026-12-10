@@ -1,0 +1,7 @@
+{
+  "duration_seconds": 20.000132602999656,
+  "service_cpu_nanoseconds": 36377000,
+  "service_cpu_one_core_pct": 0.1818837940831658,
+  "service_cpu_total_pct": 0.04547094852079145,
+  "helper_pss_mib": 6.9970703125
+}

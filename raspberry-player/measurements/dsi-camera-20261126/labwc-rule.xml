@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+	<touch deviceName="BIQU BTT-HDMI7 (USB 1-1.5)" mapToOutput="HDMI-A-1" mouseEmulation="yes" />
+<windowRules><windowRule title="Camwall-*"><action name="UnsetFullscreen" /><action name="MoveToOutput" output="DSI-1" /><action name="SetFullscreen" /><action name="Lower" /></windowRule></windowRules><touch deviceName="10-005d Goodix Capacitive TouchScreen" mapToOutput="DSI-1" mouseEmulation="yes" /></openbox_config>

@@ -1,0 +1,140 @@
+test_completion_of_job_started_before_attachment_is_ignored (test_analytics.ActivityTests.test_completion_of_job_started_before_attachment_is_ignored) ... ok
+test_job_spanning_sample_boundaries (test_analytics.ActivityTests.test_job_spanning_sample_boundaries) ... ok
+test_loss_and_unfinished_jobs_report_unknown (test_analytics.ActivityTests.test_loss_and_unfinished_jobs_report_unknown) ... ok
+test_overlapping_jobs_are_not_double_counted (test_analytics.ActivityTests.test_overlapping_jobs_are_not_double_counted) ... ok
+test_parses_both_engines_and_completion (test_analytics.ActivityTests.test_parses_both_engines_and_completion) ... ok
+test_cached_fallback_list_is_overridden_by_real_panel_edid (test_display_guard.AutomaticDisplayTests.test_cached_fallback_list_is_overridden_by_real_panel_edid) ... ok
+test_edid_uses_the_selected_drm_connector (test_display_guard.AutomaticDisplayTests.test_edid_uses_the_selected_drm_connector) ... ok
+test_hdmi7_to_fullhd_and_back_without_changing_config (test_display_guard.AutomaticDisplayTests.test_hdmi7_to_fullhd_and_back_without_changing_config) ... ok
+test_missing_output_clears_previous_identity_from_status (test_display_guard.AutomaticDisplayTests.test_missing_output_clears_previous_identity_from_status) ... ok
+test_new_display_is_not_given_old_mode_when_edid_is_missing (test_display_guard.AutomaticDisplayTests.test_new_display_is_not_given_old_mode_when_edid_is_missing) ... ok
+test_new_identity_resets_failed_previous_display_backoff (test_display_guard.AutomaticDisplayTests.test_new_identity_resets_failed_previous_display_backoff) ... CalledProcessError: display query/apply failed
+ok
+test_reconnect_and_corrupt_edid_wait_without_using_old_profile (test_display_guard.AutomaticDisplayTests.test_reconnect_and_corrupt_edid_wait_without_using_old_profile) ... ok
+test_transient_different_id_does_not_change_mode (test_display_guard.AutomaticDisplayTests.test_transient_different_id_does_not_change_mode) ... ok
+test_valid_unknown_display_does_not_use_old_or_arbitrary_fallback (test_display_guard.AutomaticDisplayTests.test_valid_unknown_display_does_not_use_old_or_arbitrary_fallback) ... ok
+test_advertised_mode_uses_its_actual_refresh (test_display_guard.DisplayGuardTests.test_advertised_mode_uses_its_actual_refresh) ... ok
+test_bad_boot_mode_is_restored_and_verified_once (test_display_guard.DisplayGuardTests.test_bad_boot_mode_is_restored_and_verified_once) ... ok
+test_command_has_a_bounded_timeout_and_no_shell (test_display_guard.DisplayGuardTests.test_command_has_a_bounded_timeout_and_no_shell) ... ok
+test_compositor_timeout_is_recorded_and_later_recovers (test_display_guard.DisplayGuardTests.test_compositor_timeout_is_recorded_and_later_recovers) ... TimeoutExpired: display query/apply failed
+ok
+test_disabled_output_reports_repeated_activation_failures_for_session_guard (test_display_guard.DisplayGuardTests.test_disabled_output_reports_repeated_activation_failures_for_session_guard) ... CalledProcessError: display query/apply failed
+ok
+test_disabled_shifted_scaled_or_rotated_outputs_are_repaired (test_display_guard.DisplayGuardTests.test_disabled_shifted_scaled_or_rotated_outputs_are_repaired) ... ok
+test_disconnected_panel_waits_then_reapplies_on_reconnect (test_display_guard.DisplayGuardTests.test_disconnected_panel_waits_then_reapplies_on_reconnect) ... ok
+test_drm_connector_status_is_read_without_firmware_calls (test_display_guard.DisplayGuardTests.test_drm_connector_status_is_read_without_firmware_calls) ... ok
+test_failed_application_backs_off_without_false_success (test_display_guard.DisplayGuardTests.test_failed_application_backs_off_without_false_success) ... CalledProcessError: display query/apply failed
+ok
+test_healthy_output_is_not_reconfigured (test_display_guard.DisplayGuardTests.test_healthy_output_is_not_reconfigured) ... ok
+test_missing_wayland_output_does_not_configure_another_display (test_display_guard.DisplayGuardTests.test_missing_wayland_output_does_not_configure_another_display) ... ok
+test_mode_validation_and_refresh_tolerance (test_display_guard.DisplayGuardTests.test_mode_validation_and_refresh_tolerance) ... ok
+test_success_exit_without_actual_mode_change_is_not_recovery (test_display_guard.DisplayGuardTests.test_success_exit_without_actual_mode_change_is_not_recovery) ... ValueError: display query/apply failed
+ok
+test_4k_and_high_refresh_native_modes_use_supported_fullhd (test_display_guard.EdidTests.test_4k_and_high_refresh_native_modes_use_supported_fullhd) ... ok
+test_cta_native_and_standard_timing_only_monitors (test_display_guard.EdidTests.test_cta_native_and_standard_timing_only_monitors) ... ok
+test_fullhd_native_mode_and_monitor_identity (test_display_guard.EdidTests.test_fullhd_native_mode_and_monitor_identity) ... ok
+test_interlaced_mode_is_not_used_as_progressive (test_display_guard.EdidTests.test_interlaced_mode_is_not_used_as_progressive) ... ok
+test_missing_corrupt_truncated_and_malformed_edid_is_rejected (test_display_guard.EdidTests.test_missing_corrupt_truncated_and_malformed_edid_is_rejected) ... ok
+test_native_50hz_is_respected (test_display_guard.EdidTests.test_native_50hz_is_respected) ... ok
+test_real_hdmi7_native_mode_is_recovered_from_valid_edid (test_display_guard.EdidTests.test_real_hdmi7_native_mode_is_recovered_from_valid_edid) ... ok
+test_camera_list_and_legacy_config (test_player.CameraSelectionTests.test_camera_list_and_legacy_config) ... ok
+test_debounce (test_player.CameraSelectionTests.test_debounce) ... ok
+test_drag_hold_and_missing_coordinate_do_not_switch (test_player.CameraSelectionTests.test_drag_hold_and_missing_coordinate_do_not_switch) ... ok
+test_network_buffer_override_is_scoped_to_camera (test_player.CameraSelectionTests.test_network_buffer_override_is_scoped_to_camera) ... ok
+test_repeated_taps_without_repeated_absolute_coordinates (test_player.CameraSelectionTests.test_repeated_taps_without_repeated_absolute_coordinates) ... ok
+test_touch_fires_once_at_release (test_player.CameraSelectionTests.test_touch_fires_once_at_release) ... ok
+test_wrap_both_directions (test_player.CameraSelectionTests.test_wrap_both_directions) ... ok
+test_old_stays_live_until_new_frames_and_activation (test_player.HandoverTests.test_old_stays_live_until_new_frames_and_activation) ... ok
+test_rapid_requests_cancel_pending_and_never_launch_third (test_player.HandoverTests.test_rapid_requests_cancel_pending_and_never_launch_third) ... ok
+test_return_to_visible_camera_cancels_loading (test_player.HandoverTests.test_return_to_visible_camera_cancels_loading) ... ok
+test_stats_require_actual_displayed_frames (test_player.HandoverTests.test_stats_require_actual_displayed_frames) ... ok
+test_timeout_keeps_old_picture_and_advances_to_next_camera (test_player.HandoverTests.test_timeout_keeps_old_picture_and_advances_to_next_camera) ... Camera 2 unavailable; skipping failed selection
+ok
+test_window_rule_preserves_settings_and_is_idempotent (test_player.HandoverTests.test_window_rule_preserves_settings_and_is_idempotent) ... ok
+test_background_preloading_has_no_loading_label (test_player.LoadingFeedbackTests.test_background_preloading_has_no_loading_label) ... ok
+test_failed_requested_camera_shows_brief_error_then_clears (test_player.LoadingFeedbackTests.test_failed_requested_camera_shows_brief_error_then_clears) ... Camera 2 unavailable; skipping failed selection
+ok
+test_feedback_precedes_stopping_an_obsolete_preload (test_player.LoadingFeedbackTests.test_feedback_precedes_stopping_an_obsolete_preload) ... ok
+test_loading_clears_only_after_ready_frames_and_activation (test_player.LoadingFeedbackTests.test_loading_clears_only_after_ready_frames_and_activation) ... ok
+test_pending_request_gets_feedback_during_retirement_guard (test_player.LoadingFeedbackTests.test_pending_request_gets_feedback_during_retirement_guard) ... ok
+test_return_to_visible_camera_clears_loading (test_player.LoadingFeedbackTests.test_return_to_visible_camera_clears_loading) ... ok
+test_broken_overlay_cannot_break_playback (test_player.LoadingTransportTests.test_broken_overlay_cannot_break_playback) ... Loading indicator unavailable: 
+ok
+test_duplicate_messages_do_not_repaint_and_pipe_pressure_is_nonblocking (test_player.LoadingTransportTests.test_duplicate_messages_do_not_repaint_and_pipe_pressure_is_nonblocking) ... ok
+test_overlay_shutdown_waits_are_bounded_after_sigkill (test_player.LoadingTransportTests.test_overlay_shutdown_waits_are_bounded_after_sigkill) ... Loading indicator did not stop after SIGKILL
+ok
+test_accumulated_taps_count_available_cameras (test_player.OfflineNavigationTests.test_accumulated_taps_count_available_cameras) ... ok
+test_all_alternatives_offline_preserves_old_picture_and_stops_scan (test_player.OfflineNavigationTests.test_all_alternatives_offline_preserves_old_picture_and_stops_scan) ... Camera 2 unavailable; skipping failed selection
+Camera 3 unavailable; skipping failed selection
+ok
+test_all_offline_startup_is_bounded_then_recovers_after_cooldown (test_player.OfflineNavigationTests.test_all_offline_startup_is_bounded_then_recovers_after_cooldown) ... Camera 1 unavailable; skipping failed selection
+Camera 2 unavailable; skipping failed selection
+Camera 3 unavailable; skipping failed selection
+ok
+test_expired_camera_rejoins_preloading_and_warm_selection (test_player.OfflineNavigationTests.test_expired_camera_rejoins_preloading_and_warm_selection) ... ok
+test_failed_background_does_not_switch_visible_camera (test_player.OfflineNavigationTests.test_failed_background_does_not_switch_visible_camera) ... Camera 2 unavailable; skipping failed selection
+ok
+test_kernel_blocked_failed_candidate_cannot_launch_extra_decoder (test_player.OfflineNavigationTests.test_kernel_blocked_failed_candidate_cannot_launch_extra_decoder) ... Camera 2 unavailable; skipping failed selection
+ok
+test_known_unavailable_is_skipped_without_starting_its_decoder (test_player.OfflineNavigationTests.test_known_unavailable_is_skipped_without_starting_its_decoder) ... ok
+test_next_candidate_can_succeed_after_original_request_deadline (test_player.OfflineNavigationTests.test_next_candidate_can_succeed_after_original_request_deadline) ... Camera 2 unavailable; skipping failed selection
+ok
+test_old_warm_candidate_is_not_timed_out_by_its_age (test_player.OfflineNavigationTests.test_old_warm_candidate_is_not_timed_out_by_its_age) ... ok
+test_reverse_failure_continues_in_reverse_direction (test_player.OfflineNavigationTests.test_reverse_failure_continues_in_reverse_direction) ... Camera 3 unavailable; skipping failed selection
+ok
+test_user_reversal_cancels_automatic_skip (test_player.OfflineNavigationTests.test_user_reversal_cancels_automatic_skip) ... Camera 2 unavailable; skipping failed selection
+ok
+test_automatic_next_attempt_gets_a_fresh_timeout (test_player.PreloadTests.test_automatic_next_attempt_gets_a_fresh_timeout) ... Camera 1 unavailable; skipping failed selection
+ok
+test_background_keeps_running_without_automatic_switch (test_player.PreloadTests.test_background_keeps_running_without_automatic_switch) ... ok
+test_backward_discards_wrong_preload_and_loads_requested_camera (test_player.PreloadTests.test_backward_discards_wrong_preload_and_loads_requested_camera) ... ok
+test_cancelled_request_does_not_leave_old_timeout_for_reconnect (test_player.PreloadTests.test_cancelled_request_does_not_leave_old_timeout_for_reconnect) ... ok
+test_dead_preload_is_retried_without_stopping_visible_camera (test_player.PreloadTests.test_dead_preload_is_retried_without_stopping_visible_camera) ... Camera 2 unavailable; skipping failed selection
+ok
+test_excluded_next_stream_is_loaded_only_when_requested (test_player.PreloadTests.test_excluded_next_stream_is_loaded_only_when_requested) ... ok
+test_excluded_visible_stream_does_not_preload_background (test_player.PreloadTests.test_excluded_visible_stream_does_not_preload_background) ... ok
+test_forward_reuses_warm_player_then_preloads_next_after_retirement (test_player.PreloadTests.test_forward_reuses_warm_player_then_preloads_next_after_retirement) ... ok
+test_nonexcluded_pair_still_preloads (test_player.PreloadTests.test_nonexcluded_pair_still_preloads) ... ok
+test_old_frame_counters_do_not_keep_stalled_preload_ready (test_player.PreloadTests.test_old_frame_counters_do_not_keep_stalled_preload_ready) ... ok
+test_preload_exclusion_configuration_parses_stream_names (test_player.PreloadTests.test_preload_exclusion_configuration_parses_stream_names) ... ok
+test_single_camera_does_not_preload_duplicate (test_player.PreloadTests.test_single_camera_does_not_preload_duplicate) ... ok
+test_all_rotations_use_the_visual_horizontal_coordinate (test_player.RotatedTouchTests.test_all_rotations_use_the_visual_horizontal_coordinate) ... ok
+test_dropped_report_resynchronizes_the_rotated_axis (test_player.RotatedTouchTests.test_dropped_report_resynchronizes_the_rotated_axis) ... ok
+test_invalid_touch_rotation_is_rejected (test_player.RotatedTouchTests.test_invalid_touch_rotation_is_rejected) ... ok
+test_rotated_repeated_taps_keep_the_selected_axis_state (test_player.RotatedTouchTests.test_rotated_repeated_taps_keep_the_selected_axis_state) ... ok
+test_boot_grace_period_does_not_accumulate_failures (test_recovery.DisplaySessionRecoveryTests.test_boot_grace_period_does_not_accumulate_failures) ... ok
+test_desktop_restart_is_rate_limited_persistently_and_never_reboots (test_recovery.DisplaySessionRecoveryTests.test_desktop_restart_is_rate_limited_persistently_and_never_reboots) ... Connected display remained disabled with repeated activation failures; restarting desktop session
+Connected display remained disabled with repeated activation failures; restarting desktop session
+ok
+test_failed_restart_preserves_cooldown (test_recovery.DisplaySessionRecoveryTests.test_failed_restart_preserves_cooldown) ... Connected display remained disabled with repeated activation failures; restarting desktop session
+Desktop restart failed; cooldown remains active
+Traceback (most recent call last):
+  File "/Users/kisstamas/Documents/_Dev/Projects/truenas-camera-wall/raspberry-player/recovery_guard.py", line 131, in recover_display
+    subprocess.run(['systemctl', 'restart', 'display-manager.service', '--no-block'], check=True, timeout=10)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1175, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1179, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+subprocess.CalledProcessError: Command 'systemctl' returned non-zero exit status 1.
+ok
+test_new_display_or_interrupted_failure_resets_observation (test_recovery.DisplaySessionRecoveryTests.test_new_display_or_interrupted_failure_resets_observation) ... ok
+test_no_restart_for_absence_drift_queries_stale_state_or_fixed_mode (test_recovery.DisplaySessionRecoveryTests.test_no_restart_for_absence_drift_queries_stale_state_or_fixed_mode) ... ok
+test_physical_connector_requires_same_valid_edid_and_disabled_output (test_recovery.DisplaySessionRecoveryTests.test_physical_connector_requires_same_valid_edid_and_disabled_output) ... ok
+test_recovery_is_independent_of_video_frame_progress (test_recovery.DisplaySessionRecoveryTests.test_recovery_is_independent_of_video_frame_progress) ... ok
+test_requires_60_seconds_and_three_failed_activations (test_recovery.DisplaySessionRecoveryTests.test_requires_60_seconds_and_three_failed_activations) ... ok
+test_blocked_task_parser_ignores_normal_sleep_and_unrelated_io (test_recovery.RecoveryTests.test_blocked_task_parser_ignores_normal_sleep_and_unrelated_io) ... ok
+test_dead_kernel_task_stop_has_bounded_wait_even_after_sigkill (test_recovery.RecoveryTests.test_dead_kernel_task_stop_has_bounded_wait_even_after_sigkill) ... ok
+test_frozen_visible_stream_reconnects_same_camera_without_third_decoder (test_recovery.RecoveryTests.test_frozen_visible_stream_reconnects_same_camera_without_third_decoder) ... Visible camera 1 stalled for 16.0s; reconnecting (recovery 1)
+ok
+test_network_outage_or_absent_state_never_reboots_without_kernel_wait (test_recovery.RecoveryTests.test_network_outage_or_absent_state_never_reboots_without_kernel_wait) ... ok
+test_requires_same_blocked_task_for_90_seconds_and_unhealthy_player (test_recovery.RecoveryTests.test_requires_same_blocked_task_for_90_seconds_and_unhealthy_player) ... ok
+
+----------------------------------------------------------------------
+Ran 96 tests in 0.066s
+
+OK

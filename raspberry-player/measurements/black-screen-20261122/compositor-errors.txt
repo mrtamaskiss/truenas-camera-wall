@@ -1,0 +1,57 @@
+I-A-1' failed test
+231:11:18.579 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:11:18.585 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:11:18.585 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:11:48.659 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:11:48.665 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:11:48.665 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:12:18.731 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:12:18.735 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:12:18.735 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:12:48.802 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:12:48.807 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:12:48.807 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:13:18.881 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:13:18.885 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:13:18.885 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:13:48.952 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:13:48.960 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:13:48.960 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:14:19.036 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:14:19.040 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:14:19.040 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:14:49.112 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:14:49.116 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:14:49.116 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:15:12.736 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:12.740 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:12.740 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:15:12.751 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:12.755 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:12.755 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:15:12.767 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:12.772 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:12.772 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:15:19.183 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:19.190 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:19.190 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:15:34.741 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:34.746 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:34.749 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:34.749 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:15:34.752 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:34.756 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:34.756 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:15:34.760 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:34.764 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:34.764 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:15:34.767 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:34.769 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:34.770 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:15:34.790 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:34.824 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:34.828 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:34.828 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test
+231:15:49.256 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:49.265 [ERROR] [libliftoff] drmCrtcGetSequence: Invalid argument
+231:15:49.265 [ERROR] [types/output/swapchain.c:109] Swapchain for output 'HDMI-A-1' failed test

@@ -1,0 +1,165 @@
+{
+  "stopped_pid": 2265,
+  "samples": [
+    {
+      "camera": "cam_1_S",
+      "index": 1,
+      "count": 4,
+      "player_running": true,
+      "loading_index": null,
+      "preload_next": true,
+      "preloaded_index": 2,
+      "preload_ready": true,
+      "vlc_processes": 2,
+      "last_switch_ms": 3296,
+      "last_error": null,
+      "heartbeat_monotonic": 159.266034734,
+      "frame_age_seconds": 4.76,
+      "recoveries": 0,
+      "last_recovery": null
+    },
+    {
+      "camera": "cam_1_S",
+      "index": 1,
+      "count": 4,
+      "player_running": true,
+      "loading_index": null,
+      "preload_next": true,
+      "preloaded_index": 2,
+      "preload_ready": true,
+      "vlc_processes": 2,
+      "last_switch_ms": 3296,
+      "last_error": null,
+      "heartbeat_monotonic": 164.311990002,
+      "frame_age_seconds": 9.81,
+      "recoveries": 0,
+      "last_recovery": null
+    },
+    {
+      "camera": "cam_1_S",
+      "index": 1,
+      "count": 4,
+      "player_running": true,
+      "loading_index": null,
+      "preload_next": true,
+      "preloaded_index": 2,
+      "preload_ready": true,
+      "vlc_processes": 2,
+      "last_switch_ms": 3296,
+      "last_error": null,
+      "heartbeat_monotonic": 169.662946193,
+      "frame_age_seconds": 15.16,
+      "recoveries": 1,
+      "last_recovery": {
+        "timestamp": 1790549188.6234722,
+        "camera": 1,
+        "reason": "no_displayed_frame_progress"
+      }
+    },
+    {
+      "camera": "cam_1_S",
+      "index": 1,
+      "count": 4,
+      "player_running": true,
+      "loading_index": null,
+      "preload_next": true,
+      "preloaded_index": 2,
+      "preload_ready": false,
+      "vlc_processes": 2,
+      "last_switch_ms": 1437,
+      "last_error": null,
+      "heartbeat_monotonic": 174.213788051,
+      "frame_age_seconds": 0.12,
+      "recoveries": 1,
+      "last_recovery": {
+        "timestamp": 1790549188.6234722,
+        "camera": 1,
+        "reason": "no_displayed_frame_progress"
+      }
+    },
+    {
+      "camera": "cam_1_S",
+      "index": 1,
+      "count": 4,
+      "player_running": true,
+      "loading_index": null,
+      "preload_next": true,
+      "preloaded_index": 2,
+      "preload_ready": true,
+      "vlc_processes": 2,
+      "last_switch_ms": 1437,
+      "last_error": null,
+      "heartbeat_monotonic": 179.066473012,
+      "frame_age_seconds": 0.81,
+      "recoveries": 1,
+      "last_recovery": {
+        "timestamp": 1790549188.6234722,
+        "camera": 1,
+        "reason": "no_displayed_frame_progress"
+      }
+    },
+    {
+      "camera": "cam_1_S",
+      "index": 1,
+      "count": 4,
+      "player_running": true,
+      "loading_index": null,
+      "preload_next": true,
+      "preloaded_index": 2,
+      "preload_ready": true,
+      "vlc_processes": 2,
+      "last_switch_ms": 1437,
+      "last_error": null,
+      "heartbeat_monotonic": 184.119742185,
+      "frame_age_seconds": 0.81,
+      "recoveries": 1,
+      "last_recovery": {
+        "timestamp": 1790549188.6234722,
+        "camera": 1,
+        "reason": "no_displayed_frame_progress"
+      }
+    },
+    {
+      "camera": "cam_1_S",
+      "index": 1,
+      "count": 4,
+      "player_running": true,
+      "loading_index": null,
+      "preload_next": true,
+      "preloaded_index": 2,
+      "preload_ready": true,
+      "vlc_processes": 2,
+      "last_switch_ms": 1437,
+      "last_error": null,
+      "heartbeat_monotonic": 189.168566805,
+      "frame_age_seconds": 0.81,
+      "recoveries": 1,
+      "last_recovery": {
+        "timestamp": 1790549188.6234722,
+        "camera": 1,
+        "reason": "no_displayed_frame_progress"
+      }
+    },
+    {
+      "camera": "cam_1_S",
+      "index": 1,
+      "count": 4,
+      "player_running": true,
+      "loading_index": null,
+      "preload_next": true,
+      "preloaded_index": 2,
+      "preload_ready": true,
+      "vlc_processes": 2,
+      "last_switch_ms": 1437,
+      "last_error": null,
+      "heartbeat_monotonic": 194.224550521,
+      "frame_age_seconds": 0.81,
+      "recoveries": 1,
+      "last_recovery": {
+        "timestamp": 1790549188.6234722,
+        "camera": 1,
+        "reason": "no_displayed_frame_progress"
+      }
+    }
+  ]
+}

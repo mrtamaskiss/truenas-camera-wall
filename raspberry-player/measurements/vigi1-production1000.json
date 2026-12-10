@@ -1,0 +1,200 @@
+{
+  "seconds": 30.040180209998653,
+  "delta": {
+    "decoded": 893,
+    "displayed": 660,
+    "lost": 0
+  },
+  "samples": [
+    {
+      "t": 23976.427015983,
+      "decoded": 154,
+      "displayed": 112,
+      "lost": 0
+    },
+    {
+      "t": 23977.429593375,
+      "decoded": 179,
+      "displayed": 133,
+      "lost": 0
+    },
+    {
+      "t": 23978.430458799,
+      "decoded": 209,
+      "displayed": 158,
+      "lost": 0
+    },
+    {
+      "t": 23979.431675367,
+      "decoded": 241,
+      "displayed": 182,
+      "lost": 0
+    },
+    {
+      "t": 23980.432962508,
+      "decoded": 275,
+      "displayed": 208,
+      "lost": 0
+    },
+    {
+      "t": 23981.434228972,
+      "decoded": 297,
+      "displayed": 224,
+      "lost": 0
+    },
+    {
+      "t": 23982.435465644,
+      "decoded": 329,
+      "displayed": 249,
+      "lost": 0
+    },
+    {
+      "t": 23983.436732369,
+      "decoded": 361,
+      "displayed": 272,
+      "lost": 0
+    },
+    {
+      "t": 23984.437993104,
+      "decoded": 394,
+      "displayed": 297,
+      "lost": 0
+    },
+    {
+      "t": 23985.439328162,
+      "decoded": 426,
+      "displayed": 320,
+      "lost": 0
+    },
+    {
+      "t": 23986.440639418,
+      "decoded": 447,
+      "displayed": 335,
+      "lost": 0
+    },
+    {
+      "t": 23987.441976768,
+      "decoded": 481,
+      "displayed": 357,
+      "lost": 0
+    },
+    {
+      "t": 23988.443284431,
+      "decoded": 514,
+      "displayed": 381,
+      "lost": 0
+    },
+    {
+      "t": 23989.444624594,
+      "decoded": 544,
+      "displayed": 402,
+      "lost": 0
+    },
+    {
+      "t": 23990.445818664,
+      "decoded": 567,
+      "displayed": 419,
+      "lost": 0
+    },
+    {
+      "t": 23991.4471469,
+      "decoded": 601,
+      "displayed": 441,
+      "lost": 0
+    },
+    {
+      "t": 23992.448442116,
+      "decoded": 627,
+      "displayed": 461,
+      "lost": 0
+    },
+    {
+      "t": 23993.449699311,
+      "decoded": 659,
+      "displayed": 483,
+      "lost": 0
+    },
+    {
+      "t": 23994.450871142,
+      "decoded": 689,
+      "displayed": 504,
+      "lost": 0
+    },
+    {
+      "t": 23995.453289998,
+      "decoded": 721,
+      "displayed": 525,
+      "lost": 0
+    },
+    {
+      "t": 23996.454807556,
+      "decoded": 755,
+      "displayed": 551,
+      "lost": 0
+    },
+    {
+      "t": 23997.456523239,
+      "decoded": 777,
+      "displayed": 566,
+      "lost": 0
+    },
+    {
+      "t": 23998.458027778,
+      "decoded": 811,
+      "displayed": 588,
+      "lost": 0
+    },
+    {
+      "t": 23999.459292526,
+      "decoded": 844,
+      "displayed": 612,
+      "lost": 0
+    },
+    {
+      "t": 24000.460558629,
+      "decoded": 874,
+      "displayed": 633,
+      "lost": 0
+    },
+    {
+      "t": 24001.461535359,
+      "decoded": 906,
+      "displayed": 656,
+      "lost": 0
+    },
+    {
+      "t": 24002.462689952,
+      "decoded": 935,
+      "displayed": 680,
+      "lost": 0
+    },
+    {
+      "t": 24003.463737463,
+      "decoded": 961,
+      "displayed": 700,
+      "lost": 0
+    },
+    {
+      "t": 24004.464863151,
+      "decoded": 994,
+      "displayed": 728,
+      "lost": 0
+    },
+    {
+      "t": 24005.465840975,
+      "decoded": 1024,
+      "displayed": 752,
+      "lost": 0
+    },
+    {
+      "t": 24006.467196193,
+      "decoded": 1047,
+      "displayed": 772,
+      "lost": 0
+    }
+  ],
+  "v3d_clock": "frequency(46)=258334000",
+  "h264_clock": "frequency(28)=258334000",
+  "throttled": "throttled=0x0",
+  "hvs_underrun": "0"
+}

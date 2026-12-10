@@ -1,0 +1,1547 @@
+{
+  "label": "cache300-single",
+  "start_timestamp": 1792432881.0166335,
+  "state_before": {
+    "camera": "camera_wall",
+    "index": 5,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": false,
+    "preloaded_index": null,
+    "preload_ready": false,
+    "vlc_processes": 1,
+    "last_switch_ms": 4425,
+    "last_error": null,
+    "heartbeat_monotonic": 473381.713781148,
+    "frame_age_seconds": 0.2,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "network_before": {
+    "rx_bytes": 70370201518,
+    "rx_packets": 65939727,
+    "rx_errors": 0,
+    "rx_dropped": 470311,
+    "tx_errors": 40
+  },
+  "before": {
+    "camera_wall": {
+      "pid": "974160",
+      "decoded": 197,
+      "displayed": 111,
+      "lost": 1
+    }
+  },
+  "samples": [
+    {
+      "timestamp": 1792432882.2281203,
+      "system_cpu_pct": 33.57142857142857,
+      "vlc_count": 1,
+      "available_mib": 415.14453125,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 231,
+          "displayed": 134,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432883.3491924,
+      "system_cpu_pct": 32.723112128146454,
+      "vlc_count": 1,
+      "available_mib": 444.58203125,
+      "cma_free_mib": 89.453125,
+      "temperature_c": 70.908,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 267,
+          "displayed": 158,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432884.466112,
+      "system_cpu_pct": 33.87096774193548,
+      "vlc_count": 1,
+      "available_mib": 440.67578125,
+      "cma_free_mib": 89.453125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 303,
+          "displayed": 179,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432885.5733428,
+      "system_cpu_pct": 31.264367816091955,
+      "vlc_count": 1,
+      "available_mib": 436.99609375,
+      "cma_free_mib": 89.453125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 337,
+          "displayed": 201,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432886.6875045,
+      "system_cpu_pct": 30.44496487119438,
+      "vlc_count": 1,
+      "available_mib": 437.62890625,
+      "cma_free_mib": 89.453125,
+      "temperature_c": 70.908,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 367,
+          "displayed": 220,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432887.8056107,
+      "system_cpu_pct": 30.87557603686636,
+      "vlc_count": 1,
+      "available_mib": 437.41015625,
+      "cma_free_mib": 89.453125,
+      "temperature_c": 70.908,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 403,
+          "displayed": 241,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432888.9269085,
+      "system_cpu_pct": 30.136986301369863,
+      "vlc_count": 1,
+      "available_mib": 437.4140625,
+      "cma_free_mib": 89.453125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 431,
+          "displayed": 257,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432890.037109,
+      "system_cpu_pct": 29.81651376146789,
+      "vlc_count": 1,
+      "available_mib": 440.625,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 471,
+          "displayed": 280,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432891.1971495,
+      "system_cpu_pct": 31.01123595505618,
+      "vlc_count": 1,
+      "available_mib": 440.5625,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 70.908,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 503,
+          "displayed": 300,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432892.326205,
+      "system_cpu_pct": 32.359550561797754,
+      "vlc_count": 1,
+      "available_mib": 440.56640625,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 70.37,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 541,
+          "displayed": 321,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432893.4459536,
+      "system_cpu_pct": 29.954954954954953,
+      "vlc_count": 1,
+      "available_mib": 440.56640625,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 571,
+          "displayed": 339,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432894.5689695,
+      "system_cpu_pct": 31.336405529953918,
+      "vlc_count": 1,
+      "available_mib": 438.8515625,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 605,
+          "displayed": 357,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432895.6854827,
+      "system_cpu_pct": 29.38496583143508,
+      "vlc_count": 1,
+      "available_mib": 438.8515625,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 641,
+          "displayed": 378,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432896.8006215,
+      "system_cpu_pct": 30.29612756264237,
+      "vlc_count": 1,
+      "available_mib": 438.8515625,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 677,
+          "displayed": 398,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432897.9127896,
+      "system_cpu_pct": 27.314814814814813,
+      "vlc_count": 1,
+      "available_mib": 438.8515625,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 711,
+          "displayed": 418,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432899.0384064,
+      "system_cpu_pct": 28.310502283105023,
+      "vlc_count": 1,
+      "available_mib": 439.3984375,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 741,
+          "displayed": 434,
+          "lost": 1
+        }
+      }
+    },
+    {
+      "timestamp": 1792432900.183917,
+      "system_cpu_pct": 29.099307159353348,
+      "vlc_count": 1,
+      "available_mib": 439.3984375,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 70.37,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 777,
+          "displayed": 453,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432901.3043966,
+      "system_cpu_pct": 30.357142857142858,
+      "vlc_count": 1,
+      "available_mib": 438.66015625,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 803,
+          "displayed": 470,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432902.4222095,
+      "system_cpu_pct": 31.65137614678899,
+      "vlc_count": 1,
+      "available_mib": 438.66015625,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 837,
+          "displayed": 488,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432903.552843,
+      "system_cpu_pct": 29.06178489702517,
+      "vlc_count": 1,
+      "available_mib": 438.6640625,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 875,
+          "displayed": 510,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432904.6898751,
+      "system_cpu_pct": 40.723981900452486,
+      "vlc_count": 1,
+      "available_mib": 429.9296875,
+      "cma_free_mib": 90.3203125,
+      "temperature_c": 70.37,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 913,
+          "displayed": 532,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432905.8412762,
+      "system_cpu_pct": 46.34146341463415,
+      "vlc_count": 1,
+      "available_mib": 400.12890625,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 70.37,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 949,
+          "displayed": 552,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432906.9618886,
+      "system_cpu_pct": 30.804597701149426,
+      "vlc_count": 1,
+      "available_mib": 399.33984375,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 70.37,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 975,
+          "displayed": 568,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432908.1011567,
+      "system_cpu_pct": 28.6697247706422,
+      "vlc_count": 1,
+      "available_mib": 399.12109375,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 70.37,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1017,
+          "displayed": 590,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432909.2764146,
+      "system_cpu_pct": 31.728665207877462,
+      "vlc_count": 1,
+      "available_mib": 395.4296875,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1051,
+          "displayed": 609,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432910.4091,
+      "system_cpu_pct": 31.46067415730337,
+      "vlc_count": 1,
+      "available_mib": 395.63671875,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1077,
+          "displayed": 624,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432911.5372798,
+      "system_cpu_pct": 29.519450800915333,
+      "vlc_count": 1,
+      "available_mib": 398.5078125,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1115,
+          "displayed": 646,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432912.655294,
+      "system_cpu_pct": 31.506849315068493,
+      "vlc_count": 1,
+      "available_mib": 396.84765625,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1147,
+          "displayed": 666,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432913.776125,
+      "system_cpu_pct": 28.14645308924485,
+      "vlc_count": 1,
+      "available_mib": 396.78515625,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1185,
+          "displayed": 688,
+          "lost": 2
+        }
+      }
+    },
+    {
+      "timestamp": 1792432914.8884656,
+      "system_cpu_pct": 29.62962962962963,
+      "vlc_count": 1,
+      "available_mib": 396.578125,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1219,
+          "displayed": 707,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432916.004379,
+      "system_cpu_pct": 29.290617848970253,
+      "vlc_count": 1,
+      "available_mib": 396.91015625,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1245,
+          "displayed": 723,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432917.132633,
+      "system_cpu_pct": 30.979498861047837,
+      "vlc_count": 1,
+      "available_mib": 396.71484375,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 70.37,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1287,
+          "displayed": 746,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432918.2569427,
+      "system_cpu_pct": 28.637413394919168,
+      "vlc_count": 1,
+      "available_mib": 398.09375,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 70.37,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1313,
+          "displayed": 760,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432919.3827944,
+      "system_cpu_pct": 30.158730158730158,
+      "vlc_count": 1,
+      "available_mib": 401.6484375,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1345,
+          "displayed": 781,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432920.5033512,
+      "system_cpu_pct": 29.032258064516128,
+      "vlc_count": 1,
+      "available_mib": 401.4296875,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1381,
+          "displayed": 799,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432921.6259134,
+      "system_cpu_pct": 27.68878718535469,
+      "vlc_count": 1,
+      "available_mib": 401.4296875,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1417,
+          "displayed": 819,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432922.7418196,
+      "system_cpu_pct": 32.27990970654628,
+      "vlc_count": 1,
+      "available_mib": 397.82421875,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1455,
+          "displayed": 842,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432923.8591228,
+      "system_cpu_pct": 27.816091954022987,
+      "vlc_count": 1,
+      "available_mib": 394.0625,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1485,
+          "displayed": 858,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432924.9715848,
+      "system_cpu_pct": 28.175519630484988,
+      "vlc_count": 1,
+      "available_mib": 394.0625,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1519,
+          "displayed": 876,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432926.1192257,
+      "system_cpu_pct": 26.666666666666668,
+      "vlc_count": 1,
+      "available_mib": 394.07421875,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1551,
+          "displayed": 894,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432927.2695372,
+      "system_cpu_pct": 32.974137931034484,
+      "vlc_count": 1,
+      "available_mib": 394.07421875,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1587,
+          "displayed": 914,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432928.4048426,
+      "system_cpu_pct": 31.221719457013574,
+      "vlc_count": 1,
+      "available_mib": 397.0625,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1623,
+          "displayed": 933,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432929.5326157,
+      "system_cpu_pct": 28.04597701149425,
+      "vlc_count": 1,
+      "available_mib": 397.0625,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1659,
+          "displayed": 954,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432930.6589224,
+      "system_cpu_pct": 31.602708803611737,
+      "vlc_count": 1,
+      "available_mib": 397.0625,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1687,
+          "displayed": 970,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432931.7793329,
+      "system_cpu_pct": 29.705215419501133,
+      "vlc_count": 1,
+      "available_mib": 393.37109375,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1725,
+          "displayed": 993,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432932.909476,
+      "system_cpu_pct": 31.422018348623855,
+      "vlc_count": 1,
+      "available_mib": 393.75,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 70.37,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1759,
+          "displayed": 1012,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432934.0486553,
+      "system_cpu_pct": 29.024943310657598,
+      "vlc_count": 1,
+      "available_mib": 393.75,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1793,
+          "displayed": 1031,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432935.1983154,
+      "system_cpu_pct": 36.91275167785235,
+      "vlc_count": 1,
+      "available_mib": 393.99609375,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1819,
+          "displayed": 1047,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432936.3266394,
+      "system_cpu_pct": 31.662870159453302,
+      "vlc_count": 1,
+      "available_mib": 394.46484375,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1857,
+          "displayed": 1068,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432937.4394026,
+      "system_cpu_pct": 29.345372460496613,
+      "vlc_count": 1,
+      "available_mib": 392.6875,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1893,
+          "displayed": 1090,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432938.5665386,
+      "system_cpu_pct": 29.612756264236904,
+      "vlc_count": 1,
+      "available_mib": 392.6875,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1925,
+          "displayed": 1106,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432939.7003536,
+      "system_cpu_pct": 29.22374429223744,
+      "vlc_count": 1,
+      "available_mib": 392.69921875,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1957,
+          "displayed": 1126,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432940.8212607,
+      "system_cpu_pct": 32.19954648526077,
+      "vlc_count": 1,
+      "available_mib": 393.91015625,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 1991,
+          "displayed": 1146,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432941.9504364,
+      "system_cpu_pct": 29.157175398633257,
+      "vlc_count": 1,
+      "available_mib": 394.13671875,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2029,
+          "displayed": 1169,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432943.0717025,
+      "system_cpu_pct": 28.89908256880734,
+      "vlc_count": 1,
+      "available_mib": 394.58984375,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2061,
+          "displayed": 1187,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432944.2114544,
+      "system_cpu_pct": 29.519450800915333,
+      "vlc_count": 1,
+      "available_mib": 394.6171875,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2097,
+          "displayed": 1206,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432945.3429184,
+      "system_cpu_pct": 31.838565022421523,
+      "vlc_count": 1,
+      "available_mib": 418.2890625,
+      "cma_free_mib": 72.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2123,
+          "displayed": 1222,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432946.4680915,
+      "system_cpu_pct": 31.735159817351597,
+      "vlc_count": 1,
+      "available_mib": 440.5390625,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2157,
+          "displayed": 1240,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432947.5795307,
+      "system_cpu_pct": 28.47380410022779,
+      "vlc_count": 1,
+      "available_mib": 440.07421875,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2195,
+          "displayed": 1261,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432948.694505,
+      "system_cpu_pct": 30.068337129840547,
+      "vlc_count": 1,
+      "available_mib": 439.828125,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2231,
+          "displayed": 1282,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432949.8266447,
+      "system_cpu_pct": 28.00925925925926,
+      "vlc_count": 1,
+      "available_mib": 439.828125,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2259,
+          "displayed": 1299,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432950.955266,
+      "system_cpu_pct": 33.63228699551569,
+      "vlc_count": 1,
+      "available_mib": 436.89453125,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2295,
+          "displayed": 1318,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432952.1043198,
+      "system_cpu_pct": 29.45205479452055,
+      "vlc_count": 1,
+      "available_mib": 436.8984375,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2337,
+          "displayed": 1340,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432953.2365203,
+      "system_cpu_pct": 29.801324503311257,
+      "vlc_count": 1,
+      "available_mib": 437.1015625,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2371,
+          "displayed": 1357,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432954.3582947,
+      "system_cpu_pct": 29.262672811059907,
+      "vlc_count": 1,
+      "available_mib": 431.6875,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2399,
+          "displayed": 1374,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432955.478424,
+      "system_cpu_pct": 27.1889400921659,
+      "vlc_count": 1,
+      "available_mib": 431.6875,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2435,
+          "displayed": 1394,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432956.595443,
+      "system_cpu_pct": 29.128440366972477,
+      "vlc_count": 1,
+      "available_mib": 432.171875,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2465,
+          "displayed": 1410,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432957.7072797,
+      "system_cpu_pct": 29.262672811059907,
+      "vlc_count": 1,
+      "available_mib": 433.5546875,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2501,
+          "displayed": 1431,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432958.8307629,
+      "system_cpu_pct": 31.20728929384966,
+      "vlc_count": 1,
+      "available_mib": 434.11328125,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2531,
+          "displayed": 1447,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432959.9840913,
+      "system_cpu_pct": 34.77272727272727,
+      "vlc_count": 1,
+      "available_mib": 418.69140625,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2569,
+          "displayed": 1470,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432961.1059093,
+      "system_cpu_pct": 46.63677130044843,
+      "vlc_count": 1,
+      "available_mib": 414.0703125,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 70.37,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2601,
+          "displayed": 1487,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432962.2313063,
+      "system_cpu_pct": 31.63972286374134,
+      "vlc_count": 1,
+      "available_mib": 415.609375,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2637,
+          "displayed": 1508,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432963.3520846,
+      "system_cpu_pct": 30.158730158730158,
+      "vlc_count": 1,
+      "available_mib": 419.4375,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 70.37,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2663,
+          "displayed": 1525,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432964.5144248,
+      "system_cpu_pct": 32.80182232346242,
+      "vlc_count": 1,
+      "available_mib": 422.51953125,
+      "cma_free_mib": 90.23828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2701,
+          "displayed": 1545,
+          "lost": 3
+        }
+      }
+    },
+    {
+      "timestamp": 1792432965.6573687,
+      "system_cpu_pct": 53.03030303030303,
+      "vlc_count": 1,
+      "available_mib": 389.66796875,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 70.908,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2739,
+          "displayed": 1566,
+          "lost": 4
+        }
+      }
+    },
+    {
+      "timestamp": 1792432966.7768347,
+      "system_cpu_pct": 33.10502283105023,
+      "vlc_count": 1,
+      "available_mib": 388.91015625,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 70.37,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2769,
+          "displayed": 1584,
+          "lost": 5
+        }
+      }
+    },
+    {
+      "timestamp": 1792432967.8971102,
+      "system_cpu_pct": 28.47222222222222,
+      "vlc_count": 1,
+      "available_mib": 388.6640625,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2805,
+          "displayed": 1606,
+          "lost": 5
+        }
+      }
+    },
+    {
+      "timestamp": 1792432969.027957,
+      "system_cpu_pct": 31.506849315068493,
+      "vlc_count": 1,
+      "available_mib": 388.6640625,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2841,
+          "displayed": 1626,
+          "lost": 5
+        }
+      }
+    },
+    {
+      "timestamp": 1792432970.163161,
+      "system_cpu_pct": 30.227272727272727,
+      "vlc_count": 1,
+      "available_mib": 388.6640625,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2867,
+          "displayed": 1643,
+          "lost": 5
+        }
+      }
+    },
+    {
+      "timestamp": 1792432971.2966254,
+      "system_cpu_pct": 33.258426966292134,
+      "vlc_count": 1,
+      "available_mib": 389.8828125,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2909,
+          "displayed": 1667,
+          "lost": 6
+        }
+      }
+    },
+    {
+      "timestamp": 1792432972.4332263,
+      "system_cpu_pct": 30.681818181818183,
+      "vlc_count": 1,
+      "available_mib": 386.9765625,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2937,
+          "displayed": 1682,
+          "lost": 6
+        }
+      }
+    },
+    {
+      "timestamp": 1792432973.5605133,
+      "system_cpu_pct": 28.251121076233183,
+      "vlc_count": 1,
+      "available_mib": 385.37109375,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 2973,
+          "displayed": 1703,
+          "lost": 6
+        }
+      }
+    },
+    {
+      "timestamp": 1792432974.6898146,
+      "system_cpu_pct": 29.977116704805493,
+      "vlc_count": 1,
+      "available_mib": 385.95703125,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 3011,
+          "displayed": 1724,
+          "lost": 7
+        }
+      }
+    },
+    {
+      "timestamp": 1792432975.8057992,
+      "system_cpu_pct": 28.636363636363637,
+      "vlc_count": 1,
+      "available_mib": 385.95703125,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 3041,
+          "displayed": 1739,
+          "lost": 7
+        }
+      }
+    },
+    {
+      "timestamp": 1792432976.9279723,
+      "system_cpu_pct": 29.290617848970253,
+      "vlc_count": 1,
+      "available_mib": 385.9609375,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 3077,
+          "displayed": 1759,
+          "lost": 7
+        }
+      }
+    },
+    {
+      "timestamp": 1792432978.0847995,
+      "system_cpu_pct": 29.840546697038725,
+      "vlc_count": 1,
+      "available_mib": 385.96875,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 3109,
+          "displayed": 1779,
+          "lost": 7
+        }
+      }
+    },
+    {
+      "timestamp": 1792432979.2238858,
+      "system_cpu_pct": 33.03964757709251,
+      "vlc_count": 1,
+      "available_mib": 385.28515625,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 3145,
+          "displayed": 1802,
+          "lost": 7
+        }
+      }
+    },
+    {
+      "timestamp": 1792432980.3712907,
+      "system_cpu_pct": 30.786516853932586,
+      "vlc_count": 1,
+      "available_mib": 383.86328125,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 3177,
+          "displayed": 1818,
+          "lost": 7
+        }
+      }
+    },
+    {
+      "timestamp": 1792432981.5113091,
+      "system_cpu_pct": 31.938325991189426,
+      "vlc_count": 1,
+      "available_mib": 383.86328125,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.832,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 3209,
+          "displayed": 1839,
+          "lost": 7
+        }
+      }
+    },
+    {
+      "timestamp": 1792432982.6324441,
+      "system_cpu_pct": 28.04597701149425,
+      "vlc_count": 1,
+      "available_mib": 384.2890625,
+      "cma_free_mib": 64.48828125,
+      "temperature_c": 69.294,
+      "videos": {
+        "camera_wall": {
+          "pid": "974160",
+          "decoded": 3247,
+          "displayed": 1858,
+          "lost": 7
+        }
+      }
+    }
+  ],
+  "wireless": "Inter-| sta-|   Quality        |   Discarded packets               | Missed | WE\n face | tus | link level noise |  nwid  crypt   frag  retry   misc | beacon | 22\n wlan0: 0000   55.  -55.  -256        0      0      0   1706      0        0\n",
+  "after": {
+    "camera_wall": {
+      "pid": "974160",
+      "decoded": 3247,
+      "displayed": 1858,
+      "lost": 7
+    }
+  },
+  "state_after": {
+    "camera": "camera_wall",
+    "index": 5,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": false,
+    "preloaded_index": null,
+    "preload_ready": false,
+    "vlc_processes": 1,
+    "last_switch_ms": 4425,
+    "last_error": null,
+    "heartbeat_monotonic": 473483.894650097,
+    "frame_age_seconds": 0.2,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "elapsed_seconds": 101.58,
+  "end_timestamp": 1792432982.7395625,
+  "network_delta": {
+    "rx_bytes": 35210343,
+    "rx_packets": 24857,
+    "rx_errors": 0,
+    "rx_dropped": 101,
+    "tx_errors": 0
+  },
+  "summary": {
+    "system_cpu_pct": {
+      "mean": 31.09,
+      "min": 26.67,
+      "max": 53.03
+    },
+    "vlc_count": {
+      "mean": 1,
+      "min": 1,
+      "max": 1
+    },
+    "available_mib": {
+      "mean": 410.98,
+      "min": 383.86,
+      "max": 444.58
+    },
+    "cma_free_mib": {
+      "mean": 78.32,
+      "min": 64.49,
+      "max": 90.32
+    },
+    "temperature_c": {
+      "mean": 69.87,
+      "min": 69.29,
+      "max": 70.91
+    }
+  },
+  "frame_deltas": {
+    "camera_wall": {
+      "decoded": 3050,
+      "displayed": 1747,
+      "lost": 6
+    }
+  }
+}

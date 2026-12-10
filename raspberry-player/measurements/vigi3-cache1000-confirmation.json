@@ -1,0 +1,290 @@
+{
+  "seconds": 45.05606893100048,
+  "delta": {
+    "decoded": 1356,
+    "displayed": 1014,
+    "lost": 0
+  },
+  "samples": [
+    {
+      "t": 23878.778292561,
+      "decoded": 1629,
+      "displayed": 1210,
+      "lost": 0
+    },
+    {
+      "t": 23879.781128368,
+      "decoded": 1659,
+      "displayed": 1236,
+      "lost": 0
+    },
+    {
+      "t": 23880.782114135,
+      "decoded": 1693,
+      "displayed": 1263,
+      "lost": 0
+    },
+    {
+      "t": 23881.783105944,
+      "decoded": 1719,
+      "displayed": 1284,
+      "lost": 0
+    },
+    {
+      "t": 23882.784178951,
+      "decoded": 1753,
+      "displayed": 1312,
+      "lost": 0
+    },
+    {
+      "t": 23883.785487581,
+      "decoded": 1775,
+      "displayed": 1330,
+      "lost": 0
+    },
+    {
+      "t": 23884.786759493,
+      "decoded": 1813,
+      "displayed": 1356,
+      "lost": 0
+    },
+    {
+      "t": 23885.788280258,
+      "decoded": 1845,
+      "displayed": 1382,
+      "lost": 0
+    },
+    {
+      "t": 23886.789208943,
+      "decoded": 1869,
+      "displayed": 1401,
+      "lost": 0
+    },
+    {
+      "t": 23887.790131692,
+      "decoded": 1895,
+      "displayed": 1424,
+      "lost": 0
+    },
+    {
+      "t": 23888.791050846,
+      "decoded": 1929,
+      "displayed": 1450,
+      "lost": 0
+    },
+    {
+      "t": 23889.792370832,
+      "decoded": 1959,
+      "displayed": 1474,
+      "lost": 0
+    },
+    {
+      "t": 23890.793564413,
+      "decoded": 1989,
+      "displayed": 1494,
+      "lost": 0
+    },
+    {
+      "t": 23891.794694036,
+      "decoded": 2021,
+      "displayed": 1517,
+      "lost": 0
+    },
+    {
+      "t": 23892.795860586,
+      "decoded": 2055,
+      "displayed": 1542,
+      "lost": 0
+    },
+    {
+      "t": 23893.797295155,
+      "decoded": 2083,
+      "displayed": 1563,
+      "lost": 0
+    },
+    {
+      "t": 23894.798453581,
+      "decoded": 2106,
+      "displayed": 1580,
+      "lost": 0
+    },
+    {
+      "t": 23895.799620652,
+      "decoded": 2139,
+      "displayed": 1607,
+      "lost": 0
+    },
+    {
+      "t": 23896.80093241,
+      "decoded": 2173,
+      "displayed": 1633,
+      "lost": 0
+    },
+    {
+      "t": 23897.80208917,
+      "decoded": 2205,
+      "displayed": 1656,
+      "lost": 0
+    },
+    {
+      "t": 23898.803314106,
+      "decoded": 2229,
+      "displayed": 1674,
+      "lost": 0
+    },
+    {
+      "t": 23899.804501178,
+      "decoded": 2263,
+      "displayed": 1700,
+      "lost": 0
+    },
+    {
+      "t": 23900.80565622,
+      "decoded": 2293,
+      "displayed": 1723,
+      "lost": 0
+    },
+    {
+      "t": 23901.806802616,
+      "decoded": 2319,
+      "displayed": 1742,
+      "lost": 0
+    },
+    {
+      "t": 23902.808079272,
+      "decoded": 2351,
+      "displayed": 1767,
+      "lost": 0
+    },
+    {
+      "t": 23903.809338115,
+      "decoded": 2383,
+      "displayed": 1788,
+      "lost": 0
+    },
+    {
+      "t": 23904.810596073,
+      "decoded": 2413,
+      "displayed": 1812,
+      "lost": 0
+    },
+    {
+      "t": 23905.811871063,
+      "decoded": 2439,
+      "displayed": 1830,
+      "lost": 0
+    },
+    {
+      "t": 23906.813121053,
+      "decoded": 2473,
+      "displayed": 1855,
+      "lost": 0
+    },
+    {
+      "t": 23907.81435844,
+      "decoded": 2499,
+      "displayed": 1874,
+      "lost": 0
+    },
+    {
+      "t": 23908.815503847,
+      "decoded": 2531,
+      "displayed": 1898,
+      "lost": 0
+    },
+    {
+      "t": 23909.816849098,
+      "decoded": 2565,
+      "displayed": 1921,
+      "lost": 0
+    },
+    {
+      "t": 23910.818023725,
+      "decoded": 2589,
+      "displayed": 1939,
+      "lost": 0
+    },
+    {
+      "t": 23911.819550329,
+      "decoded": 2623,
+      "displayed": 1964,
+      "lost": 0
+    },
+    {
+      "t": 23912.820900112,
+      "decoded": 2649,
+      "displayed": 1982,
+      "lost": 0
+    },
+    {
+      "t": 23913.822207499,
+      "decoded": 2681,
+      "displayed": 2006,
+      "lost": 0
+    },
+    {
+      "t": 23914.823367022,
+      "decoded": 2713,
+      "displayed": 2028,
+      "lost": 0
+    },
+    {
+      "t": 23915.824663525,
+      "decoded": 2743,
+      "displayed": 2050,
+      "lost": 0
+    },
+    {
+      "t": 23916.825817528,
+      "decoded": 2773,
+      "displayed": 2073,
+      "lost": 0
+    },
+    {
+      "t": 23917.826948302,
+      "decoded": 2803,
+      "displayed": 2093,
+      "lost": 0
+    },
+    {
+      "t": 23918.828233555,
+      "decoded": 2829,
+      "displayed": 2112,
+      "lost": 0
+    },
+    {
+      "t": 23919.829481205,
+      "decoded": 2863,
+      "displayed": 2136,
+      "lost": 0
+    },
+    {
+      "t": 23920.830768802,
+      "decoded": 2893,
+      "displayed": 2158,
+      "lost": 0
+    },
+    {
+      "t": 23921.832055045,
+      "decoded": 2919,
+      "displayed": 2177,
+      "lost": 0
+    },
+    {
+      "t": 23922.833240091,
+      "decoded": 2953,
+      "displayed": 2201,
+      "lost": 0
+    },
+    {
+      "t": 23923.834361492,
+      "decoded": 2985,
+      "displayed": 2224,
+      "lost": 0
+    }
+  ],
+  "v3d_clock": "frequency(46)=266667000",
+  "h264_clock": "frequency(28)=266667000",
+  "throttled": "throttled=0x0",
+  "hvs_underrun": "0"
+}

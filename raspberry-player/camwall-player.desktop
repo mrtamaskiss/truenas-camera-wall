@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Camwall camera display
+Exec=/bin/sh -c "exec ~/.local/bin/camwall-player-start"
+Terminal=false
+X-GNOME-Autostart-enabled=true

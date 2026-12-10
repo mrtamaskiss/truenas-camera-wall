@@ -1,0 +1,20 @@
+{
+  "timestamp": 1795722552.6142988,
+  "config_only_expected_diff": true,
+  "config_mode": "0o600",
+  "installed_player_sha256": "d5eb3cbfb4d984b46c2e756a45eacb3592913f49ef6f9aeb078b51a6d14d8405",
+  "production_code_unchanged": true,
+  "renderer": [
+    "WLR_RENDERER=gles2"
+  ],
+  "hvs_underrun": "0",
+  "user_services": [
+    "active",
+    "active"
+  ],
+  "temperature_c": 77.902,
+  "script_hashes": {
+    "bench.py": "6cdf94bd9b59a58486f1b820bbc086a4601929f436d9ddfd6b2b240e61083523",
+    "profile_next.py": "5d43a5ea7b2b8cfd5a638d4b8aa31db4dc2b3abd99c82aa19bda9603bd6c8950"
+  }
+}

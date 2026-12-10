@@ -1,0 +1,14 @@
+api:
+  listen: ":1984"
+rtsp:
+  listen: ":8554"
+webrtc:
+  listen: ":8555"
+streams:
+  # Replace each empty list with the direct camera source from Frigate.
+  # These placeholders have no video until a real source is configured.
+  cam_a40ca720_1: []
+  cam_a70cabd8_1: []
+  cam_a60caa40_1: []
+  # Receive the wall published by camwall. Do not point this at itself.
+  camera_wall: []

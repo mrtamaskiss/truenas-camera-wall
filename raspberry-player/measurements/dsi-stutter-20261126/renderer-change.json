@@ -1,0 +1,7 @@
+{
+  "backup": "/home/pi/.local/state/camwall-player/dsi-stutter-20261126/environment.before-1795721206392478062",
+  "before_sha256": "600cba63034210a95ed40f388a0bc810f0c298762f2da4ea08da5bdc81afa2a3",
+  "after_sha256": "918389281b5feca1cc9aa9221065717f4ca7f5d6d0e7d11a45ca235b4fb0bba9",
+  "selected_camera": "camera_wall",
+  "renderer": "gles2"
+}

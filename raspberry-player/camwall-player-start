@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+# Preserve the desktop environment already imported by Raspberry Pi OS when
+# this script is invoked over SSH without a local DISPLAY/WAYLAND_DISPLAY.
+if [ -n "${DISPLAY:-}" ]; then
+    systemctl --user import-environment DISPLAY
+fi
+if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    systemctl --user import-environment WAYLAND_DISPLAY
+fi
+if [ -n "${XDG_CURRENT_DESKTOP:-}" ]; then
+    systemctl --user import-environment XDG_CURRENT_DESKTOP
+fi
+if [ -n "${XDG_SESSION_TYPE:-}" ]; then
+    systemctl --user import-environment XDG_SESSION_TYPE
+fi
+exec systemctl --user restart camwall-player.service

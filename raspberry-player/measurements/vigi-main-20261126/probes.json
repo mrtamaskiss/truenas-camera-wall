@@ -1,0 +1,128 @@
+[
+  {
+    "name": "cam_1_S",
+    "returncode": 0,
+    "data": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "profile": "Main",
+          "width": 848,
+          "height": 480,
+          "pix_fmt": "yuvj420p",
+          "level": 150,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "name": "cam_1_M",
+    "returncode": 0,
+    "data": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "profile": "Main",
+          "width": 2880,
+          "height": 1620,
+          "pix_fmt": "yuvj420p",
+          "level": 150,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "name": "cam_2_S",
+    "returncode": 0,
+    "data": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "profile": "Main",
+          "width": 848,
+          "height": 480,
+          "pix_fmt": "yuvj420p",
+          "level": 150,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "name": "cam_2_M",
+    "returncode": 0,
+    "data": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "profile": "Main",
+          "width": 2880,
+          "height": 1620,
+          "pix_fmt": "yuvj420p",
+          "level": 150,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "name": "cam_3_S",
+    "returncode": 0,
+    "data": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "profile": "Main",
+          "width": 848,
+          "height": 480,
+          "pix_fmt": "yuvj420p",
+          "level": 150,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  {
+    "name": "cam_3_M",
+    "returncode": 0,
+    "data": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "profile": "Main",
+          "width": 2880,
+          "height": 1620,
+          "pix_fmt": "yuvj420p",
+          "level": 150,
+          "r_frame_rate": "25/1",
+          "avg_frame_rate": "25/1"
+        }
+      ]
+    },
+    "stderr": ""
+  }
+]

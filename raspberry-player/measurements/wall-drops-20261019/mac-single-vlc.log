@@ -1,0 +1,10 @@
+Remote control interface initialized. Type `help' for help.
+[000000012e40a730] dummy interface: using the dummy interface module...
+[000000012e310520] videotoolbox decoder: Using Video Toolbox to decode 'h264'
+status change: ( play state: 2 ): Play
+[000000012e310520] main decoder error: buffer deadlock prevented
+status change: ( time: 0s )
+MultiFramedRTPSource::doGetNextFrame1(): The total received frame size exceeds the client's buffer size (250000).  195763 bytes of trailing data will be dropped!
+[000000012e310520] videotoolbox decoder: Using Video Toolbox to decode 'h264'
+[000000012e310520] videotoolbox decoder: vt cvpx chroma: 420v
+[000000013d7d02e0] macosx window error: Cannot create vout as Mac OS X interface was not found

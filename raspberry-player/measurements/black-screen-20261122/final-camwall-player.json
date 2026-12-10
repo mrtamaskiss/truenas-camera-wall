@@ -1,0 +1,18 @@
+{
+  "camera": "camera_wall",
+  "index": 5,
+  "count": 5,
+  "player_running": true,
+  "loading_index": null,
+  "preload_next": true,
+  "preloaded_index": null,
+  "preload_ready": false,
+  "vlc_processes": 1,
+  "last_switch_ms": 4041,
+  "last_error": null,
+  "unavailable_indices": [],
+  "heartbeat_monotonic": 833120.413369814,
+  "frame_age_seconds": 0.91,
+  "recoveries": 0,
+  "last_recovery": null
+}

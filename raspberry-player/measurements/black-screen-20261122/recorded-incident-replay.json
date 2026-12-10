@@ -1,0 +1,27 @@
+{
+  "uses_recorded_edid_and_disabled_connector_fixture": true,
+  "physical_check_of_recorded_fixture": true,
+  "performed_restart": false,
+  "observations": [
+    {
+      "seconds": 0,
+      "failures": 1,
+      "would_restart_desktop": false
+    },
+    {
+      "seconds": 30,
+      "failures": 2,
+      "would_restart_desktop": false
+    },
+    {
+      "seconds": 59,
+      "failures": 2,
+      "would_restart_desktop": false
+    },
+    {
+      "seconds": 60,
+      "failures": 3,
+      "would_restart_desktop": true
+    }
+  ]
+}

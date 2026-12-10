@@ -1,0 +1,15 @@
+[0000007f8c0117d0] avcodec decoder: Using DRM Video Accel for hardware decoding
+[hevc @ 0x7f8c091e70] Failed setup for format drm_prime: hwaccel initialisation returned error.
+[0000007f8c0117d0] avcodec decoder error: existing hardware acceleration cannot be reused
+Camera 1 ready
+[0000007f9c011790] avcodec decoder: Using DRM Video Accel for hardware decoding
+[hevc @ 0x7f9c091e30] Failed setup for format drm_prime: hwaccel initialisation returned error.
+[0000007f9c011790] avcodec decoder error: existing hardware acceleration cannot be reused
+Camera 2 ready
+[0000007f9c016e80] avcodec decoder: Using DRM Video Accel for hardware decoding
+[hevc @ 0x7f9c0926e0] Failed setup for format drm_prime: hwaccel initialisation returned error.
+[0000007f9c016e80] avcodec decoder error: existing hardware acceleration cannot be reused
+Camera 3 ready
+[0000007f88010f00] avcodec decoder: Using DRM Video Accel for hardware decoding
+Camera 4 ready
+TRIAL FINISHED

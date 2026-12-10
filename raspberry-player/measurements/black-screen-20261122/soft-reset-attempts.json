@@ -1,0 +1,21 @@
+[
+  {
+    "command": [
+      "wlopm",
+      "--on",
+      "HDMI-A-1"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "ERROR: Output 'HDMI-A-1' does not exist.\n"
+  },
+  {
+    "command": [
+      "labwc",
+      "--reconfigure"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,295 @@
+{
+  "started": 1794560205.9820173,
+  "before_output": {
+    "name": "HDMI-A-1",
+    "description": "(null) (null) (HDMI-A-1)",
+    "make": null,
+    "model": null,
+    "serial": null,
+    "physical_size": {
+      "width": 0,
+      "height": 0
+    },
+    "enabled": true,
+    "modes": [
+      {
+        "width": 1024,
+        "height": 768,
+        "refresh": 60.004002,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 800,
+        "height": 600,
+        "refresh": 60.317001,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 800,
+        "height": 600,
+        "refresh": 56.25,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 848,
+        "height": 480,
+        "refresh": 60.0,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 640,
+        "height": 480,
+        "refresh": 59.939999,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 1024,
+        "height": 600,
+        "refresh": 60.0,
+        "preferred": false,
+        "current": true
+      }
+    ],
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "transform": "normal",
+    "scale": 1.0,
+    "adaptive_sync": false
+  },
+  "before_display": {
+    "output": "HDMI-A-1",
+    "target_mode": "1024x600@60Hz",
+    "connector_status": "connected",
+    "present": true,
+    "configured": true,
+    "recoveries": 0,
+    "last_recovery": null,
+    "last_error": null,
+    "timestamp": 1794560202.6588624,
+    "heartbeat_monotonic": 8161.701198351
+  },
+  "before_player": {
+    "camera": "cam_1_S",
+    "index": 1,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": 2,
+    "preload_ready": true,
+    "vlc_processes": 2,
+    "last_switch_ms": 9623,
+    "last_error": null,
+    "unavailable_indices": [],
+    "heartbeat_monotonic": 8164.652562023,
+    "frame_age_seconds": 0.81,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "before_stats": {
+    "camwall-1091-2.sock": {
+      "displayed": 202974,
+      "lost": 5
+    },
+    "camwall-1091-1.sock": {
+      "displayed": 203051,
+      "lost": 3
+    }
+  },
+  "before_vlc_pids": [
+    "1126",
+    "1415"
+  ],
+  "injected_output": {
+    "name": "HDMI-A-1",
+    "description": "(null) (null) (HDMI-A-1)",
+    "make": null,
+    "model": null,
+    "serial": null,
+    "physical_size": {
+      "width": 0,
+      "height": 0
+    },
+    "enabled": true,
+    "modes": [
+      {
+        "width": 1024,
+        "height": 768,
+        "refresh": 60.004002,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 800,
+        "height": 600,
+        "refresh": 60.317001,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 800,
+        "height": 600,
+        "refresh": 56.25,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 848,
+        "height": 480,
+        "refresh": 60.0,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 640,
+        "height": 480,
+        "refresh": 59.939999,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 1024,
+        "height": 600,
+        "refresh": 60.0,
+        "preferred": false,
+        "current": true
+      }
+    ],
+    "position": {
+      "x": 168,
+      "y": 0
+    },
+    "transform": "normal",
+    "scale": 1.0,
+    "adaptive_sync": false
+  },
+  "automatic_repair_ms": 1630.8,
+  "after_output": {
+    "name": "HDMI-A-1",
+    "description": "(null) (null) (HDMI-A-1)",
+    "make": null,
+    "model": null,
+    "serial": null,
+    "physical_size": {
+      "width": 0,
+      "height": 0
+    },
+    "enabled": true,
+    "modes": [
+      {
+        "width": 1024,
+        "height": 768,
+        "refresh": 60.004002,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 800,
+        "height": 600,
+        "refresh": 60.317001,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 800,
+        "height": 600,
+        "refresh": 56.25,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 848,
+        "height": 480,
+        "refresh": 60.0,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 640,
+        "height": 480,
+        "refresh": 59.939999,
+        "preferred": false,
+        "current": false
+      },
+      {
+        "width": 1024,
+        "height": 600,
+        "refresh": 60.0,
+        "preferred": false,
+        "current": true
+      }
+    ],
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "transform": "normal",
+    "scale": 1.0,
+    "adaptive_sync": false
+  },
+  "after_display": {
+    "output": "HDMI-A-1",
+    "target_mode": "1024x600@60Hz",
+    "connector_status": "connected",
+    "present": true,
+    "configured": true,
+    "recoveries": 1,
+    "last_recovery": {
+      "timestamp": 1794560207.69682,
+      "reason": "unexpected_output_configuration"
+    },
+    "last_error": null,
+    "timestamp": 1794560217.7167852,
+    "heartbeat_monotonic": 8176.759120934
+  },
+  "after_player": {
+    "camera": "cam_1_S",
+    "index": 1,
+    "count": 5,
+    "player_running": true,
+    "loading_index": null,
+    "preload_next": true,
+    "preloaded_index": 2,
+    "preload_ready": true,
+    "vlc_processes": 2,
+    "last_switch_ms": 9623,
+    "last_error": null,
+    "unavailable_indices": [],
+    "heartbeat_monotonic": 8175.911578534,
+    "frame_age_seconds": 0.81,
+    "recoveries": 0,
+    "last_recovery": null
+  },
+  "after_stats": {
+    "camwall-1091-2.sock": {
+      "displayed": 203268,
+      "lost": 5
+    },
+    "camwall-1091-1.sock": {
+      "displayed": 203347,
+      "lost": 3
+    }
+  },
+  "after_vlc_pids": [
+    "1126",
+    "1415"
+  ],
+  "counter_deltas": {
+    "camwall-1091-2.sock": {
+      "displayed": 294,
+      "lost": 0
+    },
+    "camwall-1091-1.sock": {
+      "displayed": 296,
+      "lost": 0
+    }
+  },
+  "verified": true
+}
