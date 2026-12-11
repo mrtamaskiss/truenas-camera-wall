@@ -41,7 +41,19 @@
   tap cycles 1/2/3×, single tap returns after 0.35 s. The NAS session lingers
   `GRID_ZOOM_LINGER_SECONDS` (60) after returning; re-enlarging resets the view.
   Faint overlay buttons (`loading_indicator.py` small OVERLAY surfaces, no input)
-  are hit-tested by the controller: grid centre power button, zoom back/−/+.
+  are hit-tested by the controller in the bottom-strip corners: grid house
+  (home panel) and moon (screen off), zoom back/moon/−/+. Tiles are 640x360,
+  packed at the top by labwc `ResizeTo`/`MoveTo` rules (Lower stays last), and
+  VLC uses `--align=4`; the 80 px band below is the strip.
+- The smart-home panel is the display's core; cameras are optional. The panel
+  is the ESPHome host/SDL build in `../esp32-wall-panel` (`pi-display.yaml`,
+  user service `wall-panel`, built on the NAS `../pi-builder`). With
+  `HOME_PANEL_TITLE=pi-display` the controller starts in the panel view,
+  releases its Goodix grab there (VLC keeps decoding behind the panel), and
+  switches on local UDP `cameras`/`home` (`HOME_CONTROL_PORT` 47811) from the
+  panel's camera button, its own house button, or a (re)started panel; it
+  waits for the panel window to map and falls back to cameras if it vanishes.
+  Never let the touchscreen stay ungrabbed while cameras are shown.
   `screen_power.py` darkens the DSI backlight via sysfs (and optional
   `SCREEN_OFF_OUTPUTS` via wlopm) while VLC keeps decoding; any touch wakes at contact and that touch
   selects nothing. Never disable outputs for screen-off (that would move VLC

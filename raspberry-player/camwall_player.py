@@ -255,9 +255,11 @@ class Decoder:
         self.socket_path = runtime / f"{stem}.sock"
         self.playlist_path = None
         label = f"Camera {index + 1} / {count}"
+        # Grid and zoom videos align to the top (--align=4): tiles are packed
+        # 16:9 at the top of the output and the bottom band holds the strip.
         options = (["--no-fullscreen", "--no-video-deco", "--no-video-title-show",
-                    "--width=640", "--height=400"] if grid else
-                   ["--fullscreen", "--no-video-deco", "--no-video-title-show"] if zoom else
+                    "--width=640", "--height=360", "--align=4"] if grid else
+                   ["--fullscreen", "--no-video-deco", "--no-video-title-show", "--align=4"] if zoom else
                    ["--fullscreen", "--video-title-show", f"--input-title-format={label}",
                     f"--meta-title={label}", "--video-title-timeout=2000"])
         env = dict(os.environ)

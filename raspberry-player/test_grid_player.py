@@ -215,8 +215,10 @@ class GridPlaybackTests(unittest.TestCase):
         self.assertEqual(len(rules), 5)
         self.assertEqual(root.find("{urn:labwc}touch").get("deviceName"), "BTT")
         self.assertEqual(rules[0].get("title"), "Camwall-*")
-        self.assertEqual([rule[1].get("direction") for rule in rules[1:]],
-                         ["up-left", "up-right", "down-left", "down-right"])
+        self.assertEqual([(rule[2].get("x"), rule[2].get("y")) for rule in rules[1:]],
+                         [("0", "0"), ("640", "0"), ("0", "360"), ("640", "360")])
+        self.assertTrue(all((rule[1].get("width"), rule[1].get("height")) == ("640", "360")
+                            for rule in rules[1:]))
         self.assertTrue(all(rule[-1].get("name") == "Lower" for rule in rules[1:]))
 
     def test_decoder_buffer_options_are_validated_and_passed_to_vlc(self):
@@ -276,6 +278,9 @@ class ViewMathTests(unittest.TestCase):
         x, y = screen_to_video(0.5, 0.05, 1.6, 16 / 9)
         self.assertAlmostEqual(x, 0.5)
         self.assertAlmostEqual(y, 0.0)
+        # Top-aligned video (VLC --align=4): 0..0.9 of the height is video.
+        self.assertAlmostEqual(screen_to_video(0.5, 0.45, 1.6, 16 / 9, top=True)[1], 0.5)
+        self.assertAlmostEqual(screen_to_video(0.5, 0.0, 1.6, 16 / 9, top=True)[1], 0.0)
 
 
 class FakeResponse:
@@ -452,7 +457,8 @@ class ButtonTests(unittest.TestCase):
 
     def test_grid_power_button_darkens_and_any_touch_wakes_without_selecting(self):
         self.assertEqual([b["id"] for b in self.player.buttons()], ["power"])
-        self.player.handle_touch(("tap", 0.51, 0.49), 1.0)
+        # The moon button sits in the strip's left corner, below the tiles.
+        self.player.handle_touch(("tap", 120 / 1280, 0.95), 1.0)
         self.player.screens.off.assert_called_once()
         self.assertIsNone(self.player.zoom)
         self.assertEqual(self.player.buttons(), [])
@@ -467,29 +473,129 @@ class ButtonTests(unittest.TestCase):
     def test_zoom_buttons_return_at_once_and_step_zoom_levels(self):
         with patch("grid_player.time.monotonic", return_value=0.0):
             self.player.handle_touch(("tap", 0.2, 0.2), 0.0)
-        self.assertEqual([b["id"] for b in self.player.buttons()], ["back", "minus", "plus"])
-        self.player.handle_touch(("tap", 0.945, 0.9), 1.0)
+        self.assertEqual([b["id"] for b in self.player.buttons()], ["back", "power", "minus", "plus"])
+        self.player.handle_touch(("tap", 1240 / 1280, 0.95), 1.0)
         self.assertEqual(self.player.view.zoom, 2.0)
-        self.player.handle_touch(("tap", 0.945, 0.9), 1.5)
-        self.player.handle_touch(("tap", 0.945, 0.9), 2.0)
+        self.player.handle_touch(("tap", 1240 / 1280, 0.95), 1.5)
+        self.player.handle_touch(("tap", 1240 / 1280, 0.95), 2.0)
         self.assertEqual(self.player.view.zoom, 3.0)
         self.player.zoom_client.set.assert_called_with("1", self.player.view)
-        self.player.handle_touch(("tap", 0.87, 0.9), 2.5)
+        self.player.handle_touch(("tap", 1160 / 1280, 0.95), 2.5)
         self.assertEqual(self.player.view.zoom, 2.0)
         self.assertIsNone(self.player.pending_tap)
         with patch("grid_player.time.monotonic", return_value=3.0):
-            self.player.handle_touch(("tap", 0.055, 0.9), 3.0)
+            self.player.handle_touch(("tap", 40 / 1280, 0.95), 3.0)
         self.assertIsNone(self.player.zoom)
 
     def test_tile_without_nas_zoom_only_shows_back(self):
         with patch("grid_player.time.monotonic", return_value=0.0):
             self.player.handle_touch(("tap", 0.8, 0.8), 0.0)
-        self.assertEqual([b["id"] for b in self.player.buttons()], ["back"])
+        self.assertEqual([b["id"] for b in self.player.buttons()], ["back", "power"])
+
+    def test_strip_taps_select_no_tile_and_rows_follow_packed_tiles(self):
+        with patch("grid_player.time.monotonic", return_value=0.0):
+            self.player.handle_touch(("tap", 0.6, 0.93), 0.0)
+        self.assertIsNone(self.player.zoom)
+        with patch("grid_player.time.monotonic", return_value=1.0):
+            # y=0.47 is already the lower row: rows split at 0.45 (360/800).
+            self.player.handle_touch(("tap", 0.2, 0.47), 1.0)
+        self.assertEqual(self.player.zoom, 2)
 
     def test_step_sends_current_buttons_to_overlay(self):
         self.player.feedback = Mock()
         self.player.step(1.0)
         self.player.feedback.set_buttons.assert_called_with(list(self.player.buttons()))
+
+
+class HomePanelTests(unittest.TestCase):
+    def setUp(self):
+        sources = " ".join(f"rtsp://camera{i}/stream2" for i in range(4))
+        self.player = GridPlayer({"GRID_STREAM_URLS": sources, "HOME_PANEL_TITLE": "pi-display"})
+        self.player.write_state = Mock()
+        self.player.screens = Mock(is_off=False)
+        self.player.touch = Mock()
+        self.player.window = Mock(return_value=True)
+        for tile in self.player.tiles:
+            tile.decoder = Mock(last_progress=1.0, alive=Mock(return_value=True), ready=Mock(return_value=True),
+                                activate=Mock(return_value=True), fullscreen=Mock(return_value=True))
+            tile.ready = True
+
+    def test_home_button_raises_panel_and_releases_touch(self):
+        self.assertEqual([b["id"] for b in self.player.buttons()], ["home", "power"])
+        self.player.handle_touch(("tap", 40 / 1280, 0.95), 1.0)
+        self.assertTrue(self.player.home)
+        self.player.window.assert_called_with("focus", "pi-display")
+        self.player.touch.device.ungrab.assert_called_once()
+        self.assertEqual(self.player.buttons(), [])
+        # Touches belong to the panel now; nothing is selected.
+        self.player.handle_touch(("tap", 0.2, 0.2), 2.0)
+        self.assertIsNone(self.player.zoom)
+
+    def test_cameras_command_raises_tiles_and_grabs_touch(self):
+        self.player.show_home(1.0)
+        self.player.show_cameras(2.0)
+        self.assertFalse(self.player.home)
+        for tile in self.player.tiles:
+            tile.decoder.activate.assert_called()
+        self.player.touch.device.grab.assert_called_once()
+
+    def test_home_request_waits_for_the_panel_window_to_map(self):
+        self.player.window.return_value = False
+        self.player.request_home(1.0, 20)
+        self.assertFalse(self.player.home)
+        self.player.step(2.0)
+        self.assertFalse(self.player.home)
+        self.player.window.return_value = True
+        self.player.step(3.0)
+        self.assertTrue(self.player.home)
+        self.assertIsNone(self.player.home_pending_until)
+
+    def test_home_request_gives_up_after_its_deadline(self):
+        self.player.window.return_value = False
+        self.player.request_home(1.0, 5)
+        self.player.step(7.0)
+        self.assertIsNone(self.player.home_pending_until)
+        self.assertFalse(self.player.home)
+
+    def test_missing_panel_keeps_cameras_and_crashed_panel_returns_to_them(self):
+        self.player.window.return_value = False
+        self.player.show_home(1.0)
+        self.assertFalse(self.player.home)
+        self.player.window.return_value = True
+        self.player.show_home(1.0)
+        self.player.window.return_value = False
+        self.player.step(10.0)
+        self.assertFalse(self.player.home)
+
+    def test_placeholders_hide_while_panel_shown(self):
+        self.player.tiles[1].ready = False
+        self.player.tiles[1].decoder = None
+        self.player.tiles[1].retry_at = 100.0
+        self.player.feedback = Mock()
+        self.player.step(1.0)
+        self.assertTrue(self.player.feedback.show.call_args[0][0][1])
+        self.player.show_home(1.0)
+        self.player.step(2.0)
+        self.assertEqual(self.player.feedback.show.call_args[0][0], ("", "", "", ""))
+
+    def test_udp_control_switches_views(self):
+        import socket
+        self.player.home_port = 0
+        self.player.open_control()
+        try:
+            port = self.player.control.getsockname()[1]
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sender:
+                sender.sendto(b"home\n", ("127.0.0.1", port))
+                import select
+                select.select([self.player.control], [], [], 1)
+                self.player.read_control(1.0)
+                self.assertTrue(self.player.home)
+                sender.sendto(b"cameras", ("127.0.0.1", port))
+                select.select([self.player.control], [], [], 1)
+                self.player.read_control(2.0)
+                self.assertFalse(self.player.home)
+        finally:
+            self.player.control.close()
 
 
 class ScreenPowerTests(unittest.TestCase):

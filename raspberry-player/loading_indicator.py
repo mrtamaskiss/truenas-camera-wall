@@ -128,6 +128,27 @@ def draw_button(cr, icon, size):
             cr.move_to(c, c - k)
             cr.line_to(c, c + k)
         cr.stroke()
+    elif icon == "moon":
+        # Crescent: a disc with a second, offset disc cut away.
+        cr.arc(c, c, k * 1.05, 0, 2 * math.pi)
+        cr.new_sub_path()
+        cr.arc_negative(c + k * 0.55, c - k * 0.35, k * 0.85, 2 * math.pi, 0)
+        cr.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+        cr.save()
+        cr.clip()
+        cr.arc(c, c, k * 1.05, 0, 2 * math.pi)
+        cr.fill()
+        cr.restore()
+    elif icon == "home":
+        cr.set_line_join(cairo.LINE_JOIN_ROUND)
+        cr.move_to(c - k * 1.15, c - k * 0.05)
+        cr.line_to(c, c - k * 1.15)
+        cr.line_to(c + k * 1.15, c - k * 0.05)
+        cr.move_to(c - k * 0.8, c - k * 0.35)
+        cr.line_to(c - k * 0.8, c + k * 0.95)
+        cr.line_to(c + k * 0.8, c + k * 0.95)
+        cr.line_to(c + k * 0.8, c - k * 0.35)
+        cr.stroke()
     elif icon == "grid":
         cr.set_line_width(max(2, size * 0.035))
         cell, gap = k * 0.85, k * 0.3
@@ -137,6 +158,14 @@ def draw_button(cr, icon, size):
                 y = c + (gap / 2 if dy > 0 else -gap / 2 - cell)
                 cr.rectangle(x, y, cell, cell)
         cr.stroke()
+
+
+def tile_rects(geometry, video_aspect=16 / 9):
+    """Four 16:9 tiles packed at the top of the output; the rest is the strip."""
+    width = geometry.width // 2
+    height = min(geometry.height // 2, round(width / video_aspect))
+    return [(column * width, row * height, width, height)
+            for row in (0, 1) for column in (0, 1)]
 
 
 def main():
@@ -153,56 +182,68 @@ def main():
     if not Gtk.init_check()[0] or not GtkLayerShell.is_supported():
         raise RuntimeError("Loading indicator requires a Wayland layer-shell desktop")
 
-    window = Gtk.Window(title="Camera loading")
-    window.set_name("camwall-grid" if grid else "camwall-loading")
-    window.set_decorated(False)
-    window.set_resizable(False)
-    window.set_accept_focus(False)
-    visual = window.get_screen().get_rgba_visual()
-    if visual is not None:
-        window.set_visual(visual)
-    GtkLayerShell.init_for_window(window)
     selected_output = os.environ.get("LOADING_OUTPUT", "")
     monitor = output_monitor(Gdk.Display.get_default(), selected_output)
-    if monitor is not None:
-        GtkLayerShell.set_monitor(window, monitor)
-    GtkLayerShell.set_namespace(window, "camwall-grid" if grid else "camwall-loading")
-    GtkLayerShell.set_layer(window, GtkLayerShell.Layer.BOTTOM if grid else GtkLayerShell.Layer.OVERLAY)
+    visual = Gdk.Screen.get_default().get_rgba_visual()
+
+    def layer_window(name, layer):
+        surface = Gtk.Window(title="Camera loading")
+        surface.set_name(name)
+        surface.set_decorated(False)
+        surface.set_resizable(False)
+        surface.set_accept_focus(False)
+        if visual is not None:
+            surface.set_visual(visual)
+        GtkLayerShell.init_for_window(surface)
+        if monitor is not None:
+            GtkLayerShell.set_monitor(surface, monitor)
+        GtkLayerShell.set_namespace(surface, name)
+        GtkLayerShell.set_layer(surface, layer)
+        GtkLayerShell.set_exclusive_zone(surface, 0)
+        GtkLayerShell.set_keyboard_mode(surface, GtkLayerShell.KeyboardMode.NONE)
+        surface.connect("realize", lambda w: w.get_window().input_shape_combine_region(cairo.Region(), 0, 0))
+        return surface
+
     if grid:
-        for edge in (GtkLayerShell.Edge.BOTTOM, GtkLayerShell.Edge.TOP,
-                     GtkLayerShell.Edge.LEFT, GtkLayerShell.Edge.RIGHT):
-            GtkLayerShell.set_anchor(window, edge, True)
+        # Placeholders cover only missing tiles, above the home panel window
+        # but below the overlay buttons; the controller hides them whenever
+        # the grid is not the visible view.
+        windows = []
+        labels = []
+        rects = tile_rects(monitor.get_geometry()) if monitor is not None else []
+        for x, y, width, height in rects:
+            surface = layer_window("camwall-grid", GtkLayerShell.Layer.TOP)
+            GtkLayerShell.set_anchor(surface, GtkLayerShell.Edge.TOP, True)
+            GtkLayerShell.set_anchor(surface, GtkLayerShell.Edge.LEFT, True)
+            GtkLayerShell.set_margin(surface, GtkLayerShell.Edge.LEFT, x)
+            GtkLayerShell.set_margin(surface, GtkLayerShell.Edge.TOP, y)
+            surface.set_size_request(width, height)
+            label = Gtk.Label()
+            label.set_justify(Gtk.Justification.CENTER)
+            surface.add(label)
+            windows.append(surface)
+            labels.append(label)
     else:
+        window = layer_window("camwall-loading", GtkLayerShell.Layer.OVERLAY)
         GtkLayerShell.set_anchor(window, GtkLayerShell.Edge.BOTTOM, True)
         GtkLayerShell.set_margin(window, GtkLayerShell.Edge.BOTTOM, 24)
-    GtkLayerShell.set_exclusive_zone(window, 0)
-    GtkLayerShell.set_keyboard_mode(window, GtkLayerShell.KeyboardMode.NONE)
-    window.connect("realize", lambda w: w.get_window().input_shape_combine_region(cairo.Region(), 0, 0))
-
-    labels = [Gtk.Label() for _ in range(4 if grid else 1)]
-    if grid:
-        box = Gtk.Grid(row_homogeneous=True, column_homogeneous=True)
-        for index, tile in enumerate(labels):
-            tile.set_hexpand(True)
-            tile.set_vexpand(True)
-            tile.set_justify(Gtk.Justification.CENTER)
-            box.attach(tile, index % 2, index // 2, 1, 1)
-    else:
+        windows = [window]
+        labels = [Gtk.Label()]
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         box.set_border_width(16)
         marker = Gtk.Label(label="●")
         marker.set_name("loading-marker")
         box.pack_start(marker, False, False, 0)
         box.pack_start(labels[0], False, False, 0)
-    window.add(box)
+        window.add(box)
     css = Gtk.CssProvider()
     css.load_from_data(b"""
         #camwall-loading { background-color: rgba(15, 23, 36, 0.95);
             color: #f8fafc; border: 1px solid #64748b; border-radius: 12px; }
         #camwall-loading label { font-family: sans-serif; font-size: 20px; font-weight: 600; }
         #loading-marker { color: #fbbf24; }
-        #camwall-grid { background-color: #111827; color: #d7dce5; }
-        #camwall-grid label { border: 1px solid #293447; font-size: 20px; }
+        #camwall-grid { background-color: #111827; color: #d7dce5; border: 1px solid #293447; }
+        #camwall-grid label { font-family: sans-serif; font-size: 20px; }
     """)
     Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
@@ -286,12 +327,12 @@ def main():
                 update_buttons(buttons)
             if latest is not None:
                 texts = latest if grid else [latest]
-                for label, text in zip(labels, texts):
+                for surface, label, text in zip(windows, labels, texts):
                     label.set_text(text)
-                if any(texts) and (not grid or not selected_output or monitor is not None):
-                    window.show_all()
-                else:
-                    window.hide()
+                    if text:
+                        surface.show_all()
+                    else:
+                        surface.hide()
                 status(latest)
             return True
         except (OSError, ValueError, KeyError):
@@ -304,7 +345,8 @@ def main():
         Gtk.main()
     finally:
         update_buttons([])
-        window.destroy()
+        for surface in windows:
+            surface.destroy()
         status("")
 
 

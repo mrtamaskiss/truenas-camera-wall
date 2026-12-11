@@ -34,7 +34,11 @@ GRID_STREAM_URLS="rtsp://camera1/stream2 rtsp://camera2/stream2 rtsp://camera3/s
 GRID_NETWORK_CACHING_MS=1000
 ```
 
-List exactly four URLs in order from top left to bottom right. The Pi uses the
+List exactly four URLs in order from top left to bottom right. The labwc rules
+size the tiles 640×360 (16:9) and pack them at the top of the 1280×800 output
+(`--grid-size`, default `1280x800`); VLC aligns video to the top
+(`--align=4`), so neither the tiles nor the enlarged view have letterbox bars,
+and the 80 px band below is the bottom strip. The Pi uses the
 three direct Vigi H.264 substreams at 848×480 and the go2rtc Tapo H.264
 stream at 640×360. The Pi composes the view without encoding a new stream. If
 the Tapo or the NAS goes offline, the other three tiles continue playing. The
@@ -94,19 +98,50 @@ keeps the NAS session for `GRID_ZOOM_LINGER_SECONDS` (default 60, 0 releases at
 once), so enlarging the same camera again skips the NAS start-up; the view is
 reset to 1× on the next enlargement. This costs about a quarter of one NAS core
 for that minute; VLC itself closes immediately. `GRID_DISPLAY_ASPECT` (1.6) and
-`GRID_VIDEO_ASPECT` (16/9) map taps through the letterbox. Pans reach the screen
+`GRID_VIDEO_ASPECT` (16/9) map taps through the top-aligned video. Pans reach the screen
 after the encoder, network and VLC buffer; `GRID_ZOOM_NETWORK_CACHING_MS` can
 lower the sharp stream's buffer.
+
+### Home panel (smart-home view first)
+
+The smart-home panel is the core of the display; cameras are an optional
+module on top of it. The panel is the ESPHome host/SDL build of the ESP32 wall
+panel UI (`esp32-wall-panel/pi-display.yaml`, user service `wall-panel`,
+installed by that repository's `pi/build.sh --install`). It is a full-screen
+window showing the shared 800×480 UI centred above an 80 px strip with clock,
+date, outdoor temperature and alert count. A Pi without cameras runs only the
+panel. With the camera controller:
+
+```sh
+HOME_PANEL_TITLE=pi-display    # empty: cameras-only display, no panel switching
+# HOME_START=home              # home (default) or cameras at controller start
+# HOME_CONTROL_PORT=47811      # local UDP port for panel commands
+```
+
+- Panel view: the controller releases its exclusive Goodix grab, so the
+  compositor delivers touches (mouse-emulated) to the panel. The four tiles
+  keep decoding behind the panel window.
+- The panel's camera button (strip, bottom left; `pi/cameras.yaml`) sends
+  `cameras` to `127.0.0.1:HOME_CONTROL_PORT`; the controller raises the four
+  tile windows above the panel (its strip stays visible below them) and grabs
+  the touchscreen again. The grid's house button raises the panel window.
+- A starting panel sends `home`; the controller waits up to 20 s for its
+  window (120 s at controller start-up) before switching. If the panel window
+  disappears while shown, the controller returns to the cameras so the
+  touchscreen is never left unowned.
+- Missing-tile placeholders are TOP-layer surfaces per tile, shown only in the
+  grid view.
 
 ### On-screen buttons and screen off
 
 Faint, round buttons are drawn by the overlay helper as small layer-shell
-surfaces above the video; they take no input themselves, and the controller
-hit-tests taps against the same layout (`GRID_BUTTONS`, `ZOOM_*_BUTTON(S)` in
-`grid_player.py`, with a 1.5× touch radius):
+surfaces in the strip corners; they take no input themselves, and the
+controller hit-tests taps against the same layout (`HOME_BUTTON`,
+`*_POWER_BUTTON`, `ZOOM_*` in `grid_player.py`, with a 1.3× touch radius):
 
-- Grid: a power button at the centre, where the four tiles meet, switches the
-  screens off. The DSI backlight goes to 0 through sysfs (the `video` group can
+- Grid: bottom left the house (home panel, when `HOME_PANEL_TITLE` is set),
+  next to it the moon switches the screens off. Taps on the strip's middle
+  select no tile. The DSI backlight goes to 0 through sysfs (the `video` group can
   write it), and each output in `SCREEN_OFF_OUTPUTS` is put into power-off with
   `wlopm`. VLC keeps decoding, so waking is instant. The deployed Pi leaves
   `SCREEN_OFF_OUTPUTS` empty: the BTT HDMI7 kept its backlight on without a
@@ -116,8 +151,10 @@ hit-tests taps against the same layout (`GRID_BUTTONS`, `ZOOM_*_BUTTON(S)` in
   within 1.2 s, select nothing. Other touchscreens (`SCREEN_WAKE_DEVICES`,
   default `auto`) are grabbed while dark, so they also wake the screens
   without clicking the desktop.
-- Enlarged: bottom left returns to the grid at once; with the NAS zoom service,
-  bottom right `−` / `+` step through 1×/2×/3× around the current centre.
+- Enlarged: bottom left returns to the grid at once, the moon next to it
+  switches the screens off; with the NAS zoom service, bottom right `−` / `+`
+  step through 1×/2×/3× around the current centre. The full-screen VLC window
+  covers the panel's strip information in this view.
   Gestures keep working alongside.
 
 `SCREEN_OFF_BACKLIGHTS` (default `auto`: every `/sys/class/backlight` device)

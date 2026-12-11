@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import select
 import signal
+import socket
+import subprocess
 import time
 from urllib.parse import urlsplit
 
@@ -31,14 +33,30 @@ DOUBLE_TAP_SECONDS = 0.35
 ZOOM_IN_TAP_GUARD_SECONDS = 0.4
 # The touch that wakes dark screens must not also select something.
 WAKE_TAP_GUARD_SECONDS = 1.2
-# Faint on-screen buttons: centre as fractions of the display, size as a
-# fraction of its height. Touches within HIT_SCALE x radius count as presses.
-BUTTON_SIZE = 0.09
-BUTTON_HIT_SCALE = 1.5
-GRID_BUTTONS = ({"id": "power", "icon": "power", "x": 0.5, "y": 0.5, "size": BUTTON_SIZE},)
-ZOOM_BACK_BUTTON = {"id": "back", "icon": "grid", "x": 0.055, "y": 0.9, "size": BUTTON_SIZE}
-ZOOM_LEVEL_BUTTONS = ({"id": "minus", "icon": "minus", "x": 0.87, "y": 0.9, "size": BUTTON_SIZE},
-                      {"id": "plus", "icon": "plus", "x": 0.945, "y": 0.9, "size": BUTTON_SIZE})
+# Faint on-screen buttons sit in the corners of the bottom strip left free by
+# the 16:9 tiles (80 px on the 1280x800 DSI panel). Centre as fractions of
+# the display, size as a fraction of its height. Touches within HIT_SCALE x
+# radius count as presses. The strip's middle belongs to the home panel.
+BUTTON_SIZE = 0.08
+BUTTON_HIT_SCALE = 1.3
+BUTTON_Y = 0.95
+SLOT_X = (40 / 1280, 120 / 1280, 1160 / 1280, 1240 / 1280)
+
+
+def button(ident, icon, slot):
+    return {"id": ident, "icon": icon, "x": SLOT_X[slot], "y": BUTTON_Y, "size": BUTTON_SIZE}
+
+
+HOME_BUTTON = button("home", "home", 0)
+GRID_POWER_BUTTON = button("power", "moon", 1)
+ZOOM_BACK_BUTTON = button("back", "grid", 0)
+ZOOM_POWER_BUTTON = button("power", "moon", 1)
+ZOOM_LEVEL_BUTTONS = (button("minus", "minus", 2), button("plus", "plus", 3))
+# The home panel tells the controller which view to show over local UDP.
+HOME_CHECK_SECONDS = 5
+# How long a home request waits for the panel window (also at start-up).
+HOME_WAIT_SECONDS = 20
+HOME_STARTUP_WAIT_SECONDS = 120
 
 
 def cma_free_mib(path="/proc/meminfo"):
@@ -108,6 +126,22 @@ class GridPlayer:
             self.zoom_client = ZoomClient(api, token)
         self.display_aspect = float(env.get("GRID_DISPLAY_ASPECT", "1.6"))
         self.video_aspect = float(env.get("GRID_VIDEO_ASPECT", str(16 / 9)))
+        # Tiles fill the top; below this fraction of the height is the strip.
+        self.strip_top = min(1.0, self.display_aspect / self.video_aspect)
+        # Optional home panel (ESPHome host/SDL window). Empty keeps a
+        # cameras-only display.
+        self.home_title = env.get("HOME_PANEL_TITLE", "").strip()
+        self.home_port = int(env.get("HOME_CONTROL_PORT", "47811"))
+        if not 1024 <= self.home_port <= 65535:
+            raise ValueError("HOME_CONTROL_PORT must be between 1024 and 65535.")
+        self.home_start = env.get("HOME_START", "home").strip() or "home"
+        if self.home_start not in ("home", "cameras"):
+            raise ValueError("HOME_START must be home or cameras.")
+        self.home = False
+        self.home_check_at = 0.0
+        # A home request waits this long for the panel window to appear.
+        self.home_pending_until = None
+        self.control = None
         self.view = View()
         self.hd_wait_since = None
         self.pending_tap = None
@@ -201,16 +235,106 @@ class GridPlayer:
                 self.zoom_client.set(camera, view)
 
     def video_point(self, x, y):
-        return screen_to_video(x, y, self.display_aspect, self.video_aspect)
+        return screen_to_video(x, y, self.display_aspect, self.video_aspect, top=True)
 
     def buttons(self):
-        if self.screens.is_off:
+        if self.screens.is_off or self.home:
             return []
         if self.zoom is None:
-            return list(GRID_BUTTONS)
+            return [HOME_BUTTON, GRID_POWER_BUTTON] if self.home_title else [GRID_POWER_BUTTON]
         if self.zoom_client is not None and self.zoom_cameras[self.zoom] is not None:
-            return [ZOOM_BACK_BUTTON, *ZOOM_LEVEL_BUTTONS]
-        return [ZOOM_BACK_BUTTON]
+            return [ZOOM_BACK_BUTTON, ZOOM_POWER_BUTTON, *ZOOM_LEVEL_BUTTONS]
+        return [ZOOM_BACK_BUTTON, ZOOM_POWER_BUTTON]
+
+    def window(self, action, title):
+        """Run a wlrctl toplevel action on an exactly titled window."""
+        try:
+            return subprocess.run(["wlrctl", "toplevel", action, f"title:{title}"], timeout=1,
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+
+    def set_grab(self, grab):
+        # Cameras own the touchscreen exclusively; the home panel receives
+        # touches through the compositor while it is shown.
+        if self.touch is None:
+            return
+        try:
+            if grab:
+                self.touch.device.grab()
+            else:
+                self.touch.device.ungrab()
+        except OSError:
+            pass
+
+    def request_home(self, now, wait):
+        """Show the panel, retrying while its window is still being mapped."""
+        self.home_pending_until = now + wait
+        self.show_home(now, quiet=True)
+
+    def show_home(self, now, quiet=False):
+        if not self.home_title or self.home:
+            return
+        if self.zoom is not None:
+            self.tap(self.zoom)
+            if self.zoom is not None:
+                return
+        if not self.window("focus", self.home_title):
+            if not quiet:
+                LOG.warning("Home panel window %s not found; cameras stay visible", self.home_title)
+            return
+        self.home_pending_until = None
+        self.home = True
+        self.pending_tap = None
+        self.home_check_at = now + HOME_CHECK_SECONDS
+        self.set_grab(False)
+        LOG.info("Home panel shown")
+        self.write_state(now)
+
+    def show_cameras(self, now):
+        self.home_pending_until = None
+        if not self.home:
+            return
+        self.home = False
+        # Raising the tiles puts them above the full-screen panel window; its
+        # bottom strip stays visible below them.
+        for tile in self.tiles:
+            if tile.ready and tile.decoder is not None:
+                tile.decoder.activate()
+        self.set_grab(True)
+        self.ignore_taps_until = now + ZOOM_IN_TAP_GUARD_SECONDS
+        LOG.info("Cameras shown")
+        self.write_state(now)
+
+    def open_control(self):
+        if not self.home_title:
+            return
+        control = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            control.bind(("127.0.0.1", self.home_port))
+        except OSError as exc:
+            control.close()
+            LOG.warning("Home control port %d unavailable: %s", self.home_port, exc)
+            return
+        control.setblocking(False)
+        self.control = control
+
+    def read_control(self, now):
+        while True:
+            try:
+                data = self.control.recv(64)
+            except (BlockingIOError, InterruptedError):
+                return
+            except OSError:
+                return
+            command = data.strip().decode(errors="replace")
+            if command == "cameras":
+                self.show_cameras(now)
+            elif command == "home":
+                # Also sent by a (re)started panel, whose new window maps on top
+                # shortly after it boots.
+                self.home = False
+                self.request_home(now, HOME_WAIT_SECONDS)
 
     def button_at(self, x, y):
         for button in self.buttons():
@@ -222,7 +346,9 @@ class GridPlayer:
 
     def press(self, button):
         self.pending_tap = None
-        if button == "power":
+        if button == "home":
+            self.show_home(time.monotonic())
+        elif button == "power":
             self.screens.off(self.touch.device.path if self.touch is not None else None)
         elif button == "back" and self.zoom is not None:
             self.tap(self.zoom)
@@ -241,6 +367,9 @@ class GridPlayer:
 
     def handle_touch(self, event, now):
         kind = event[0]
+        if self.home:
+            # Not grabbed: the compositor delivers this touch to the panel.
+            return
         if self.screens.is_off:
             self.wake(now)
             return
@@ -253,7 +382,8 @@ class GridPlayer:
                 self.press(button)
                 return
             if self.zoom is None:
-                self.tap(2 * (y >= 0.5) + (x >= 0.5))
+                if y < self.strip_top:
+                    self.tap(2 * (y >= self.strip_top / 2) + (x >= 0.5))
             elif self.zoom_client is None or self.zoom_cameras[self.zoom] is None:
                 self.tap(self.zoom)
             elif self.pending_tap is not None and now - self.pending_tap <= DOUBLE_TAP_SECONDS:
@@ -322,6 +452,7 @@ class GridPlayer:
             "zoom_hd": ("requested" if self.hd is None and self.hd_wait_since is not None else
                         None if self.hd is None else "ready" if self.hd_ready else "loading"),
             "screens_off": self.screens.is_off,
+            "view": "home" if self.home else "cameras",
             "zoom_view": None if self.zoom is None else {
                 "zoom": self.view.zoom, "cx": round(self.view.cx, 4), "cy": round(self.view.cy, 4)},
             "tiles": [{"camera": i + 1, "ready": tile.ready, "offline": tile.offline,
@@ -392,6 +523,9 @@ class GridPlayer:
                 elif now >= tile.poll_at:
                     tile.poll_at = now + 0.75
                     if decoder.ready():
+                        if not tile.ready and not self.home and self.zoom is None and self.home_title:
+                            # New windows map lowered, behind the panel window.
+                            decoder.activate()
                         tile.ready = True
                         tile.offline = False
                         tile.failures = 0
@@ -406,10 +540,24 @@ class GridPlayer:
                 except OSError:
                     self.fail_tile(index, now, "player_start_failed")
         self.step_hd(now)
+        if self.home_pending_until is not None and not self.home:
+            if now >= self.home_pending_until:
+                LOG.warning("Home panel window %s did not appear; cameras stay visible", self.home_title)
+                self.home_pending_until = None
+            elif now >= self.home_check_at:
+                self.home_check_at = now + 1
+                self.show_home(now, quiet=True)
+        if self.home and now >= self.home_check_at:
+            self.home_check_at = now + HOME_CHECK_SECONDS
+            if not self.window("find", self.home_title):
+                # A crashed panel must not leave the touchscreen unowned.
+                LOG.warning("Home panel window disappeared; showing cameras")
+                self.show_cameras(now)
         if self.feedback is not None:
             self.feedback.set_buttons(self.buttons())
+            grid_visible = not self.home and self.zoom is None
             self.feedback.show(tuple(
-                "" if tile.ready else f"{index + 1}. kamera\n"
+                "" if tile.ready or not grid_visible else f"{index + 1}. kamera\n"
                 + ("Nem elérhető" if tile.offline else "Betöltés…")
                 for index, tile in enumerate(self.tiles)
             ))
@@ -428,6 +576,9 @@ class GridPlayer:
         self.screens.restore_after_restart()
         if self.zoom_client is not None:
             self.zoom_client.start()
+        self.open_control()
+        if self.home_title and self.home_start == "home":
+            self.request_home(time.monotonic(), HOME_STARTUP_WAIT_SECONDS)
         try:
             try:
                 self.feedback = LoadingIndicator(grid_output=self.output)
@@ -443,14 +594,22 @@ class GridPlayer:
                 if self.touch is None and self.touch_name and now >= scan_at:
                     self.touch = find_touch(self.touch_name, grid=True)
                     scan_at = now + 5
+                    if self.touch is not None and self.home:
+                        self.set_grab(False)
                 wake_fds = self.screens.wake_fds()
-                if self.touch is None and not wake_fds:
+                control_fds = [self.control.fileno()] if self.control is not None else []
+                fds = wake_fds + control_fds + ([self.touch.device.fd] if self.touch is not None else [])
+                if not fds:
                     time.sleep(0.1)
                     continue
                 try:
-                    fds = wake_fds + ([self.touch.device.fd] if self.touch is not None else [])
                     readable, _, _ = select.select(fds, [], [], 0.1)
                     for fd in readable:
+                        if fd in control_fds:
+                            self.read_control(time.monotonic())
+                            continue
+                        if self.touch is None:
+                            continue
                         if fd in wake_fds:
                             if self.screens.drain(fd):
                                 self.wake(time.monotonic())
@@ -468,6 +627,8 @@ class GridPlayer:
                 self.touch.close()
             if self.feedback is not None:
                 self.feedback.close()
+            if self.control is not None:
+                self.control.close()
             self.end_zoom()
             self.screens.on()
             if self.zoom_client is not None:

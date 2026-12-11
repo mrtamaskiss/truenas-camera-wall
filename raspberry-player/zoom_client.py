@@ -43,13 +43,17 @@ class View:
         return View(higher[0], cx, cy).clamped()
 
 
-def screen_to_video(x, y, display_aspect, video_aspect):
-    """Convert display fractions to fractions of a letterboxed/pillarboxed video."""
+def screen_to_video(x, y, display_aspect, video_aspect, *, top=False):
+    """Convert display fractions to fractions of a letterboxed/pillarboxed video.
+
+    With ``top`` a letterboxed video is aligned to the top edge (VLC
+    ``--align=4``), leaving the bottom band for the on-screen strip.
+    """
     if display_aspect >= video_aspect:
         width = video_aspect / display_aspect
         return (x - (1 - width) / 2) / width, y
     height = display_aspect / video_aspect
-    return x, (y - (1 - height) / 2) / height
+    return x, (y - (0 if top else (1 - height) / 2)) / height
 
 
 class ZoomClient:

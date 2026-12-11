@@ -27,36 +27,59 @@ def add_window_rule(root):
     return True
 
 
-def add_grid_rules(root, output):
+def tile_geometry(size, video_aspect=16 / 9):
+    """Four 16:9 tiles packed at the top; the band below is the strip."""
+    width, height = size
+    tile_width = width // 2
+    tile_height = min(height // 2, round(tile_width / video_aspect))
+    return [(column * tile_width, row * tile_height, tile_width, tile_height)
+            for row in (0, 1) for column in (0, 1)]
+
+
+def set_rule(root, attributes, actions):
+    """Replace every rule with this title by exactly one rule; True if changed."""
     namespace = root.tag.split("}")[0] + "}" if "}" in root.tag else ""
     if namespace:
         ET.register_namespace("", namespace[1:-1])
     rules = root.find(namespace + "windowRules")
     if rules is None:
         rules = ET.SubElement(root, namespace + "windowRules")
+    matches = [rule for rule in rules.findall(namespace + "windowRule")
+               if rule.get("title") == attributes["title"]]
+    if (len(matches) == 1 and matches[0].attrib == attributes
+            and [item.attrib for item in matches[0]] == actions):
+        return False
+    for rule in matches:
+        rules.remove(rule)
+    rule = ET.SubElement(rules, namespace + "windowRule", attributes)
+    for action in actions:
+        ET.SubElement(rule, namespace + "action", action)
+    return True
+
+
+def add_grid_rules(root, output, size=(1280, 800), origin=(0, 0)):
     changed = False
-    for index, direction in enumerate(("up-left", "up-right", "down-left", "down-right"), 1):
+    for index, (x, y, width, height) in enumerate(tile_geometry(size), 1):
         attributes = {"title": f"CamwallGrid-{index}", "serverDecoration": "no"}
+        # Keep Lower last: reconnecting tiles map behind a zoomed camera.
         actions = [{"name": "MoveToOutput", "output": output},
-                   {"name": "SnapToEdge", "direction": direction},
+                   {"name": "ResizeTo", "width": str(width), "height": str(height)},
+                   {"name": "MoveTo", "x": str(origin[0] + x), "y": str(origin[1] + y)},
                    {"name": "Lower"}]
-        matches = [rule for rule in rules.findall(namespace + "windowRule")
-                   if rule.get("title") == attributes["title"]]
-        if (len(matches) == 1 and matches[0].attrib == attributes
-                and [item.attrib for item in matches[0]] == actions):
-            continue
-        for rule in matches:
-            rules.remove(rule)
-        rule = ET.SubElement(rules, namespace + "windowRule", attributes)
-        for action in actions:
-            ET.SubElement(rule, namespace + "action", action)
-        changed = True
+        changed |= set_rule(root, attributes, actions)
     return changed
+
+
+def parse_size(value):
+    width, _, height = value.partition("x")
+    return int(width), int(height)
 
 
 def main():
     arguments = argparse.ArgumentParser()
     arguments.add_argument("--grid-output", help="Install four grid rules on this named Wayland output")
+    arguments.add_argument("--grid-size", type=parse_size, default=(1280, 800),
+                           help="Logical size of the grid output, WIDTHxHEIGHT (default 1280x800)")
     options = arguments.parse_args()
     path = Path.home() / ".config/labwc/rc.xml"
     parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
@@ -65,7 +88,7 @@ def main():
     tree = ET.parse(source, parser=parser) if source.exists() else ET.ElementTree(ET.Element("labwc_config"))
     changed = add_window_rule(tree.getroot())
     if options.grid_output:
-        changed |= add_grid_rules(tree.getroot(), options.grid_output)
+        changed |= add_grid_rules(tree.getroot(), options.grid_output, options.grid_size)
     if changed:
         path.parent.mkdir(parents=True, exist_ok=True)
         if path.exists():
