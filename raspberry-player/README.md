@@ -134,8 +134,9 @@ HOME_PANEL_TITLE=pi-display    # empty: cameras-only display, no panel switching
 
 ### On-screen buttons and screen off
 
-Faint, round buttons are drawn by the overlay helper as small layer-shell
-surfaces in the strip corners; they take no input themselves, and the
+Opaque round buttons, styled like the home panel's strip button, are drawn by
+the overlay helper as small layer-shell surfaces in the strip corners (in the
+camera view the house exactly covers the panel's camera button); they take no input themselves, and the
 controller hit-tests taps against the same layout (`HOME_BUTTON`,
 `*_POWER_BUTTON`, `ZOOM_*` in `grid_player.py`, with a 1.3× touch radius):
 
@@ -298,8 +299,11 @@ profile camwall_dsi {
 
 With both panels attached, DSI is placed to the right of HDMI. The native mode
 stays 800×1280; its rotated logical surface is 1280×800. No mirroring is configured.
-Labwc also has a device-specific Goodix `calibrationMatrix` of `0 -1 1 1 0 0`
-for normal desktop touch. The player reads raw evdev coordinates before libinput,
+Labwc also has a device-specific Goodix `calibrationMatrix`, identity
+`1 0 0 0 1 0` since 2026-12-11: labwc 0.20 already rotates touch with the output
+transform, and the former `0 -1 1 1 0 0` rotated a second time, so desktop and
+home-panel taps landed vertically mirrored. The previous file is kept as
+`~/.config/labwc/rc.xml.before-touch-identity-20261211`. The player reads raw evdev coordinates before libinput,
 so `TOUCH_ROTATION=90` separately maps visual left/right taps to inverted ABS_Y.
 Allowed values are 0/90/180/270; the default 0 preserves the BTT/portrait behavior.
 Keep the output transform, device calibration and player touch rotation aligned.

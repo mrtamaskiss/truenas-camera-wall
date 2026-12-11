@@ -96,22 +96,31 @@ class LoadingIndicator:
                     LOG.warning("Loading indicator did not stop after SIGKILL")
 
 
+def rgb(value):
+    return ((value >> 16) & 255) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255
+
+
 def draw_button(cr, icon, size):
-    """Draw a faint round button; icons are vector strokes, independent of fonts."""
+    """Draw a round strip button; icons are vector strokes, independent of fonts.
+
+    The look matches the home panel's own strip button (fill 0x16212A,
+    1 px border 0x3A4A55, icon 0xC9D6DE) and is opaque, so a controller button
+    fully covers the panel button at the same strip corner position.
+    """
     import math
     import cairo
     cr.set_operator(cairo.OPERATOR_SOURCE)
     cr.set_source_rgba(0, 0, 0, 0)
     cr.paint()
     cr.set_operator(cairo.OPERATOR_OVER)
-    c, r = size / 2, size / 2 - 2
+    c, r = size / 2, size / 2 - 0.5
     cr.arc(c, c, r, 0, 2 * math.pi)
-    cr.set_source_rgba(0, 0, 0, 0.28)
+    cr.set_source_rgb(*rgb(0x16212A))
     cr.fill_preserve()
-    cr.set_line_width(2)
-    cr.set_source_rgba(1, 1, 1, 0.45)
+    cr.set_line_width(1)
+    cr.set_source_rgb(*rgb(0x3A4A55))
     cr.stroke()
-    cr.set_source_rgba(1, 1, 1, 0.75)
+    cr.set_source_rgb(*rgb(0xC9D6DE))
     cr.set_line_width(max(2.5, size * 0.045))
     cr.set_line_cap(cairo.LINE_CAP_ROUND)
     k = size * 0.22

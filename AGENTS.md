@@ -40,8 +40,10 @@
   opens `camera_zoom` only after the NAS reports publishing; drag pans, double
   tap cycles 1/2/3×, single tap returns after 0.35 s. The NAS session lingers
   `GRID_ZOOM_LINGER_SECONDS` (60) after returning; re-enlarging resets the view.
-  Faint overlay buttons (`loading_indicator.py` small OVERLAY surfaces, no input)
-  are hit-tested by the controller in the bottom-strip corners: grid house
+  Opaque round overlay buttons (`loading_indicator.py` small OVERLAY surfaces,
+  no input, styled like the panel's own strip button so the house exactly
+  covers the panel's camera button) are hit-tested by the controller in the
+  bottom-strip corners: grid house
   (home panel) and moon (screen off), zoom back/moon/−/+. Tiles are 640x360,
   packed at the top by labwc `ResizeTo`/`MoveTo` rules (Lower stays last), and
   VLC uses `--align=4`; the 80 px band below is the strip.
@@ -171,7 +173,10 @@
   `LOADING_OUTPUT=DSI-1` selects the same output for loading feedback by current
   Wayland/GDK geometry. DSI now uses persistent kanshi transform 90 (logical
   1280x800), with both-panel and DSI-only profiles. Goodix desktop calibration is
-  `0 -1 1 1 0 0`; `TOUCH_ROTATION=90` maps raw player taps through inverted ABS_Y.
+  identity `1 0 0 0 1 0` since 2026-12-11: labwc 0.20 already applies the output
+  transform to touch, so the former `0 -1 1 1 0 0` rotated twice (taps landed
+  vertically mirrored in the home panel; backup `rc.xml.before-touch-identity-20261211`).
+  `TOUCH_ROTATION=90` maps raw player taps through inverted ABS_Y.
   Raw evdev bypasses compositor calibration, so keep all three settings aligned.
   HDMI guarding remains unchanged; mirroring is not configured. The rotated
   display uses `WLR_RENDERER=gles2` in the preserving user labwc environment:
